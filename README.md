@@ -1,4 +1,15 @@
+<div align="center">
+
 # Engineering Operating System
+
+**A GitHub-backed engineering OS for AI-assisted development: global rules, agent personas, an ADR process, CI gates and a project registry, all versioned.**
+
+[![validate](https://github.com/RijulBhardwaj/engineering-operating-system/actions/workflows/validate.yml/badge.svg)](https://github.com/RijulBhardwaj/engineering-operating-system/actions/workflows/validate.yml)
+[![security](https://github.com/RijulBhardwaj/engineering-operating-system/actions/workflows/security.yml/badge.svg)](https://github.com/RijulBhardwaj/engineering-operating-system/actions/workflows/security.yml)
+![Shell](https://img.shields.io/badge/bootstrap-Bash%20%2B%20PowerShell-4eaa25)
+![Docs](https://img.shields.io/badge/config-Markdown%20%2B%20JSON%20Schema-083fa1)
+
+</div>
 
 Rijul Bhardwaj's personal, GitHub-backed engineering infrastructure. This repository is the canonical source of truth for engineering standards, agent definitions, workflows, and knowledge that apply across every project and every machine. Local Claude installations bootstrap and sync *against* this repo — they do not hold their own copy of the truth.
 
@@ -7,6 +18,18 @@ Rijul Bhardwaj's personal, GitHub-backed engineering infrastructure. This reposi
 - **Not** a single CLAUDE.md file.
 - **Not** project-specific.
 - A layered configuration + knowledge + workflow system: global rules, reusable agent personas, ADR-driven architecture process, CI quality gates, and a project registry, all version-controlled.
+
+## How it fits together
+
+```mermaid
+flowchart LR
+    G[Global ~/.claude/CLAUDE.md] --> R[CLAUDE.md router]
+    R --> RU[.claude rules + agent personas]
+    R --> W[workflows: spec, loops, review, deploy]
+    R --> H[harness: agents, ADRs, execution]
+    W --> CI[GitHub Actions: validate + security]
+    H --> P[projects registry]
+```
 
 ## Layout
 
@@ -32,12 +55,16 @@ cd engineering-operating-system
 bash bootstrap/install.sh      # Linux/macOS
 # or
 pwsh bootstrap/install.ps1     # Windows
-bash bootstrap/doctor.sh       # verify
+bash bootstrap/doctor.sh       # verify (read-only; verified 2026-12-03: PASS=9 WARN=0 FAIL=0)
 ```
 
 ## Starting a new project
 
 See [`workflows/project-initialization/README.md`](workflows/project-initialization/README.md). Short version: discovery → PRD → architecture alternatives → ADR → implementation plan → branch → build → test → review → PR → merge. Do not skip the specification stage for anything non-trivial.
+
+## CI
+
+`validate.yml` runs ShellCheck on the bootstrap scripts and YAML syntax validation; `security.yml` runs secret scanning.
 
 ## Status
 
