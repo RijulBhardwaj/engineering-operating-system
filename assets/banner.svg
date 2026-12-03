@@ -1,10 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">
-<defs><linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#334155"/><stop offset="1" stop-color="#0b1020"/></linearGradient></defs>
-<rect width="1280" height="640" fill="url(#b)"/>
-<g transform="translate(140 192) scale(2.0)"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#334155"/><stop offset="1" stop-color="#334155" stop-opacity="0.82"/></linearGradient></defs>
-<rect width="128" height="128" rx="28" fill="url(#g)"/>
-<g fill="none" stroke="#fbbf24" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M64 28L98 46 64 64 30 46z"/><path d="M30 64l34 18 34-18"/><path d="M30 82l34 18 34-18"/></g>
-</g>
-<text x="440" y="300" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="60" font-weight="700" fill="#ffffff">Engineering Operating System</text>
-<text x="440" y="360" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="30" fill="#fbbf24">Rules, agents, ADRs and CI gates for AI-assisted development</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-labelledby="t d">
+<title id="t">Engineering Operating System: global rules, agent personas, ADRs, CI gates and a project registry</title>
+<desc id="d">Engineering Operating System: global rules, agent personas, ADRs, CI gates and a project registry</desc>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#cbd5e1"/></marker></defs>
+<rect width="1200" height="420" rx="24" fill="#0b1020"/>
+<rect x="1" y="1" width="1198" height="418" rx="24" fill="none" stroke="#3b4a6b" stroke-width="2"/>
+<g transform="translate(56 48) scale(0.5625)"><rect width="128" height="128" rx="28" fill="#334155"/><g fill="none" stroke="#fbbf24" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M64 28L98 46 64 64 30 46z"/><path d="M30 64l34 18 34-18"/><path d="M30 82l34 18 34-18"/></g></g>
+<text x="148" y="96" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="20" font-weight="700" fill="#86efac" text-anchor="start" letter-spacing="2">ENGINEERING INFRA</text>
+<text x="56" y="186" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="52" font-weight="700" fill="#f1f5f9" text-anchor="start">Engineering</text>
+<text x="56" y="248" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="52" font-weight="700" fill="#f1f5f9" text-anchor="start">Operating System</text>
+<text x="56" y="288" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="24" font-weight="400" fill="#cbd5e1" text-anchor="start">Global rules, agent personas, an ADR process,</text>
+<text x="56" y="322" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="24" font-weight="400" fill="#cbd5e1" text-anchor="start">CI gates and a project registry, all</text>
+<text x="56" y="356" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="24" font-weight="400" fill="#cbd5e1" text-anchor="start">version-controlled.</text>
+<rect x="690" y="40" width="454" height="340" rx="18" fill="#131c36" stroke="#3b4a6b" stroke-width="2"/>
+<text x="718" y="84" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#86efac" text-anchor="start" letter-spacing="2">WHAT IS VERSIONED</text>
+<text x="718" y="132" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="600" fill="#86efac" text-anchor="start">RULES</text>
+<text x="718" y="162" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="24" font-weight="600" fill="#f1f5f9" text-anchor="start">global rules + agent personas</text>
+<text x="718" y="194" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="600" fill="#86efac" text-anchor="start">PROCESS</text>
+<text x="718" y="224" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="24" font-weight="600" fill="#f1f5f9" text-anchor="start">spec, ADR, build, test, review</text>
+<text x="718" y="256" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="600" fill="#86efac" text-anchor="start">GATES</text>
+<text x="718" y="286" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="24" font-weight="600" fill="#f1f5f9" text-anchor="start">ShellCheck, YAML, secret scan</text>
+<text x="718" y="318" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="600" fill="#86efac" text-anchor="start">DOCTOR</text>
+<text x="718" y="348" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="24" font-weight="600" fill="#f1f5f9" text-anchor="start">PASS=9 WARN=0 FAIL=0</text>
 </svg>

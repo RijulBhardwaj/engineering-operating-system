@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/logo.svg" width="120" alt="logo">
+<img src="assets/banner.svg" width="100%" alt="Engineering Operating System: global rules, agent personas, ADRs, CI gates and a project registry">
 
 # Engineering Operating System
 
@@ -11,7 +11,7 @@
 ![Shell](https://img.shields.io/badge/bootstrap-Bash%20%2B%20PowerShell-4eaa25)
 ![Docs](https://img.shields.io/badge/config-Markdown%20%2B%20JSON%20Schema-083fa1)
 
-<p><a href="#features">Features</a> · <a href="#architecture">Architecture</a> · <a href="#quickstart">Quickstart</a> · <a href="#results">Results</a> · <a href="#roadmap">Roadmap</a></p>
+<p><a href="#features">Features</a> · <a href="#architecture">Architecture</a> · <a href="#results">Results</a> · <a href="#quickstart">Quickstart</a> · <a href="#roadmap">Roadmap</a></p>
 
 </div>
 
@@ -23,17 +23,9 @@ Rijul Bhardwaj's personal, GitHub-backed engineering infrastructure. This reposi
 - **Not** project-specific.
 - A layered configuration + knowledge + workflow system: global rules, reusable agent personas, ADR-driven architecture process, CI quality gates, and a project registry, all version-controlled.
 
-## How it fits together
+## Architecture
 
-```mermaid
-flowchart LR
-    G[Global ~/.claude/CLAUDE.md] --> R[CLAUDE.md router]
-    R --> RU[.claude rules + agent personas]
-    R --> W[workflows: spec, loops, review, deploy]
-    R --> H[harness: agents, ADRs, execution]
-    W --> CI[GitHub Actions: validate + security]
-    H --> P[projects registry]
-```
+<img src="assets/architecture.svg" width="100%" alt="A global CLAUDE.md feeds a thin CLAUDE.md router, which points to rules and agent personas, workflows and a harness. Workflows feed CI gates (validate and security); the harness feeds the projects registry.">
 
 ## Layout
 
@@ -51,7 +43,11 @@ flowchart LR
 | [`projects/`](projects/) | Project registry — one entry per active project. |
 | [`schemas/`](schemas/) | JSON schemas for project/agent/audit-event/config records. |
 
-## Quick start (new machine)
+## Results
+
+Bootstrapped 2026-10-31. See [`FINAL_IMPLEMENTATION_REPORT.md`](FINAL_IMPLEMENTATION_REPORT.md) for what's implemented, what's stubbed, and what's intentionally not built yet.
+
+## Quickstart
 
 ```bash
 git clone https://github.com/RijulBhardwaj/engineering-operating-system.git
@@ -69,10 +65,6 @@ See [`workflows/project-initialization/README.md`](workflows/project-initializat
 ## CI
 
 `validate.yml` runs ShellCheck on the bootstrap scripts and YAML syntax validation; `security.yml` runs secret scanning.
-
-## Results
-
-Bootstrapped 2026-10-31. See [`FINAL_IMPLEMENTATION_REPORT.md`](FINAL_IMPLEMENTATION_REPORT.md) for what's implemented, what's stubbed, and what's intentionally not built yet.
 
 ## Roadmap
 
