@@ -2,20 +2,35 @@
 
 <img src="assets/banner.svg" width="100%" alt="Engineering Operating System: global rules, agent personas, ADRs, CI gates and a project registry">
 
-# Engineering Operating System
+<h1><img src="assets/mascot.svg" width="140" align="absmiddle" alt="Mascot: a robot foreman with a hard hat, clipboard and gear"> Engineering Operating System</h1>
 
-**A GitHub-backed engineering OS for AI-assisted development: global rules, agent personas, an ADR process, CI gates and a project registry, all versioned.**
+<p><b>A GitHub-backed engineering OS for AI-assisted development.</b><br><b>Global rules, agent personas, ADRs, CI gates and a project registry.</b></p>
 
-[![validate](https://github.com/RijulBhardwaj/engineering-operating-system/actions/workflows/validate.yml/badge.svg)](https://github.com/RijulBhardwaj/engineering-operating-system/actions/workflows/validate.yml)
-[![security](https://github.com/RijulBhardwaj/engineering-operating-system/actions/workflows/security.yml/badge.svg)](https://github.com/RijulBhardwaj/engineering-operating-system/actions/workflows/security.yml)
-![Shell](https://img.shields.io/badge/bootstrap-Bash%20%2B%20PowerShell-4eaa25)
-![Docs](https://img.shields.io/badge/config-Markdown%20%2B%20JSON%20Schema-083fa1)
+<a href="#quickstart"><img src="https://readme-typing-svg.demolab.com/?font=Fira+Code&color=22C55E&background=0D1117&width=600&lines=bash+bootstrap/doctor.sh" alt="Terminal: bash bootstrap/doctor.sh"></a>
+
+<p>
+<img src="https://img.shields.io/badge/CHECKS-9%20PASS%20%C2%B7%200%20FAIL-22C55E?style=for-the-badge&logo=gnubash&logoColor=white" alt="Doctor checks: 9 pass, 0 warn, 0 fail"> <img src="https://img.shields.io/badge/STACK-Bash%20%C2%B7%20PowerShell%20%C2%B7%20Markdown-4EAA25?style=for-the-badge&logo=powershell&logoColor=white" alt="Stack: Bash, PowerShell, Markdown"> <img src="https://img.shields.io/badge/STATUS-ACTIVE%20%C2%B7%20PUBLIC-0EA5E9?style=for-the-badge" alt="Status: active, public">
+</p>
+
+<p>
+<img src="https://img.shields.io/badge/Bash-4EAA25?style=flat&logo=gnubash&logoColor=white" alt="Bash"> <img src="https://img.shields.io/badge/PowerShell-5391FE?style=flat&logo=powershell&logoColor=white" alt="PowerShell"> <img src="https://img.shields.io/badge/Markdown-083FA1?style=flat&logo=markdown&logoColor=white" alt="Markdown"> <img src="https://img.shields.io/badge/JSON%20Schema-000000?style=flat&logo=json&logoColor=white" alt="JSON Schema"> <img src="https://img.shields.io/badge/GitHub%20Actions-2088FF?style=flat&logo=githubactions&logoColor=white" alt="GitHub Actions"> <a href="https://github.com/RijulBhardwaj/engineering-operating-system/actions/workflows/validate.yml"><img src="https://github.com/RijulBhardwaj/engineering-operating-system/actions/workflows/validate.yml/badge.svg" alt="CI status 1"></a> <a href="https://github.com/RijulBhardwaj/engineering-operating-system/actions/workflows/security.yml"><img src="https://github.com/RijulBhardwaj/engineering-operating-system/actions/workflows/security.yml/badge.svg" alt="CI status 2"></a>
+</p>
 
 <p><a href="#features">Features</a> · <a href="#architecture">Architecture</a> · <a href="#results">Results</a> · <a href="#quickstart">Quickstart</a> · <a href="#roadmap">Roadmap</a></p>
+
+<img src="assets/story.svg" width="100%" alt="Three comic panels: new projects start with no rules, one repo holds rules, agents and ADRs, doctor.sh reports PASS=9 WARN=0 FAIL=0.">
 
 </div>
 
 Rijul Bhardwaj's personal, GitHub-backed engineering infrastructure. This repository is the canonical source of truth for engineering standards, agent definitions, workflows, and knowledge that apply across every project and every machine. Local Claude installations bootstrap and sync *against* this repo — they do not hold their own copy of the truth.
+
+## 📰 News
+
+- **2026-12-03**: README polish.
+- **2026-11-27**: Branch-protection policy matched to GitHub; secret-scanning claim corrected.
+- **2026-11-25**: Generic video-generation toolkit module added to the harness; @remotion/three proven.
+- **2026-11-25**: Wan2GP low-VRAM video evaluation, VRAM gap closed.
+- **2026-11-24**: CLI-Anything registered in tools.yaml.
 
 ## Features
 
