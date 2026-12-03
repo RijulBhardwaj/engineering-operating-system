@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">
+<defs><linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#334155"/><stop offset="1" stop-color="#0b1020"/></linearGradient></defs>
+<rect width="1280" height="640" fill="url(#b)"/>
+<g transform="translate(140 192) scale(2.0)"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#334155"/><stop offset="1" stop-color="#334155" stop-opacity="0.82"/></linearGradient></defs>
+<rect width="128" height="128" rx="28" fill="url(#g)"/>
+<g fill="none" stroke="#fbbf24" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M64 28L98 46 64 64 30 46z"/><path d="M30 64l34 18 34-18"/><path d="M30 82l34 18 34-18"/></g>
+</g>
+<text x="440" y="300" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="60" font-weight="700" fill="#ffffff">Engineering Operating System</text>
+<text x="440" y="360" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="30" fill="#fbbf24">Rules, agents, ADRs and CI gates for AI-assisted development</text>
+</svg>
