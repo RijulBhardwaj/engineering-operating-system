@@ -1,0 +1,108 @@
+"""REQ-1: guard_bash.py denies high-risk commands and allows ordinary ones."""
+import json
+import subprocess
+
+import pytest
+
+from conftest import PY, run, script
+
+DENY = [
+    "git push -f",
+    "git push --force origin feat",
+    "git push origin +main",
+    "git push -uf origin feat",
+    "git -c core.x=y push --force",
+    "git -C /tmp/x push -f origin feat",
+    'bash -c "git push --force origin x"',
+    "sh -c 'cd x && git push -f'",
+    'eval "git push -f"',
+    "make && git commit --no-verify -m wip",
+    "git commit -n -m wip",
+    "git commit -anm wip",
+    "git push --no-verify",
+    "git push --force-with-lease origin main",
+    "git push --force-with-lease origin feat:main",
+    "rm -rf /",
+    "rm -rf ~",
+    "rm -fr $HOME",
+    "rm -rf .",
+    "rm -rf ./",
+    "rm -rf *",
+    "rm -r -f ..",
+    "sudo rm -rf /",
+    "FOO=1 git push -f",
+    "ls; git push -f",
+    "echo x | git commit --no-verify -F -",
+]
+ALLOW = [
+    "git push origin feat",
+    "git push -u origin claude/x",
+    "git push --force-with-lease origin feat",
+    'git commit -m "explain why --no-verify is banned"',
+    "git commit -m 'never use git push -f'",
+    "git commit --amend -m x",
+    "git commit -am x",
+    "rm -rf build",
+    "rm -rf ./node_modules",
+    "rm -f /tmp/x.log",
+    "rm -r docs/old",
+    "echo git push -f",
+    "git log --oneline -n 5",
+    "git reset --hard HEAD~1",  # tmp dir is not on main/master
+    "grep -rn -- --force src",
+    "pytest -q",
+]
+
+
+def guard(cmd, cwd):
+    p = run([PY, script("hooks/guard_bash.py")], input=json.dumps({"tool_input": {"command": cmd}, "cwd": str(cwd)}))
+    assert p.returncode == 0, p.out
+    return json.loads(p.stdout)["hookSpecificOutput"] if p.stdout.strip() else None
+
+
+@pytest.mark.parametrize("cmd", DENY)
+def test_denies(cmd, tmp_path):
+    out = guard(cmd, tmp_path)
+    assert out and out["permissionDecision"] == "deny", cmd
+    assert out["hookEventName"] == "PreToolUse" and out["permissionDecisionReason"]
+
+
+@pytest.mark.parametrize("cmd", ALLOW)
+def test_allows(cmd, tmp_path):
+    assert guard(cmd, tmp_path) is None, cmd
+
+
+def test_reset_hard_denied_on_main(tmp_path):
+    subprocess.run(["git", "init", "-q", "-b", "main", str(tmp_path)], check=True)
+    out = guard("git reset --hard HEAD~1", tmp_path)
+    assert out and out["permissionDecision"] == "deny"
+
+
+def test_unbalanced_quotes_fall_back_to_raw_check(tmp_path):
+    assert guard("git push -f 'oops", tmp_path)
+    assert guard("echo 'oops", tmp_path) is None
+
+
+@pytest.mark.parametrize("payload", ["not json", "{}", '{"tool_input": null}'])
+def test_bad_payload_fails_open(payload):
+    p = run([PY, script("hooks/guard_bash.py")], input=payload)
+    assert p.returncode == 0 and "deny" not in p.stdout
+
+
+def test_runner_fails_open_without_python(tmp_path):
+    p = run(["/bin/bash", script("hooks/run-py.sh"), script("hooks/guard_bash.py")],
+            env={"PATH": str(tmp_path), "EOS_PYTHON": ""}, input='{"tool_input":{"command":"git push -f"}}')
+    assert p.returncode == 0 and "no Python found" in p.stderr
+
+
+def test_runner_fails_open_on_crash(tmp_path):
+    bad = tmp_path / "boom.py"
+    bad.write_text("raise SystemExit(7)\n")
+    p = run(["bash", script("hooks/run-py.sh"), bad], input="")
+    assert p.returncode == 0 and "fail-open" in p.stderr
+
+
+def test_runner_passes_deliberate_block(tmp_path):
+    blk = tmp_path / "blk.py"
+    blk.write_text("raise SystemExit(2)\n")
+    assert run(["bash", script("hooks/run-py.sh"), blk], input="").returncode == 2

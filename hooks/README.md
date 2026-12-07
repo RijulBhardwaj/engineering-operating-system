@@ -3,6 +3,8 @@
 | Hook | State | Behaviour |
 |---|---|---|
 | `SessionStart` in `hooks.json` | on by default | Prints the EOS stage status when the project has a `docs/eos/` folder. Silent otherwise. Always exits 0; it can never block a session. |
+| `PreToolUse` Bash guard, `scripts/hooks/guard_bash.py` | on | Denies force-push (`-f`, `--force`, `+ref`; `--force-with-lease` only toward main/master), `--no-verify` / `commit -n`, `reset --hard` while on main/master, and `rm -rf` of `/`, `~`, `$HOME`, `.`, `..`, `*`. Re-parses `bash -c` / `eval`. Quoted text (a commit message that mentions `--no-verify`) is allowed. |
+| `Stop` QA-gate check, `scripts/hooks/stop_gate.py` | on in EOS projects at stage 5+ | Blocks the session from finishing once when `docs/eos/gate-report.json` is missing, failing, or stale (its `source_fingerprint` no longer matches the code). Docs-only turns never make it stale. Never blocks twice in a row (`stop_hook_active`). Opt out per project with `enforce_gate: false` in `docs/eos/project.yaml`; a visible warning then shows on every stop. |
 | Audit event writer, `audit-event.hooks.example.json` | **off** (opt-in) | Appends a schema-valid event to the audit log after tool use. No network. |
 
 ## Enabling the audit hook
@@ -12,5 +14,11 @@ The plugin loader reads only `hooks.json`, so the audit hook ships as an example
 1. Copy the `PostToolUse` block from `hooks/audit-event.hooks.example.json` into your project's `.claude/settings.json` (or `settings.local.json`) under `"hooks"`.
 2. Replace `${CLAUDE_PLUGIN_ROOT}` with the absolute path of the installed plugin if your settings file does not expand it.
 3. The example runs `audit-event.sh --hook`, which reads the hook payload on stdin and appends one JSON line to `${CLAUDE_PROJECT_DIR}/observability/audit/YYYY-MM-DD.jsonl` (override with `EOS_AUDIT_DIR`). Run `scripts/hooks/audit-event.sh --help` before relying on it.
+
+## Failure behaviour and limits
+
+- Every hook **fails open**: `scripts/hooks/run-py.sh` picks `$EOS_PYTHON`, `python3`, `python`, then `py -3`; with no interpreter, or if a script crashes, it prints one warning and exits 0. A broken hook never stops a session.
+- The guard is a seatbelt against accidents, not a sandbox against a determined agent: it does not resolve variable indirection (`$CMD`), and the agent could edit `enforce_gate`. Tamper-resistant enforcement is out of scope for this plugin.
+- Try the guard without a session: `echo '{"tool_input":{"command":"git push -f"}}' | python3 scripts/hooks/guard_bash.py`.
 
 To disable the status hook, turn the plugin off or remove the `SessionStart` entry from your own copy.

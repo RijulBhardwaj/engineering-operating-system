@@ -102,7 +102,9 @@ else
 fi
 
 OVERALL=passed; [ "$FAILED" = 1 ] && OVERALL=failed
-STEPS_DIR="$STEPS" DIR="$DIR" STACKS="$STACKS" STARTED="$STARTED" OVERALL="$OVERALL" "$PY" - "$REPORT" <<'PYEOF'
+# Same fingerprint the Stop hook compares against, so a later source edit marks this report stale.
+FP="$("$PY" "$(dirname "${BASH_SOURCE[0]}")/../hooks/stop_gate.py" --fingerprint "$DIR" 2>/dev/null || true)"
+FP="$FP" STEPS_DIR="$STEPS" DIR="$DIR" STACKS="$STACKS" STARTED="$STARTED" OVERALL="$OVERALL" "$PY" - "$REPORT" <<'PYEOF'
 import glob, json, os, sys
 d = os.environ["STEPS_DIR"]
 steps = []
@@ -113,7 +115,7 @@ for name_f in sorted(glob.glob(d + "/*.name")):
     steps.append({"name": rd(".name"), "status": rd(".status"), "exit_code": int(ex) if ex else None,
                   "reason": rd(".reason") or None, "output_tail": rd(".out").splitlines()})
 rep = {"schema_version": 1, "project_dir": os.path.basename(os.environ["DIR"]), "stacks": os.environ["STACKS"].split(),
-       "started_at": os.environ["STARTED"], "overall": os.environ["OVERALL"], "steps": steps}
+       "started_at": os.environ["STARTED"], "overall": os.environ["OVERALL"], "source_fingerprint": os.environ.get("FP") or None, "steps": steps}
 open(sys.argv[1], "w").write(json.dumps(rep, indent=2) + "\n")
 PYEOF
 echo "== gate: $OVERALL (report: $REPORT)"
