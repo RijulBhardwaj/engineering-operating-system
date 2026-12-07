@@ -32,6 +32,23 @@ Rijul Bhardwaj's personal, GitHub-backed engineering infrastructure. This reposi
 - **2026-11-25**: Wan2GP low-VRAM video evaluation, VRAM gap closed.
 - **2026-11-24**: CLI-Anything registered in tools.yaml.
 
+## At a glance
+
+<!-- counts:start -->
+| Component | Count |
+|---|---|
+| Rules (`.claude/rules/`) | 13 |
+| Agent personas (`.claude/agents/`) | 15 |
+| Policies (`policies/`) | 9 |
+| Templates (`templates/`, files) | 11 |
+| Schemas (`schemas/`) | 5 |
+| Skills (`skills/`) | 0 |
+| Harness modules (`harness/`) | 20 |
+| Workflows (`workflows/`) | 8 |
+<!-- counts:end -->
+
+(Rewritten by `scripts/validate/counts.py`; do not edit between the markers by hand.)
+
 ## Features
 
 - **Not** a single CLAUDE.md file.
