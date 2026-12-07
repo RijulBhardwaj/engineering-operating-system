@@ -146,7 +146,7 @@ def git_sub(toks):
 
 
 DEPLOY = {  # program -> subcommands that change shared state (None = any use)
-    "kubectl": {"apply", "delete", "create", "replace", "patch", "scale", "rollout", "set"},
+    "kubectl": {"apply", "delete", "create", "replace", "patch", "scale", "set", "drain", "cordon"},
     "terraform": {"apply", "destroy", "import"}, "tofu": {"apply", "destroy", "import"},
     "helm": {"install", "upgrade", "uninstall", "rollback", "delete"},
     "docker": {"push"}, "podman": {"push"},
@@ -155,15 +155,28 @@ DEPLOY = {  # program -> subcommands that change shared state (None = any use)
     "fly": {"deploy"}, "flyctl": {"deploy"}, "firebase": {"deploy"}, "netlify": {"deploy"},
     "serverless": {"deploy"}, "sls": {"deploy"}, "cdk": {"deploy", "destroy"},
     "pulumi": {"up", "destroy"}, "heroku": {"releases:rollback"}, "eb": {"deploy"},
+    "poetry": {"publish"}, "uv": {"publish"}, "hatch": {"publish"}, "flit": {"publish"}, "bun": {"publish"},
+    "wrangler": {"deploy", "publish"}, "railway": {"up"}, "render": {"deploy"}, "ansible-playbook": None,
+    "gcloud": {"deploy"}, "aws": {"deploy", "update-stack", "create-stack", "delete-stack"}, "az": {"deploy"},
+    "supabase": {"push", "deploy"}, "skaffold": {"run", "deploy"}, "argocd": {"sync"},
 }
+WRAPPERS = {"npx", "pnpx", "bunx", "pipx", "dotenv"}
+SCRIPT_RUNNERS = {"npm", "pnpm", "yarn", "bun", "make", "just", "task"}
+SCRIPT_WORDS = re.compile(r"(?i)deploy|release|publish|promote|rollout")
 
 
 def ask_seg(toks, cwd):
     """Actions with shared or external effect: ask the human (human-approval-points policy)."""
     prog = toks[0].rsplit("/", 1)[-1]
     args = toks[1:]
+    while prog in WRAPPERS and args:  # npx vercel --prod -> vercel --prod
+        prog, args = args[0].rsplit("/", 1)[-1], args[1:]
+    if re.fullmatch(r"python[0-9.]*|py", prog) and args[:1] == ["-m"] and len(args) > 1:
+        prog, args = args[1], args[2:]  # python -m twine upload -> twine upload
     if prog == "git":
         sub, rest = git_sub(toks)
+        if sub == "merge" and "--abort" not in rest and current_branch(cwd) in PROTECTED:
+            return "merge into main/master"
         if sub == "push":
             refs = [a for a in rest if not a.startswith("-")]
             targets = {r.split(":")[-1].replace("refs/heads/", "") for r in refs[1:]}
@@ -177,17 +190,33 @@ def ask_seg(toks, cwd):
     if prog == "gh":
         if args[:2] == ["pr", "merge"] or args[:2] == ["release", "create"]:
             return f"gh {args[0]} {args[1]}"
+        if args[:2] == ["workflow", "run"]:
+            return "gh workflow run can trigger a deploy"
         if args[:1] == ["api"] and re.search(r"/pulls/\d+/merge\b|/merges\b", " ".join(args)):
             return "merge through the GitHub API"
         return None
-    if prog == "vercel" and ("--prod" in args or "deploy" in args and "--prod" in args):
+    if prog == "vercel" and "--prod" in args:
         return "production deploy"
+    if prog in SCRIPT_RUNNERS:  # npm run deploy, make release, ...
+        words = [a for a in args if not a.startswith("-")]
+        if prog in {"npm", "pnpm", "yarn", "bun"}:
+            target = words[1] if words[:1] in (["run"], ["run-script"]) and len(words) > 1 else None
+        else:
+            target = words[0] if words else None
+        if target and SCRIPT_WORDS.search(target) and "--dry-run" not in args:
+            return f"{prog} {target} looks like a deploy or release script"
+    if prog in DEPLOY and DEPLOY[prog] is None:
+        return f"{prog} changes shared or external state"
+    if prog == "kubectl" and any(a == "rollout" for a in args):
+        words = [a for a in args if not a.startswith("-")]
+        if words[words.index("rollout") + 1:words.index("rollout") + 2] in (["restart"], ["undo"], ["pause"], ["resume"]):
+            return "kubectl rollout changes a live deployment"
     subs = DEPLOY.get(prog)
     if subs and args:
         if any(a in {"--dry-run", "--dryrun"} or a.startswith("--dry-run=") for a in args):
             return None
         # first few positional words, so option values like `-n prod` do not hide the subcommand
-        words = [a for a in args if not a.startswith("-")][:3]
+        words = [a for a in args if not a.startswith("-")][:4]
         hit = next((w for w in words if w in subs), None)
         if hit:
             return f"{prog} {hit} changes shared or external state"

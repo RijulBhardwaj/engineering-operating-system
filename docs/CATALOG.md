@@ -54,9 +54,9 @@ CC-BY-SA items are reference-only. Source of truth: `registry/factory-catalog.ya
 | 9 Performance | eos-validate | performance-engineer | wshobson agents and plugins | wshobson/agents | MIT | Performance-related agents in the collection. |
 | 9 Supply chain | eos-validate | dependency-auditor | supply-chain-risk-auditor | trailofbits/skills | CC-BY-SA-4.0 | Dependency risk review (reference only). |
 | 9 Supply chain | eos-validate | dependency-auditor | semgrep-rule-creator | trailofbits/skills | CC-BY-SA-4.0 | Custom Semgrep rules (reference only). |
-| 10 Documentation | eos-ship | technical-writer | docx | anthropics/skills | Apache-2.0 | Word document output. |
-| 10 Documentation | eos-ship | technical-writer | pdf | anthropics/skills | Apache-2.0 | PDF output. |
-| 10 Documentation | eos-ship | technical-writer | pptx | anthropics/skills | Apache-2.0 | Slide deck output. |
+| 10 Documentation | eos-ship | technical-writer | docx | anthropics/skills | unverified: may be source-available, not open source | Word document output. |
+| 10 Documentation | eos-ship | technical-writer | pdf | anthropics/skills | unverified: may be source-available, not open source | PDF output. |
+| 10 Documentation | eos-ship | technical-writer | pptx | anthropics/skills | unverified: may be source-available, not open source | Slide deck output. |
 | 10 Release | eos-ship | release-manager, devops-engineer, cloud-engineer | finishing-a-development-branch | obra/superpowers | MIT | Merge, PR or discard options at branch end. |
 | 10 Release | eos-ship | release-manager, devops-engineer, cloud-engineer | commit-commands | anthropics/claude-plugins-official | unverified (per plugin) (not verified) | Commit and PR helper commands. |
 | 10 Release | eos-ship | release-manager, devops-engineer, cloud-engineer | pr-review-toolkit | anthropics/claude-plugins-official | unverified (per plugin) (not verified) | PR review helpers. |

@@ -418,22 +418,22 @@ stages:
   - name: docx
     kind: skill
     repo: anthropics/skills
-    licence: Apache-2.0
-    licence_verified: true
+    licence: see repo (document skills may be source-available, not open source)
+    licence_verified: false
     install: see repo README
     why: Word document output.
   - name: pdf
     kind: skill
     repo: anthropics/skills
-    licence: Apache-2.0
-    licence_verified: true
+    licence: see repo (document skills may be source-available, not open source)
+    licence_verified: false
     install: see repo README
     why: PDF output.
   - name: pptx
     kind: skill
     repo: anthropics/skills
-    licence: Apache-2.0
-    licence_verified: true
+    licence: see repo (document skills may be source-available, not open source)
+    licence_verified: false
     install: see repo README
     why: Slide deck output.
 - id: release

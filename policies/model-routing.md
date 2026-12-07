@@ -17,7 +17,7 @@ Why: the expensive tier adds value only where judgement is hard; everywhere else
    Why: escalating on a hunch hides prompts that were simply too vague.
 3. Never escalate by retrying the same prompt on a bigger model; fix the spec first.
 4. Every agent definition sets `model:` in its frontmatter. An agent with no `model:` is a defect.
-5. Reviewers and verifiers use the most capable tier, and are a different session from the author.
+5. Plan reviewers, adversarial verifiers, security reviewers and the final ship verdict use the most capable tier. First-pass code review (code-reviewer, performance and dependency reviewers) may run on the mid tier because the adversarial verifier re-checks every CONFIRMED finding. Every reviewer is a different session from the author.
 6. Set effort to match the task: low for lookups and mechanical work, medium for normal implementation, high for architecture, security and adversarial review. Do not run high effort by default.
 7. A trivial change (typo, one-line fix) gets the smallest tier that can do it and skips specialist agents.
 8. Record any tier override and its reason in the stage artifact under `docs/eos/`.

@@ -59,6 +59,8 @@ def main():
                 r.error(where, "tools include Agent/Task: agents never spawn agents")
             elif base not in TOOLS and not base.startswith("mcp__"):
                 r.error(where, f"unknown tool {t!r}")
+        if re.search(r"review|verifier|auditor|gatekeeper", f.stem) and {t.split("(")[0] for t in tools} & {"Write", "Edit", "NotebookEdit"}:
+            r.error(where, "reviewer/verifier/auditor agents must not have Write or Edit (no self-fixing)")
         if str(fm.get("model")) not in MODELS:
             r.error(where, f"model {fm.get('model')!r} not in {sorted(MODELS)}")
         names.add(f.stem)

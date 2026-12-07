@@ -52,6 +52,21 @@ run() {
 }
 skip() { record "$1" skipped "" "" "$2"; }
 
+# run_net NAME CMD... -> like run, for tools that need the network (dependency audits): capped at
+# EOS_NET_TIMEOUT seconds (default 120); a timeout or a network error is "skipped" with the reason,
+# never "passed" and never a false "failed".
+run_net() {
+  local name="$1"; shift
+  local out="$STEPS/run.out" rc t="${EOS_NET_TIMEOUT:-120}"
+  if command -v timeout >/dev/null 2>&1; then (cd "$DIR" && timeout "$t" "$@") >"$out" 2>&1; rc=$?
+  else (cd "$DIR" && "$@") >"$out" 2>&1; rc=$?; fi
+  if [ "$rc" -eq 0 ]; then record "$name" passed 0 "$out"
+  elif [ "$rc" -eq 124 ]; then record "$name" skipped "" "$out" "timed out after ${t}s"
+  elif grep -Eqi 'ConnectionError|Max retries exceeded|ENOTFOUND|EAI_AGAIN|getaddrinfo|Name or service not known|Temporary failure in name resolution|Network is unreachable|network request .* failed|ECONNREFUSED|ETIMEDOUT' "$out"; then
+    record "$name" skipped "" "$out" "network unavailable"
+  else record "$name" failed "$rc" "$out"; fi
+}
+
 HAS_PY=0; HAS_NODE=0; HAS_SH=0
 { [ -f "$DIR/pyproject.toml" ] || [ -f "$DIR/setup.py" ] || [ -f "$DIR/requirements.txt" ] \
   || [ -n "$(find "$DIR" -maxdepth 3 -name '*.py' -not -path '*/node_modules/*' -not -path '*/.venv/*' -print -quit)" ]; } && HAS_PY=1
@@ -94,13 +109,13 @@ fi
 # --- dependency audit (offline tools only report what they can reach; a missing tool is skipped) ---
 if [ $HAS_PY = 1 ]; then
   if "$PY" -m pip_audit --version >/dev/null 2>&1; then
-    if [ -f "$DIR/requirements.txt" ]; then run "python dependency audit (pip-audit)" "$PY" -m pip_audit -r requirements.txt --progress-spinner off
-    elif [ -f "$DIR/pyproject.toml" ]; then run "python dependency audit (pip-audit)" "$PY" -m pip_audit --progress-spinner off .
+    if [ -f "$DIR/requirements.txt" ]; then run_net "python dependency audit (pip-audit)" "$PY" -m pip_audit -r requirements.txt --progress-spinner off
+    elif [ -f "$DIR/pyproject.toml" ]; then run_net "python dependency audit (pip-audit)" "$PY" -m pip_audit --progress-spinner off .
     else skip "python dependency audit (pip-audit)" "no requirements.txt or pyproject.toml"; fi
   else skip "python dependency audit (pip-audit)" "pip-audit not installed"; fi
 fi
 if [ $HAS_NODE = 1 ]; then
-  if command -v npm >/dev/null 2>&1 && [ -f "$DIR/package-lock.json" ]; then run "node dependency audit (npm audit)" npm audit --audit-level=high
+  if command -v npm >/dev/null 2>&1 && [ -f "$DIR/package-lock.json" ]; then run_net "node dependency audit (npm audit)" npm audit --audit-level=high
   else skip "node dependency audit (npm audit)" "npm or package-lock.json missing"; fi
 fi
 
@@ -111,7 +126,7 @@ SG_CFG="${EOS_SEMGREP_CONFIG:-}"
 if [ -n "$SG_CFG" ] && command -v semgrep >/dev/null 2>&1; then
   run "SAST (semgrep, config $SG_CFG)" semgrep scan --config "$SG_CFG" --metrics=off --error --quiet
 elif [ $HAS_PY = 1 ] && "$PY" -m bandit --version >/dev/null 2>&1; then
-  run "SAST (bandit)" "$PY" -m bandit -q -r . -x ./.venv,./node_modules,./tests,./test -ll
+  run "SAST (bandit: medium+ severity, tests excluded)" "$PY" -m bandit -q -r . -x ./.venv,./node_modules,./tests,./test -ll
 else
   skip "SAST" "no local semgrep config with semgrep installed, and bandit not installed for Python"
 fi

@@ -141,6 +141,21 @@ ASK = [
     "vercel --prod",
     "twine upload dist/*",
     "gh release create v1.0.0",
+    # review findings F2, F3 (wrappers and more deploy/publish tools)
+    "npx vercel --prod",
+    "vercel deploy --prod",
+    "poetry publish",
+    "uv publish",
+    "python -m twine upload dist/*",
+    "gcloud run deploy svc --image x",
+    "aws cloudformation deploy --template-file t.yaml",
+    "wrangler deploy",
+    "supabase db push",
+    "ansible-playbook site.yml",
+    "npm run deploy",
+    "make release",
+    "gh workflow run deploy.yml",
+    "kubectl rollout restart deploy/x",
 ]
 NO_ASK = [
     "git push origin feat",
@@ -154,6 +169,14 @@ NO_ASK = [
     "docker build -t app .",
     "git fetch origin main",
     "git log origin/main",
+    "kubectl rollout status deploy/x",
+    "npm run build",
+    "make test",
+    "gcloud config list",
+    "aws s3 ls",
+    "python -m pytest -q",
+    "npx eslint .",
+    "git merge feature",  # tmp dir is not on main
 ]
 
 
@@ -176,3 +199,10 @@ def test_plain_push_on_main_asks(tmp_path):
 
 def test_deny_wins_over_ask(tmp_path):
     assert guard("git push -f origin main", tmp_path)["permissionDecision"] == "deny"
+
+
+def test_merge_on_main_asks(tmp_path):
+    """Review finding F1."""
+    subprocess.run(["git", "init", "-q", "-b", "main", str(tmp_path)], check=True)
+    assert guard("git merge feature", tmp_path)["permissionDecision"] == "ask"
+    assert guard("git merge --abort", tmp_path) is None

@@ -21,3 +21,5 @@ Agents get the minimum tool scope the task needs. Scope is set per role in the a
 - Agent frontmatter `tools:` lists: `scripts/validate/agents_lint.py`.
 - `scripts/hooks/guard_bash.py` for destructive and publish commands.
 - Rules 2, 8, 9, 10: manual review.
+
+Reviewer, verifier, auditor and gatekeeper agents have no Write or Edit tool (checked by `scripts/validate/agents_lint.py`). Some keep Bash to run read-only commands (tests, `git diff`, audits); writing files through the shell is still forbidden for them and is a review finding if seen.
