@@ -1,0 +1,15 @@
+{
+  "artifact": "review-findings.md",
+  "base": "origin/main",
+  "findings": [
+    {
+      "id": "R-1",
+      "persona": "security",
+      "severity": "high",
+      "file": "src/a.py",
+      "line": 10,
+      "description": "unsanitised input",
+      "status": "open"
+    }
+  ]
+}

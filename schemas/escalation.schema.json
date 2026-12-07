@@ -1,0 +1,81 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Escalation",
+  "type": "object",
+  "required": [
+    "id",
+    "run_id",
+    "stage",
+    "reason",
+    "detail",
+    "opened_at",
+    "status"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^ESC-[0-9]+$"
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "stage": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 12
+    },
+    "reason": {
+      "enum": [
+        "loop_cap",
+        "repeat_failure",
+        "no_progress",
+        "wall_clock",
+        "cost",
+        "oscillation",
+        "review_rounds",
+        "manual"
+      ]
+    },
+    "detail": {
+      "type": "string"
+    },
+    "opened_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "status": {
+      "enum": [
+        "open",
+        "resolved"
+      ]
+    },
+    "resolved_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "approval_ref": {
+      "type": "string"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "resolved"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "resolved_at",
+          "approval_ref"
+        ]
+      }
+    }
+  ]
+}

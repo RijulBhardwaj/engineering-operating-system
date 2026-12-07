@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "tasks": [
+    {
+      "id": "T1",
+      "reqs": [
+        "REQ-1"
+      ],
+      "files": [
+        "src/a.py"
+      ],
+      "depends_on": [],
+      "max_iterations": 5,
+      "passes": false,
+      "touches_tests": true
+    }
+  ]
+}

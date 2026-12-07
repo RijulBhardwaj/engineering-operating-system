@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "tasks": [
+    {
+      "id": "T1",
+      "reqs": [
+        "R1"
+      ],
+      "files": [
+        "src/a.py"
+      ],
+      "acceptance_cmd": "pytest -q",
+      "depends_on": [],
+      "max_iterations": 5,
+      "passes": false,
+      "touches_tests": true
+    }
+  ]
+}
