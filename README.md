@@ -1,36 +1,64 @@
 <div align="center">
 
-<img src="assets/banner.svg" width="100%" alt="Engineering Operating System: global rules, agent personas, ADRs, CI gates and a project registry">
+<h1><img src="assets/mascot.svg" width="120" align="absmiddle" alt="Mascot: a robot foreman with a hard hat and clipboard"> Engineering Operating System</h1>
 
-<h1><img src="assets/mascot.svg" width="140" align="absmiddle" alt="Mascot: a robot foreman with a hard hat, clipboard and gear"> Engineering Operating System</h1>
-
-<p><b>A GitHub-backed engineering OS for AI-assisted development.</b><br><b>Global rules, agent personas, ADRs, CI gates and a project registry.</b></p>
-
-<a href="#quickstart"><img src="https://readme-typing-svg.demolab.com/?font=Fira+Code&color=22C55E&background=0D1117&width=600&lines=bash+bootstrap/doctor.sh" alt="Terminal: bash bootstrap/doctor.sh"></a>
+<p><b>A Claude Code plugin that runs software work through a staged, auditable lifecycle: requirements, spec, review, build/test loop, QA gate, ship.</b></p>
 
 <p>
-<img src="https://img.shields.io/badge/CHECKS-9%20PASS%20%C2%B7%200%20FAIL-22C55E?style=for-the-badge&logo=gnubash&logoColor=white" alt="Doctor checks: 9 pass, 0 warn, 0 fail"> <img src="https://img.shields.io/badge/STACK-Bash%20%C2%B7%20PowerShell%20%C2%B7%20Markdown-4EAA25?style=for-the-badge&logo=powershell&logoColor=white" alt="Stack: Bash, PowerShell, Markdown"> <img src="https://img.shields.io/badge/STATUS-ACTIVE%20%C2%B7%20PUBLIC-0EA5E9?style=for-the-badge" alt="Status: active, public">
+<a href="https://github.com/RijulBhardwaj/engineering-operating-system/actions/workflows/validate.yml"><img src="https://github.com/RijulBhardwaj/engineering-operating-system/actions/workflows/validate.yml/badge.svg" alt="validate workflow status"></a>
+<a href="https://github.com/RijulBhardwaj/engineering-operating-system/actions/workflows/security.yml"><img src="https://github.com/RijulBhardwaj/engineering-operating-system/actions/workflows/security.yml/badge.svg" alt="security workflow status"></a>
+<a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
 </p>
-
-<p>
-<img src="https://img.shields.io/badge/Bash-4EAA25?style=flat&logo=gnubash&logoColor=white" alt="Bash"> <img src="https://img.shields.io/badge/PowerShell-5391FE?style=flat&logo=powershell&logoColor=white" alt="PowerShell"> <img src="https://img.shields.io/badge/Markdown-083FA1?style=flat&logo=markdown&logoColor=white" alt="Markdown"> <img src="https://img.shields.io/badge/JSON%20Schema-000000?style=flat&logo=json&logoColor=white" alt="JSON Schema"> <img src="https://img.shields.io/badge/GitHub%20Actions-2088FF?style=flat&logo=githubactions&logoColor=white" alt="GitHub Actions"> <a href="https://github.com/RijulBhardwaj/engineering-operating-system/actions/workflows/validate.yml"><img src="https://github.com/RijulBhardwaj/engineering-operating-system/actions/workflows/validate.yml/badge.svg" alt="CI status 1"></a> <a href="https://github.com/RijulBhardwaj/engineering-operating-system/actions/workflows/security.yml"><img src="https://github.com/RijulBhardwaj/engineering-operating-system/actions/workflows/security.yml/badge.svg" alt="CI status 2"></a>
-</p>
-
-<p><a href="#features">Features</a> · <a href="#architecture">Architecture</a> · <a href="#results">Results</a> · <a href="#quickstart">Quickstart</a> · <a href="#roadmap">Roadmap</a></p>
-
-<img src="assets/story.svg" width="100%" alt="Three comic panels: new projects start with no rules, one repo holds rules, agents and ADRs, doctor.sh reports PASS=9 WARN=0 FAIL=0.">
 
 </div>
 
-Rijul Bhardwaj's personal, GitHub-backed engineering infrastructure. This repository is the canonical source of truth for engineering standards, agent definitions, workflows, and knowledge that apply across every project and every machine. Local Claude installations bootstrap and sync *against* this repo — they do not hold their own copy of the truth.
+`engineering-os` gives Claude eight skills, 15 agent personas, templates, policies and runnable validation scripts. Every loop has a cap and every stage writes a file you can inspect. The repository is also the owner's personal engineering setup, but nothing the plugin does depends on the owner's paths, accounts or global `CLAUDE.md`.
 
-## 📰 News
+## Install
 
-- **2026-12-03**: README polish.
-- **2026-11-27**: Branch-protection policy matched to GitHub; secret-scanning claim corrected.
-- **2026-11-25**: Generic video-generation toolkit module added to the harness; @remotion/three proven.
-- **2026-11-25**: Wan2GP low-VRAM video evaluation, VRAM gap closed.
-- **2026-11-24**: CLI-Anything registered in tools.yaml.
+```text
+/plugin marketplace add RijulBhardwaj/engineering-operating-system
+/plugin install engineering-os@eos
+```
+
+Skills then run as `/engineering-os:<skill>`.
+
+## 60-second quickstart
+
+In any project directory, inside Claude Code:
+
+1. `/engineering-os:eos` shows which of the 12 stages the project is in and what to do next. It reads `docs/eos/` and changes nothing.
+2. `/engineering-os:eos-init "add CSV export to the report page"` runs discovery and writes `docs/eos/PRD.md`.
+3. Continue with the skill the router names: `eos-spec`, `eos-adr`, `eos-build-loop`, `eos-review`, `eos-ship`.
+
+The same status check works without Claude: `bash scripts/eos-status.sh <project-dir>`. To try the scripts offline, `examples/sample-app/` is a small Python app with one seeded bug.
+
+## Skills
+
+| Skill | Stages | What it does | Writes (under the project's `docs/eos/`) |
+|---|---|---|---|
+| `eos` | all | Router: detects the stage, names the next skill | nothing |
+| `eos-init` | 1 | Discovery, PRD, project profile | `PRD.md`, `project.yaml` |
+| `eos-spec` | 2-3 | Design doc, then a review by a fresh "goldfish" subagent | `design.md`, `goldfish-review.md`, `test-plan.md` |
+| `eos-adr` | 4 | Compares architecture alternatives, records the decision | `adr/ADR-*.md` |
+| `eos-build-loop` | 5-7 | Task split, implement, run the QA gate in a capped fix loop | `tasks.md`, `build-log.md`, `gate-report.json` |
+| `eos-review` | 8 | Review council: separate reviewers plus an adversarial verifier | `review-findings.md` |
+| `eos-validate` | 9 | Runs the validation layers and explains failures | `validation.md` |
+| `eos-ship` | 10-12 | Merge readiness, deploy and verify, postmortem, retrospective | `SETUP_AND_RUN.md`, `ship-report.md`, `postmortem.md`, `retro.md` |
+
+Hooks: one advisory `SessionStart` hook prints stage status (and only when `docs/eos/` exists; it never blocks). An audit-event hook is documented in [`hooks/README.md`](hooks/README.md) and ships disabled.
+
+## The 12-stage flow
+
+```text
+1 requirements -> 2 plan -> 3 goldfish review -> 4 ADR -> 5 tasks -> 6 build
+   -> 7 QA gate -> 8 review council -> 9 infra/compliance/perf -> 10 ship
+   -> 11 monitor -> 12 retrospective
+```
+
+A defect returns to the stage that owns it (for example a failing gate goes back to stage 6, a rejected plan back to stage 2), never patched at the wrong layer. Full stage table, artifacts and loop-back table: [`workflows/end-to-end-development/`](workflows/end-to-end-development/README.md). Per-stage pages: [specification](workflows/specification-driven-development/README.md), [autonomous build](workflows/autonomous-development/README.md), [testing](workflows/testing/README.md), [code review](workflows/code-review/README.md), [deployment](workflows/deployment/README.md).
+
+Only a typo, a one-line fix or a mechanical rename skips the pipeline. Project size changes how deep each stage goes, not which stages exist.
 
 ## At a glance
 
@@ -47,57 +75,94 @@ Rijul Bhardwaj's personal, GitHub-backed engineering infrastructure. This reposi
 | Workflows (`workflows/`) | 8 |
 <!-- counts:end -->
 
-(Rewritten by `scripts/validate/counts.py`; do not edit between the markers by hand.)
+## Validation layers
 
-## Features
+Run everything with `bash scripts/validate/all.sh` (`--json` for machine output).
 
-- **Not** a single CLAUDE.md file.
-- **Not** project-specific.
-- A layered configuration + knowledge + workflow system: global rules, reusable agent personas, ADR-driven architecture process, CI quality gates, and a project registry, all version-controlled.
+| Layer | Checks |
+|---|---|
+| schemas | Registry, project and plugin JSON/YAML against `schemas/` |
+| skills-lint | Frontmatter, name equals folder, description with trigger phrase, under 500 lines, referenced files exist |
+| links | Internal markdown links and image paths resolve |
+| counts | README and `docs/generated/COUNTS.md` match the filesystem |
+| vendored | Every vendored skill folder has a licence or a notice entry |
+| shell | `bash -n` on scripts, ShellCheck if installed |
 
-## Architecture
+Other scripts: `scripts/gate/run.sh` (detect stack, lint, tests, secret scan, writes `gate-report.json`), `scripts/loops/build-fix-loop.sh` (capped fix loop), `scripts/eos-status.sh`, `scripts/hooks/audit-event.sh`, `bootstrap/doctor.sh` (`--json`, `--plugin-mode`).
 
-<img src="assets/architecture.svg" width="100%" alt="A global CLAUDE.md feeds a thin CLAUDE.md router, which points to rules and agent personas, workflows and a harness. Workflows feed CI gates (validate and security); the harness feeds the projects registry.">
+## Example results
 
-## Layout
+These files were produced by running the commands in this repository, not written by hand:
+
+- [`docs/examples/validate-all.txt`](docs/examples/validate-all.txt)
+- [`docs/examples/loop-run.txt`](docs/examples/loop-run.txt)
+- [`docs/examples/gate-report.json`](docs/examples/gate-report.json)
+
+`validate-all` (full output):
+
+```text
+$ scripts/validate/all.sh
+schemas      PASS
+skills-lint  PASS
+links        PASS
+counts       PASS
+vendored     PASS
+shell        PASS
+---
+validate-all: 6/6 layers passed
+exit code: 0
+```
+
+The build/fix loop on the sample app: the gate fails on the seeded bug, a scripted patch is applied, the gate passes on iteration 2 (excerpt; the file has the full digest and audit events):
+
+```text
+$ scripts/loops/build-fix-loop.sh --cmd "python3 -m pytest -q" --workdir <copy of examples/sample-app> --fix-cmd "patch -p1 < expected/fix.patch" --max 5
+== build-fix-loop: iteration 1/5: python3 -m pytest -q
+E       assert 3 == 2.5
+1 failed, 4 passed in 0.02s
+== applying fix-cmd
+== build-fix-loop: iteration 2/5: python3 -m pytest -q
+.....                                                                    [100%]
+5 passed in 0.01s
+== PASS on iteration 2
+exit code: 0
+```
+
+Not shown here and not run: an LLM-driven session using the skills, and `claude plugin eval` (it needs an API key). The eval cases in `evals/` are authored but were not run as a suite; see [`evals/README.md`](evals/README.md) for exactly what was tried.
+
+## Use it in your own setup
+
+| | Plugin | Bootstrap (`bootstrap/install.sh`) |
+|---|---|---|
+| For | Anyone, in any project | The repository owner's machines |
+| Gets you | Skills, agents, hooks, scripts | Clone plus a reference line in your global `~/.claude/CLAUDE.md` |
+| Needs | Claude Code | git, a clone, optional `gh` |
+| Check | `claude plugin validate --strict .` | `bash bootstrap/doctor.sh` (`--plugin-mode` also checks the manifests) |
+
+`doctor.sh` only reads. A missing `gh` login or an unlinked global `CLAUDE.md` is a WARN, not a failure. Windows: `bootstrap/*.ps1` mirror the bash scripts; the validators and loop scripts are bash plus Python and have no PowerShell wrappers yet ([ROADMAP.md](ROADMAP.md)).
+
+The owner's own projects and profile (`projects/project-registry.yaml`, `knowledge/examples/`) are an example overlay. The plugin does not read them.
+
+## Repository layout
 
 | Path | Purpose |
 |---|---|
-| [`CLAUDE.md`](CLAUDE.md) | Routing layer — thin, links to everything else. Read this first. |
-| [`.claude/`](.claude/) | Rules, agent personas, skills inventory, hooks config. |
-| [`bootstrap/`](bootstrap/) | Cross-platform install/sync/doctor scripts. |
-| [`engineering/`](engineering/) | Architecture standards, design patterns, per-domain practices. |
-| [`knowledge/`](knowledge/) | Engineering profile, taxonomy, lessons learned, reusable solutions. |
-| [`workflows/`](workflows/) | AI SDLC stage docs: spec-driven dev, autonomous loops, review, deployment. |
-| [`templates/`](templates/) | PRD, tech-spec, ADR, test-plan, postmortem templates. |
-| [`policies/`](policies/) | Security, branch-protection, commit, testing, dependency policy. |
-| [`observability/`](observability/) | Progress checkpoints, decision log, error log, validation records. |
-| [`projects/`](projects/) | Project registry — one entry per active project. |
-| [`schemas/`](schemas/) | JSON schemas for project/agent/audit-event/config records. |
+| [`skills/`](skills/), [`hooks/`](hooks/), [`.claude-plugin/`](.claude-plugin/) | The plugin |
+| [`.claude/`](.claude/) | Rules and agent personas (the plugin points at the agents) |
+| [`scripts/`](scripts/), [`tests/`](tests/), [`examples/`](examples/) | Validators, loop, gate, tests, sample app |
+| [`templates/`](templates/), [`policies/`](policies/), [`schemas/`](schemas/), [`registry/`](registry/) | Templates, policies, JSON schemas, tool and skill registries |
+| [`workflows/`](workflows/), [`harness/`](harness/) | Stage docs; harness modules with honest status per module |
+| [`bootstrap/`](bootstrap/) | Install, sync, doctor for the owner's machines |
+| [`knowledge/`](knowledge/), [`observability/`](observability/), [`engineering/`](engineering/) | Owner's notes and records |
 
-## Results
+## Limitations
 
-Bootstrapped 2026-10-31. See [`FINAL_IMPLEMENTATION_REPORT.md`](FINAL_IMPLEMENTATION_REPORT.md) for what's implemented, what's stubbed, and what's intentionally not built yet.
+- Skills are prompts. Claude can still skip a step; the scripts, validators and CI are what enforce things mechanically.
+- Reviewers, goldfish and verifier are all the same model family, so a shared blind spot can pass all of them. Human sign-off on consequential changes stays with you.
+- The QA gate script covers lint, tests and a basic secret scan for Python, Node and shell. Mutation testing and live UI walkthroughs are procedures in `.claude/rules/ai-code-qa-gate.md`, not automated.
+- No real application has shipped through the pipeline yet; the sample app exercises the loop and gate only.
+- Declared gaps and unbuilt items: [`FINAL_IMPLEMENTATION_REPORT.md`](FINAL_IMPLEMENTATION_REPORT.md) and [`ROADMAP.md`](ROADMAP.md).
 
-## Quickstart
+## Contributing and licence
 
-```bash
-git clone https://github.com/RijulBhardwaj/engineering-operating-system.git
-cd engineering-operating-system
-bash bootstrap/install.sh      # Linux/macOS
-# or
-pwsh bootstrap/install.ps1     # Windows
-bash bootstrap/doctor.sh       # verify (read-only; verified 2026-12-03: PASS=9 WARN=0 FAIL=0)
-```
-
-## Starting a new project
-
-See [`workflows/project-initialization/README.md`](workflows/project-initialization/README.md). Short version: discovery → PRD → architecture alternatives → ADR → implementation plan → branch → build → test → review → PR → merge. Do not skip the specification stage for anything non-trivial.
-
-## CI
-
-`validate.yml` runs ShellCheck on the bootstrap scripts and YAML syntax validation; `security.yml` runs secret scanning.
-
-## Roadmap
-
-What is stubbed or intentionally not built yet is listed in [`FINAL_IMPLEMENTATION_REPORT.md`](FINAL_IMPLEMENTATION_REPORT.md).
+See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md). Changes are tracked in [CHANGELOG.md](CHANGELOG.md). MIT licensed ([LICENSE](LICENSE)); vendored third-party skills keep their own licences ([THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)).

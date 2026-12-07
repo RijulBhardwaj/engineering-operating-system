@@ -3,7 +3,8 @@
 #
 # The entries below are the repository owner's own projects: an example overlay.
 # The engineering-os plugin does not need them. Replace them with your own, or
-# leave `projects:` empty; /engineering-os:eos-init can add an entry for yours.
+# leave `projects:` empty. /engineering-os:eos-init keeps its own entry in
+# the project's docs/eos/project.yaml instead.
 
 projects:
   - project_id: 12-dimension-harness

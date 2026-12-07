@@ -28,7 +28,7 @@ Run `python3 scripts/validate/counts.py` after adding or removing rules, agents,
 
 ## Add a rule, agent, policy or template
 
-- Non-trivial architecture changes need an ADR (`templates/architecture-decision-record/`). Packaging decisions are in the ADR folder.
+- Non-trivial architecture changes need an ADR (`templates/architecture-decision-record/`). The packaging decision is `docs/architecture/decisions/ADR-0002-claude-plugin-packaging.md`.
 - Agents must satisfy `schemas/agent.schema.json`; project registry entries `schemas/project.schema.json`.
 - Do not self-edit `.claude/`, `policies/`, `CLAUDE.md` or `workflows/end-to-end-development/README.md` from an automated loop; propose the change in a PR (see the self-optimization section of that README).
 
