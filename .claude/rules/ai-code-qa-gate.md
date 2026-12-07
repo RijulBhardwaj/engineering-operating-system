@@ -23,7 +23,7 @@ Skip a layer and you create a blind spot -- static analysis alone misses logic e
 | Type check | tsc (project dep, not global) | mypy |
 | Security scan | semgrep (polyglot, already covers JS/TS too) | bandit, semgrep |
 | Unit test | Jest/Vitest (project dep, pick per project) | pytest (project dep) |
-| Mutation test | `npx stryker` (@stryker-mutator/core) | mutmut -- **Windows: needs WSL, won't run natively here** (upstream limitation, not a harness gap). Use WSL or a Linux CI runner for Python mutation testing; skip the layer gracefully and say so if neither is available, don't silently fake it. |
+| Mutation test | `npx stryker` (@stryker-mutator/core) | mutmut -- supported on Linux, macOS and Windows; the mutmut README notes it is slower per mutant on Windows (see `docs/research/R-B-build-test.md` section 4). If the tool cannot run, skip the layer gracefully and say so, don't silently fake it. |
 | Dependency audit | `npm audit` (built-in) | pip-audit |
 
 **Snyk Code deliberately not installed** -- account/paid-tier gated, violates the zero-budget default (policies/engineering-principles.md). Semgrep + Bandit + pip-audit/npm audit together cover the same ground for free; use those instead. If a project genuinely needs Snyk's specific coverage, that's a per-project ADR decision, not a default.
@@ -34,7 +34,7 @@ Global installs: Python tools via the Windows Store Python at `AppData/Local/Mic
 
 - [ ] Static analysis clean (linter + type checker) on all new/changed files
 - [ ] Unit tests cover happy path, edge cases, error conditions
-- [ ] Mutation testing run where the platform supports it (JS/TS always; Python only with WSL/Linux available) -- a weak test suite reported as-is, not hidden
+- [ ] Mutation testing run where the tool is available (JS/TS with Stryker, Python with mutmut; slower on Windows) and reported as skipped, with the reason, where it is not -- a weak test suite reported as-is, not hidden
 - [ ] Security scan (Semgrep + Bandit for Python, Semgrep for JS/TS) clean or findings triaged
 - [ ] Dependency audit (`npm audit` / `pip-audit`) clean or findings triaged
 - [ ] AI-generated code tagged in the PR/commit for focused review
