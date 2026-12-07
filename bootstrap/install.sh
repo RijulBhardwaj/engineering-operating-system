@@ -38,3 +38,6 @@ else
 fi
 
 echo "== Done. Run bootstrap/doctor.sh to verify. =="
+echo "Tip: to use the skills in any other project, install the plugin instead (no clone needed):"
+echo "  /plugin marketplace add RijulBhardwaj/engineering-operating-system"
+echo "  /plugin install engineering-os@eos"
