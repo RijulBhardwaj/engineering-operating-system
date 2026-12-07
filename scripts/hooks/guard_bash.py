@@ -16,7 +16,8 @@ import sys
 
 PROTECTED = {"main", "master"}
 SHELLS = {"bash", "sh", "zsh", "dash"}
-RM_DANGER = {"/", "/*", "~", "~/", "$HOME", "${HOME}", "$HOME/", ".", "./", "..", "../", "*", "./*"}
+RM_DANGER = {"/", "/*", "~", "~/", "$HOME", "${HOME}", "$HOME/", ".", "./", "..", "../", "*", "./*",
+             ".git", "./.git", "$PWD", "${PWD}", "$PWD/", "${PWD}/"}
 GIT_OPTS_WITH_ARG = {"-c", "-C", "--git-dir", "--work-tree", "--namespace"}
 
 
@@ -69,6 +70,11 @@ def check_git(toks, cwd):
             return "force push rewrites remote history"
         if any(a.startswith("+") for a in args if not a.startswith("-")):
             return "force push via +refspec rewrites remote history"
+        refs = [a for a in args if not a.startswith("-")][1:]
+        if any(r.startswith(":") and r[1:].replace("refs/heads/", "") in PROTECTED for r in refs):
+            return "push :main deletes the protected remote branch"
+        if ("--delete" in args or "-d" in args) and {r.replace("refs/heads/", "") for r in refs} & PROTECTED:
+            return "push --delete would delete the protected remote branch"
         if any(a.startswith(("--force-with-lease", "--force-if-includes")) for a in args):
             refs = [a for a in args if not a.startswith("-")][1:]
             targets = {r.split(":")[-1].replace("refs/heads/", "") for r in refs} or {current_branch(cwd)}
@@ -91,11 +97,18 @@ def check_rm(toks):
     return None
 
 
+SUBST = re.compile(r"\$\(([^()]*)\)|`([^`]*)`")
+
+
 def check(cmd, cwd, depth=0):
     if depth > 3:
         return None
+    for m in SUBST.finditer(cmd):  # command substitution runs too
+        r = check(m.group(1) or m.group(2) or "", cwd, depth + 1)
+        if r:
+            return r
     for seg in segments(cmd):
-        toks = strip_prefix(seg)
+        toks = strip_prefix([t.lstrip("(").rstrip(")") for t in seg if t.strip("()")])
         if not toks:
             continue
         prog = toks[0].rsplit("/", 1)[-1]
@@ -117,7 +130,17 @@ def check(cmd, cwd, depth=0):
     return None
 
 
-def raw_fallback(cmd):
+def raw_fallback(cmd, cwd):
+    """Unparseable as a whole (unbalanced quote, heredoc text): check each line on its own."""
+    for line in cmd.splitlines():
+        try:
+            r = check(line, cwd)
+        except ValueError:
+            r = None
+        if r:
+            return r
+    if re.search(r"\brm\s+-[a-zA-Z]*[rR][a-zA-Z]*f|\brm\s+-[a-zA-Z]*f[a-zA-Z]*[rR]", cmd) and re.search(r"\s(/|~|\$HOME|\.)(\s|$)", cmd):
+        return "rm -rf of a root, home or whole working directory"
     if re.search(r"(^|\s)--no-verify(\s|$)", cmd) and re.search(r"\bgit\b", cmd):
         return "git --no-verify skips the project's git hooks"
     if re.search(r"\bgit\s+push\b.*\s(-f|--force)(\s|$)", cmd):
@@ -131,7 +154,7 @@ def decide(payload):
     try:
         return check(cmd, cwd)
     except ValueError:  # unbalanced quotes: shlex cannot parse
-        return raw_fallback(cmd)
+        return raw_fallback(cmd, cwd)
 
 
 def main():

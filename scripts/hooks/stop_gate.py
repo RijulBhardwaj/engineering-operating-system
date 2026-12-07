@@ -3,9 +3,10 @@
 
 Fires only when <project>/docs/eos/tasks.md exists (stage 5+) and docs/eos/project.yaml does not
 set `enforce_gate: false`. Blocks at most once per stop chain (never when stop_hook_active is true).
-Stale = the report's `source_fingerprint` differs from the current one. The fingerprint hashes
-HEAD, `git diff HEAD` and untracked files, excluding docs/, *.md and gate-report.json, so
-documentation-only or question-only turns never make the report stale. Without git, only a missing
+Stale = the report's `source_fingerprint` differs from the current one. The fingerprint hashes the
+path and content of tracked and untracked (not ignored) files, excluding docs/, *.md,
+gate-report.json and generated output (__pycache__, node_modules, dist, ...). No commit ids, so
+committing or documentation-only and question-only turns never make the report stale. Without git, only a missing
 or failing report blocks. Any read/parse error: allow, with a warning (fail open).
 
   stop_gate.py                       hook mode: payload on stdin
@@ -20,7 +21,11 @@ import subprocess
 import sys
 
 EXCLUDE = [":(exclude)docs", ":(exclude)*.md", ":(exclude)gate-report.json"]
-MAX_UNTRACKED_BYTES = 1_000_000  # bigger untracked files are hashed by size only
+# Generated output that tools recreate on their own; never part of the source state.
+GENERATED = {"__pycache__", "node_modules", ".pytest_cache", ".ruff_cache", ".mypy_cache", ".tox", ".venv",
+             "venv", "coverage", "htmlcov", "dist", "build", ".next", ".turbo", ".cache"}
+GENERATED_SUFFIXES = (".pyc", ".pyo", ".egg-info", ".coverage")
+MAX_FILE_BYTES = 1_000_000  # bigger files are hashed by size only
 
 
 def git(args, cwd):
@@ -31,30 +36,31 @@ def git(args, cwd):
 
 
 def fingerprint(project):
-    """sha256 of source state, or None when the dir is not a git work tree."""
+    """sha256 over path + content of every tracked or untracked, non-ignored source file.
+
+    Content only, no commit ids: committing, or re-running the gate, leaves it unchanged.
+    None when the dir is not a git work tree.
+    """
     try:
         if git(["rev-parse", "--is-inside-work-tree"], project).strip() != b"true":
             return None
-    except Exception:  # noqa: BLE001 -- not a git work tree
+        names = git(["ls-files", "-z", "--cached", "--others", "--exclude-standard", "--", ".", *EXCLUDE], project)
+    except Exception:  # noqa: BLE001 -- no git, or not a work tree
         return None
     h = hashlib.sha256()
-    try:
-        h.update(git(["rev-parse", "HEAD"], project))
-    except RuntimeError:
-        h.update(b"no-commits")
-    try:
-        h.update(git(["diff", "HEAD", "--binary", "--", ".", *EXCLUDE], project))
-    except RuntimeError:  # no commits yet: staged content stands in for the diff
-        h.update(git(["diff", "--cached", "--binary", "--", ".", *EXCLUDE], project))
-    names = git(["ls-files", "--others", "--exclude-standard", "-z", "--", ".", *EXCLUDE], project)
-    for name in sorted(n for n in names.split(b"\0") if n):
-        f = pathlib.Path(project) / os.fsdecode(name)
-        h.update(name)
+    for name in sorted({n for n in names.split(b"\0") if n}):
+        rel = os.fsdecode(name)
+        parts = rel.split("/")
+        if GENERATED & set(parts[:-1]) or rel.endswith(GENERATED_SUFFIXES) or parts[-1] in GENERATED:
+            continue
+        f = pathlib.Path(project) / rel
+        h.update(name + b"\0")
         try:
             size = f.stat().st_size
-            h.update(str(size).encode() if size > MAX_UNTRACKED_BYTES else f.read_bytes())
+            h.update(str(size).encode() if size > MAX_FILE_BYTES else f.read_bytes())
         except OSError:
-            pass
+            h.update(b"<missing>")
+        h.update(b"\0")
     return h.hexdigest()
 
 

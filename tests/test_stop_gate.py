@@ -114,3 +114,27 @@ def test_large_untracked_file_hashed_by_size(proj):
     a = fp(proj)
     big.write_bytes(b"b" * 1_000_001)
     assert fp(proj) == a
+
+
+def test_commit_after_gate_does_not_make_report_stale(proj):
+    """Review finding F1: the fingerprint is content-only, so committing keeps the report fresh."""
+    write(proj / "app.py", "print(3)\n")
+    report(proj)
+    git(proj, "add", "-A")
+    git(proj, "commit", "-qm", "work")
+    assert hook(proj) == {}
+
+
+def test_generated_output_does_not_make_report_stale(proj):
+    """Review finding F2: caches and build output are not source."""
+    report(proj)
+    write(proj / "__pycache__/app.cpython-313.pyc", "x")
+    write(proj / "node_modules/a/index.js", "x")
+    write(proj / "dist/out.js", "x")
+    assert hook(proj) == {}
+
+
+def test_deleting_a_tracked_file_makes_report_stale(proj):
+    report(proj)
+    (proj / "app.py").unlink()
+    assert hook(proj)["decision"] == "block"

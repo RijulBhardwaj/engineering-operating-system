@@ -32,6 +32,14 @@ DENY = [
     "FOO=1 git push -f",
     "ls; git push -f",
     "echo x | git commit --no-verify -F -",
+    # review findings F3, F5, F6
+    "git push origin :main",
+    "git push --delete origin main",
+    "echo $(git push -f)",
+    "echo `git push -f`",
+    "(git push -f)",
+    "rm -rf .git",
+    "rm -rf $PWD",
 ]
 ALLOW = [
     "git push origin feat",
@@ -50,6 +58,8 @@ ALLOW = [
     "git reset --hard HEAD~1",  # tmp dir is not on main/master
     "grep -rn -- --force src",
     "pytest -q",
+    "git push -d origin feat",
+    "git status && (cd x && make)",
 ]
 
 
@@ -105,3 +115,10 @@ def test_runner_passes_deliberate_block(tmp_path):
     blk = tmp_path / "blk.py"
     blk.write_text("raise SystemExit(2)\n")
     assert run(["bash", script("hooks/run-py.sh"), blk], input="").returncode == 2
+
+
+def test_heredoc_with_apostrophe_still_checks_other_lines(tmp_path):
+    """Review finding F4: an unparseable heredoc must not switch off the other checks."""
+    subprocess.run(["git", "init", "-q", "-b", "main", str(tmp_path)], check=True)
+    out = guard("git commit -F - <<EOF\ndon't\nEOF\ngit reset --hard", tmp_path)
+    assert out and out["permissionDecision"] == "deny"
