@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "project_dir": "demo2",
+  "stacks": [
+    "python"
+  ],
+  "started_at": "2026-12-07T16:41:30Z",
+  "overall": "passed",
+  "steps": [
+    {
+      "name": "python lint (compileall: syntax only; ruff not installed)",
+      "status": "passed",
+      "exit_code": 0,
+      "reason": null,
+      "output_tail": []
+    },
+    {
+      "name": "python tests (pytest)",
+      "status": "passed",
+      "exit_code": 0,
+      "reason": null,
+      "output_tail": [
+        ".....                                                                    [100%]",
+        "5 passed in 0.01s"
+      ]
+    },
+    {
+      "name": "secret scan (regex fallback; gitleaks not installed)",
+      "status": "passed",
+      "exit_code": 0,
+      "reason": null,
+      "output_tail": []
+    }
+  ]
+}

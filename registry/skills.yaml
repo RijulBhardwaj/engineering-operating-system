@@ -161,6 +161,7 @@ skills:
     secondary_domains: [FE]
     source: https://reactbits.dev
     installation_status: not-installed
+    security_status: "Not recorded when this entry was created; see decision/notes."
     compatible: false
     last_reviewed: "2026-11-11"
     decision: "Not installed 2026-11-11 -- nothing for this harness to wire in, it's a component library you pull components from per-project (copy-paste or npm), not a Claude skill/plugin/MCP. Logged as the reference for the next time a project wants its components."

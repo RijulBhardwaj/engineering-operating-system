@@ -42,7 +42,7 @@ Rijul Bhardwaj's personal, GitHub-backed engineering infrastructure. This reposi
 | Policies (`policies/`) | 9 |
 | Templates (`templates/`, files) | 11 |
 | Schemas (`schemas/`) | 5 |
-| Skills (`skills/`) | 0 |
+| Skills (`skills/`) | 8 |
 | Harness modules (`harness/`) | 20 |
 | Workflows (`workflows/`) | 8 |
 <!-- counts:end -->

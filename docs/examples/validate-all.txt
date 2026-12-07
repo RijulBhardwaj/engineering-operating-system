@@ -1,0 +1,10 @@
+$ scripts/validate/all.sh
+schemas      PASS
+skills-lint  PASS
+links        PASS
+counts       PASS
+vendored     PASS
+shell        PASS
+---
+validate-all: 6/6 layers passed
+exit code: 0
