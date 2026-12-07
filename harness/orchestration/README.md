@@ -1,3 +1,3 @@
 # Orchestration
 
-Reuses the platform's own Agent tool (single subagent) and Workflow tool (multi-stage pipeline, opt-in). See registry/agents.yaml for the model-tier/invoke-when policy and .claude/rules/agent-coordination.md for coordination rules (file ownership, parallel-vs-serial, independent review). No custom orchestration engine was built -- see harness/README.md for why.
+**Status: platform tools reused.** The Agent and Workflow tools do dispatch; no custom engine exists. Policy: `registry/agents.yaml`, `.claude/rules/agent-coordination.md`. The plugin's `eos-build-loop` and `eos-review` skills describe how an orchestrating session uses them. See `harness/README.md` for why no engine was built.

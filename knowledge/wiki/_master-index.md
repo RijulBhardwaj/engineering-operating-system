@@ -11,7 +11,7 @@ Update this file on every ingest that adds or renames a topic folder. Update a t
 
 ## Topics
 
-- [[profile/_index|profile/]] -- verified facts about the user
+- [[examples/profile/_index|examples/profile/]] -- the owner's profile (example overlay, not used by the plugin)
 - [[technical-stack/_index|technical-stack/]] -- category taxonomy lessons generalize into
 - [[lessons-learned/_index|lessons-learned/]] -- generalized lessons from past work
 - [[reusable-solutions/_index|reusable-solutions/]] -- patterns/code worth reusing across projects

@@ -1,3 +1,3 @@
 # Architecture
 
-Implemented. Architecture-first alternative evaluation and selection process: .claude/rules/architecture.md. This folder is a pointer, not a duplicate.
+**Status: implemented (pointer).** The architecture-first alternatives process is `.claude/rules/architecture.md`; the skill is `/engineering-os:eos-adr`. Nothing is duplicated here.

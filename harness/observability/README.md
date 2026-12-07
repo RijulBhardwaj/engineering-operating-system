@@ -1,3 +1,3 @@
 # Observability
 
-Implemented. observability/progress, decisions, errors, validation, releases -- all populated with real entries from this build (not templates alone). No automated audit-event writer exists yet (would need a hook, left for explicit user review per .claude/hooks/configuration.md); entries are written manually at meaningful checkpoints.
+**Status: implemented.** Records live in `observability/` (progress, decisions, errors, releases, validation). The audit-event writer is `scripts/hooks/audit-event.sh` (schema: `schemas/audit-event.schema.json`); the plugin ships its hook disabled by default, so enabling it is your decision. The build loop writes audit events per iteration.

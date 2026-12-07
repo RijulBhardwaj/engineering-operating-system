@@ -1,3 +1,3 @@
 # ADR
 
-Implemented. Template: templates/architecture-decision-record/adr-template.md. Live example: docs/architecture/decisions/ADR-0001-trunk-based-branching.md. Per-project ADRs live in that project's own docs/architecture/decisions/, not here.
+**Status: implemented.** Template: `templates/architecture-decision-record/adr-template.md`. Skill: `/engineering-os:eos-adr` (writes the ADR into the project's own `docs/`). Live examples: `docs/architecture/decisions/` (this repo's own ADRs). Per-project ADRs live in that project, not here.
