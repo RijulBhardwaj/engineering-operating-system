@@ -1,0 +1,16 @@
+{
+  "name": "eos",
+  "owner": {
+    "name": "Rijul Bhardwaj"
+  },
+  "metadata": {
+    "description": "Marketplace for the Engineering Operating System plugin."
+  },
+  "plugins": [
+    {
+      "name": "engineering-os",
+      "source": "./",
+      "description": "Staged AI software lifecycle with skills, agent personas, templates and validation scripts."
+    }
+  ]
+}
