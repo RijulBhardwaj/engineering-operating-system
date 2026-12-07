@@ -18,6 +18,7 @@ Reviewers are never the session or agent that wrote the code. The orchestrating 
 ## Procedure
 
 1. Precondition: `docs/eos/gate-report.json` has `"overall": "passed"`. If missing or failing, stop and send to `/engineering-os:eos-build-loop`. Tool output is stage 7's job; the council reads it and does not re-scan.
+1a. Count the round: `bash "${CLAUDE_PLUGIN_ROOT}/scripts/loops/round-counter.sh" review` (exit 10 = three council rounds already ran on this change: stop and escalate to the user with the open findings; `--reset` for a new change).
 2. Scope: `git diff <base>...HEAD --stat` to identify changed domains (language, UI, infra, data, auth).
 3. Dispatch in ONE message, in parallel, read-only subagents. Each reads its persona file from `${CLAUDE_PLUGIN_ROOT}/.claude/agents/` plus the diff, gate report, design and ADRs:
    - `code-reviewer`: correctness, naming, duplication, ADR compliance
@@ -51,3 +52,8 @@ PLAUSIBLE findings are never dropped: they stay in the table. `quality-gatekeepe
 - ADR violation: supersede the ADR via `/engineering-os:eos-adr`, or make the code conform.
 - A review finds the plan itself wrong: back to `/engineering-os:eos-spec`.
 - No human sign-off is replaced by this council on consequential or irreversible changes. Say so in the report.
+
+## Agents and policies
+
+- Dispatch (plugin agents, as `engineering-os:<name>`): code-reviewer, security-engineer, performance-engineer (when perf matters), then adversarial-verifier on every CONFIRMED finding; quality-gatekeeper for the verdict. Only this main session dispatches; agents never spawn agents.
+- Policies that apply, in `${CLAUDE_PLUGIN_ROOT}/policies/`: `delivery-loops` (review rounds cap 3), `security-policy`, `ai-code-tagging`.

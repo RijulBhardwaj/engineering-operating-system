@@ -49,3 +49,8 @@ allowed-tools: Read Write Edit Glob Grep Bash Agent
 ## Stop conditions
 
 Exit 10, 11 or 12; a missing precondition; a needed change outside the task's file ownership; a secret found in the diff (stop and report, do not commit).
+
+## Agents and policies
+
+- Dispatch (plugin agents, as `engineering-os:<name>`): task-planner (stage 5), implementer or a stack specialist (backend-engineer, frontend-engineer, data-engineer, ai-ml-engineer) per task, test-engineer, test-runner (cheap gate runs and log summaries). Only this main session dispatches; agents never spawn agents.
+- Policies that apply, in `${CLAUDE_PLUGIN_ROOT}/policies/`: `delivery-loops` (build/fix cap 5), `testing-policy`, `ai-code-tagging`, `model-routing`.

@@ -93,6 +93,8 @@ def decide(payload):
     current = fingerprint(project)
     if current and data.get("source_fingerprint") and data["source_fingerprint"] != current:
         return "block", f"Source files changed after the last QA gate run, so docs/eos/gate-report.json is stale. Before claiming completion, {REMEDY}."
+    if data.get("complete") is False:
+        return "warn", f"engineering-os: QA gate passed but is INCOMPLETE (skipped: {', '.join(data.get('skipped') or [])}). Do not call it fully verified; eos-ship needs each skipped check accepted in ship-report.md."
     if current and not data.get("source_fingerprint"):
         return "warn", "engineering-os: gate-report.json has no source_fingerprint, so freshness was not checked. Re-run the gate with the current plugin."
     return None, None

@@ -17,6 +17,10 @@ Researched 2026-12-07. For each stage: the EOS skill, the best-known public equi
 | Guardrails | `PreToolUse` Bash guard | Claude Code PreToolUse hooks | docs | Deny force-push, `--no-verify`, hard reset on main, `rm -rf` of root/home/cwd | n/a |
 | 10-12 Ship, monitor, retro | `eos-ship` | superpowers finishing-a-development-branch; Anthropic `commit-commands` | MIT; Anthropic | Readiness table that refuses on a failing or stale gate | Optional |
 
+## Agents per stage
+
+Every stage now has at least one EOS agent (30 in total, with model tiers), and the full per-stage list of companion skills and agents with licences is in [`CATALOG.md`](CATALOG.md) / `registry/factory-catalog.yaml`. `scripts/validate/agents_lint.py` fails if a stage loses its agent.
+
 ## Installing the companions
 
 ```text

@@ -23,7 +23,7 @@ Elephant = this session (full context) drafts the design. Goldfish = a fresh sub
 1a. Clarify. List every requirement that is ambiguous, untestable or not in EARS form (`WHEN ... THE SYSTEM SHALL ...`). Ask the user up to 5 targeted questions in one batch, record answers in the PRD, and mark anything still open as an assumption. Do not design around a guess.
 2. Draft `docs/eos/design.md`, scaled to the profile `size`. It must contain: problem, approach, at least two real alternatives with why each was rejected, risks, acceptance criteria per `REQ-n`, security requirements, data model and API contract where relevant. Write it to disk; never leave it only in chat.
 3. Write `docs/eos/test-plan.md` with at least one test per acceptance criterion.
-4. Dispatch the goldfish. Preferred: a separate Claude process with no memory, project settings or MCP servers:
+4. Count the round first: `bash "${CLAUDE_PLUGIN_ROOT}/scripts/loops/round-counter.sh" goldfish` (exit 10 = cap reached: stop, see Stop conditions; `--reset` when a materially new design starts). Then dispatch the goldfish. Preferred: a separate Claude process with no memory, project settings or MCP servers:
    `bash "${CLAUDE_PLUGIN_ROOT}/scripts/goldfish/fresh-review.sh" docs/eos/design.md docs/eos/goldfish-review.md`
    It appends `## Round N (fresh session ...)` itself. Exit 3 means the `claude` CLI is unavailable or not signed in: say so and use the fallback below. The design text is sent to the model; it must not contain secrets.
    Fallback: one `Agent` call with a general-purpose subagent. Its prompt contains only the file path `docs/eos/design.md` and the checklist below. Do NOT pass this conversation, the PRD, or your opinion of the design. Instruct it to be read-only and to return a verdict.
@@ -55,3 +55,8 @@ After approval and before `/engineering-os:eos-adr`, check consistency across PR
 
 - Only the design is the goldfish's input. If it asks for context, that is itself a finding: the design is not self-contained.
 - The goldfish is a dispatched leaf subagent. It never spawns further agents.
+
+## Agents and policies
+
+- Dispatch (plugin agents, as `engineering-os:<name>`): spec-writer (drafts design.md and test-plan.md), plan-reviewer (the goldfish fallback when `fresh-review.sh` exits 3: dispatch a NEW one each round). Only this main session dispatches; agents never spawn agents.
+- Policies that apply, in `${CLAUDE_PLUGIN_ROOT}/policies/`: `delivery-loops` (goldfish cap 3), `definition-of-done`, `human-approval-points`.

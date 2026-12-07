@@ -28,3 +28,8 @@ Runs the validation layers and explains each failure. Read-only: this skill does
 - Script missing: report the exact path searched, do not recreate it.
 - Never relax a check, delete a failing fixture, or edit an allowlist to turn FAIL into PASS.
 - A secret found: report file and line, redact the value, tell the user to rotate it, stop.
+
+## Agents and policies
+
+- Dispatch (plugin agents, as `engineering-os:<name>`): dependency-auditor (supply chain, licences), security-engineer, performance-engineer, test-runner. Only this main session dispatches; agents never spawn agents.
+- Policies that apply, in `${CLAUDE_PLUGIN_ROOT}/policies/`: `dependency-policy`, `security-policy`, `testing-policy`.

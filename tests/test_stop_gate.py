@@ -105,7 +105,7 @@ def test_gate_run_writes_matching_fingerprint(proj):
     rep = json.loads((proj / "docs/eos/gate-report.json").read_text())
     assert rep["source_fingerprint"] == fp(proj), r.out
     if rep["overall"] == "passed":
-        assert hook(proj) == {}
+        assert "decision" not in hook(proj)  # may warn when checks were skipped, never blocks
 
 
 def test_large_untracked_file_hashed_by_size(proj):

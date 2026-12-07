@@ -30,3 +30,8 @@ Reproduce first: a failing test that shows the bug (see `/engineering-os:eos-deb
 ## Exceptions (say which one applies)
 
 Generated code, pure configuration, throwaway spikes (deleted before merge), and UI layout tweaks checked by the live walkthrough instead.
+
+## Agents and policies
+
+- Dispatch (plugin agents, as `engineering-os:<name>`): test-engineer (writes the failing test), implementer (makes it pass). Only this main session dispatches; agents never spawn agents.
+- Policies that apply, in `${CLAUDE_PLUGIN_ROOT}/policies/`: `testing-policy`.

@@ -24,7 +24,7 @@ while [ $# -gt 0 ]; do
 done
 
 TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
-LAYERS=(schemas skills-lint links counts vendored shell)
+LAYERS=(schemas skills-lint agents-lint policies-lint links counts vendored shell)
 
 shell_layer() {
   local files rc=0 f
@@ -45,6 +45,8 @@ run_layer() {
   case "$1" in
     schemas) "$PY" "$HERE/schemas.py" --root "$ROOT";;
     skills-lint) "$PY" "$HERE/skills_lint.py" --root "$ROOT";;
+    agents-lint) "$PY" "$HERE/agents_lint.py" --root "$ROOT";;
+    policies-lint) "$PY" "$HERE/policies_lint.py" --root "$ROOT";;
     links) "$PY" "$HERE/links.py" --root "$ROOT";;
     counts) "$PY" "$HERE/counts.py" --root "$ROOT" --check;;
     vendored) "$PY" "$HERE/vendored.py" --root "$ROOT";;
@@ -58,7 +60,7 @@ for l in "${LAYERS[@]}"; do
   echo "$rc" >"$TMP/$l.rc"
   if [ "$rc" -eq 0 ]; then st=PASS; else st=FAIL; FAILS=$((FAILS + 1)); fi
   if [ "$JSON" = 0 ]; then
-    printf '%-12s %s\n' "$l" "$st"
+    printf '%-13s %s\n' "$l" "$st"
     [ "$rc" -ne 0 ] && sed 's/^/    /' "$TMP/$l.out"
   fi
 done

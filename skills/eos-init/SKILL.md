@@ -51,3 +51,8 @@ Turn an idea into a PRD plus a project profile. Works in any repo; it needs no p
 
 - Optional owner-specific registry (`projects/project-registry.yaml` in the EOS repo itself) is not required. Use it only if the project lives in that repo.
 - Optional audit trail: if `${CLAUDE_PLUGIN_ROOT}/scripts/hooks/audit-event.sh` exists, run it with `--help` and record a `stage_complete` event. Skip silently if absent.
+
+## Agents and policies
+
+- Dispatch (plugin agents, as `engineering-os:<name>`): requirements-analyst (discovery and EARS requirements), codebase-explorer (read the repo before asking). Only this main session dispatches; agents never spawn agents.
+- Policies that apply, in `${CLAUDE_PLUGIN_ROOT}/policies/`: `definition-of-done`, `data-handling`.

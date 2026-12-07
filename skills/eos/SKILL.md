@@ -61,3 +61,8 @@ Only a typo, a one-line fix or a mechanical rename skips the pipeline. Project s
 - Stage evidence is contradictory (for example an ADR with no design doc): report it, do not guess a stage.
 - Never advance a stage on assurance. Only files on disk count.
 - Agents never spawn agents: every stage skill runs in this main session and dispatches leaf subagents itself.
+
+## Agents and policies
+
+- Dispatch (plugin agents, as `engineering-os:<name>`): engineering-lead (planning the dispatch), codebase-explorer (cheap read-only lookups). Only this main session dispatches; agents never spawn agents.
+- Policies that apply, in `${CLAUDE_PLUGIN_ROOT}/policies/`: `agent-orchestration`, `delivery-loops`, `DIGEST`.

@@ -1,6 +1,6 @@
 # Skill/Tool Installation Authorization
 
-Standing rule, set 2026-10-31, supersedes the "needs per-item review before install" default in registry/skills.yaml for the case below.
+Standing rule supersedes the "needs per-item review before install" default in registry/skills.yaml for the case below.
 
 ## Authorized without asking each time
 
@@ -14,8 +14,12 @@ Installing a skill/tool/MCP server/plugin when it is actually needed to build or
 
 ## Daily discovery review
 
-User wants a once-a-day check for new GitHub skills/tools that could help the build process. `scripts/discovery/registry-refresh-check.sh` checks existing registry entries for staleness; it does not search for *new* candidates. Finding new candidates is a research task (WebSearch/gh search), not a script -- run manually or via a scheduled trigger once a day, report findings, wait for a yes before installing any of them (per "still requires asking first" above).
+A once-a-day check for new GitHub skills/tools that could help the build process. `scripts/discovery/registry-refresh-check.sh` checks existing registry entries for staleness; it does not search for *new* candidates. Finding new candidates is a research task (WebSearch/gh search), not a script -- run manually or via a scheduled trigger once a day, report findings, wait for a yes before installing any of them (per "still requires asking first" above).
 
-## New feature requests from the user
+## New feature requests
 
-When the user hands over a new feature/resource to add (a URL, a tool name, a description): classify it (skill / MCP server / plugin / tool / infrastructure -- see schemas/registry-entry.schema.json categories), add it to the correct registry/*.yaml file with a decision, and use it going forward wherever relevant. Don't just file it and forget it -- it's live inventory the moment it's classified correctly.
+When the user supplies a new feature/resource to add (a URL, a tool name, a description): classify it (skill / MCP server / plugin / tool / infrastructure -- see schemas/registry-entry.schema.json categories), add it to the correct registry/*.yaml file with a decision, and use it going forward wherever relevant. Don't just file it and forget it -- it's live inventory the moment it's classified correctly.
+
+## Checked by
+
+`scripts/discovery/registry-refresh-check.sh` (registry staleness); otherwise manual review.

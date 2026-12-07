@@ -22,3 +22,8 @@ A claim of success needs fresh evidence from this turn. Idea credit: the verific
 - Skipped is not passed. Not run is not passed. "Should work" is not evidence.
 - If a check could not run (no credentials, no network, tool missing), say "Unverified", the reason, and the command the user can run.
 - A subagent's "done" is a claim too: check its diff or rerun its test before repeating it.
+
+## Agents and policies
+
+- Dispatch (plugin agents, as `engineering-os:<name>`): test-runner (re-runs the check), audit-evidence (collects the proof). Only this main session dispatches; agents never spawn agents.
+- Policies that apply, in `${CLAUDE_PLUGIN_ROOT}/policies/`: `definition-of-done`.

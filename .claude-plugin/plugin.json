@@ -1,7 +1,7 @@
 {
   "name": "engineering-os",
   "displayName": "Engineering Operating System",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Staged AI software lifecycle as skills: requirements, spec, goldfish review, ADR, build/test loop, QA gate, review council, ship, retrospective.",
   "author": {
     "name": "Rijul Bhardwaj"
@@ -18,20 +18,35 @@
   ],
   "skills": "./skills",
   "agents": [
+    "./.claude/agents/adversarial-verifier.md",
     "./.claude/agents/ai-ml-engineer.md",
     "./.claude/agents/audit-evidence.md",
     "./.claude/agents/backend-engineer.md",
     "./.claude/agents/cloud-engineer.md",
     "./.claude/agents/code-reviewer.md",
+    "./.claude/agents/codebase-explorer.md",
     "./.claude/agents/data-engineer.md",
+    "./.claude/agents/debugger.md",
+    "./.claude/agents/dependency-auditor.md",
     "./.claude/agents/devops-engineer.md",
     "./.claude/agents/engineering-lead.md",
     "./.claude/agents/failure-recovery.md",
     "./.claude/agents/frontend-engineer.md",
+    "./.claude/agents/implementer.md",
+    "./.claude/agents/performance-engineer.md",
+    "./.claude/agents/plan-reviewer.md",
     "./.claude/agents/qa-engineer.md",
     "./.claude/agents/quality-gatekeeper.md",
+    "./.claude/agents/release-manager.md",
+    "./.claude/agents/requirements-analyst.md",
+    "./.claude/agents/retro-facilitator.md",
     "./.claude/agents/security-engineer.md",
     "./.claude/agents/software-architect.md",
-    "./.claude/agents/technical-writer.md"
+    "./.claude/agents/spec-writer.md",
+    "./.claude/agents/sre-engineer.md",
+    "./.claude/agents/task-planner.md",
+    "./.claude/agents/technical-writer.md",
+    "./.claude/agents/test-engineer.md",
+    "./.claude/agents/test-runner.md"
   ]
 }

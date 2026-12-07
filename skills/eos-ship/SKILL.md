@@ -21,6 +21,7 @@ allowed-tools: Read Write Edit Glob Grep Bash(git *) Bash(gh pr *) Bash(bash *) 
 Read the files and check each. Print the table with PASS or FAIL and the file evidence.
 
 1. `docs/eos/gate-report.json` exists with `"overall": "passed"` and is fresh: its `source_fingerprint` equals `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/hooks/stop_gate.py" --fingerprint .` (print both). If `docs/eos/project.yaml` has `enforce_gate: false`, list that in the ship report.
+1a. If `gate-report.json` has `"complete": false`, each name in its `skipped` list must appear with a reason under `## Accepted skipped checks` in `docs/eos/ship-report.md`, accepted by the user. Otherwise FAIL this line.
 1b. `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/validate/trace.py" --root .` passes (every `REQ-n` has a task and a test).
 2. `docs/eos/review-findings.md` exists, verdict is `SHIP` or `SHIP-WITH-CONDITIONS`, and no CONFIRMED CRITICAL or HIGH finding is open.
 3. Every `SHIP-WITH-CONDITIONS` condition is closed or explicitly accepted by the user.
@@ -49,3 +50,8 @@ If any line fails: print the failing lines, name the skill that fixes each, and 
 ## Stop conditions
 
 Any readiness failure; missing user confirmation for deploy; verify failure; a secret in the diff.
+
+## Agents and policies
+
+- Dispatch (plugin agents, as `engineering-os:<name>`): release-manager (readiness and PR), devops-engineer or cloud-engineer (deploy), sre-engineer (monitoring, rollback, postmortem), technical-writer (SETUP_AND_RUN), retro-facilitator (stage 12). Only this main session dispatches; agents never spawn agents.
+- Policies that apply, in `${CLAUDE_PLUGIN_ROOT}/policies/`: `human-approval-points`, `definition-of-done`, `documentation-policy`.

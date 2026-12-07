@@ -4,6 +4,17 @@ All notable changes to the engineering operating system itself (not individual p
 
 ## [Unreleased]
 
+### Added (v1.2, 2026-12-07)
+- 30 plugin agents with frontmatter (name, trigger, least-privilege tools, model tier), 15 new: requirements-analyst, spec-writer, plan-reviewer, task-planner, implementer, test-engineer, debugger, performance-engineer, dependency-auditor, adversarial-verifier, release-manager, sre-engineer, retro-facilitator, codebase-explorer, test-runner. Before this, agent files had no frontmatter and did not load as subagents.
+- 19 generic policies (8 new: model-routing, context-budget, delivery-loops, definition-of-done, human-approval-points, ai-code-tagging, data-handling, agent-orchestration; 6 stubs expanded) and `policies/DIGEST.md`, printed at session start in EOS projects.
+- `registry/factory-catalog.yaml` and `docs/CATALOG.md`: best public skills and agents per stage, with licences.
+- Validation layers `agents-lint` and `policies-lint` (8 layers in total).
+- Guard asks for human confirmation before merges, pushes to main, deploys and publishes.
+- Gate: dependency audit (pip-audit, npm audit) and offline SAST (local semgrep config, else bandit); report fields `complete` and `skipped`.
+- `scripts/loops/round-counter.sh` caps goldfish and review rounds (default 3) with an audit trail.
+- End-to-end test walking the sample app through all 12 stages.
+- Skills name the agents they dispatch and the policies that apply. README Prerequisites.
+
 ### Added (v1.1, 2026-12-07)
 - Enforcement hooks: `PreToolUse` Bash guard and `Stop` QA-gate hook (missing, failing or stale report), both fail open; `scripts/hooks/run-py.sh` interpreter fallback.
 - `source_fingerprint` in `gate-report.json` for staleness checks.

@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
-"""PreToolUse guard for Bash: deny a small set of high-risk commands.
+"""PreToolUse guard for Bash: deny a small set of high-risk commands, ask before shared-state ones.
 
 Reads a Claude Code hook payload on stdin. Denies (JSON permissionDecision "deny") when a command:
 force-pushes (-f, --force, +refspec; --force-with-lease only toward main/master), skips git hooks
 (--no-verify, commit -n), hard-resets while on main/master, or rm -rf's /, ~, $HOME, ., ./, .., *.
+Asks (permissionDecision "ask") before merges, pushes to main/master, deploys and publishes
+(kubectl apply, terraform apply, helm upgrade, npm publish, docker push, vercel --prod, gh pr merge, ...);
+`--dry-run` never asks. Deny wins over ask.
 Segments split on && || ; | and newlines; `bash|sh|zsh -c "..."` and `eval "..."` are re-parsed.
 A seatbelt, not a sandbox: variable indirection ($CMD) is not resolved. Any error -> allow (fail open).
 Test without a session: `echo '{"tool_input":{"command":"git push -f"}}' | python3 guard_bash.py`.
@@ -100,11 +103,12 @@ def check_rm(toks):
 SUBST = re.compile(r"\$\(([^()]*)\)|`([^`]*)`")
 
 
-def check(cmd, cwd, depth=0):
+def walk(cmd, cwd, seg_fn, depth=0):
+    """Apply seg_fn(tokens, cwd) to every simple command in cmd, including nested shells."""
     if depth > 3:
         return None
     for m in SUBST.finditer(cmd):  # command substitution runs too
-        r = check(m.group(1) or m.group(2) or "", cwd, depth + 1)
+        r = walk(m.group(1) or m.group(2) or "", cwd, seg_fn, depth + 1)
         if r:
             return r
     for seg in segments(cmd):
@@ -114,31 +118,97 @@ def check(cmd, cwd, depth=0):
         prog = toks[0].rsplit("/", 1)[-1]
         if prog in SHELLS and "-c" in toks[1:]:
             j = toks.index("-c")
-            if j + 1 < len(toks):
-                r = check(toks[j + 1], cwd, depth + 1)
-                if r:
-                    return r
-            continue
-        if prog == "eval":
-            r = check(" ".join(toks[1:]), cwd, depth + 1)
+            r = walk(toks[j + 1], cwd, seg_fn, depth + 1) if j + 1 < len(toks) else None
             if r:
                 return r
             continue
-        r = check_git(toks, cwd) if prog == "git" else check_rm(toks) if prog == "rm" else None
+        if prog == "eval":
+            r = walk(" ".join(toks[1:]), cwd, seg_fn, depth + 1)
+            if r:
+                return r
+            continue
+        r = seg_fn(toks, cwd)
         if r:
             return r
     return None
 
 
-def raw_fallback(cmd, cwd):
+def deny_seg(toks, cwd):
+    prog = toks[0].rsplit("/", 1)[-1]
+    return check_git(toks, cwd) if prog == "git" else check_rm(toks) if prog == "rm" else None
+
+
+def git_sub(toks):
+    i = 1
+    while i < len(toks) and toks[i].startswith("-"):
+        i += 2 if toks[i] in GIT_OPTS_WITH_ARG else 1
+    return (toks[i], toks[i + 1:]) if i < len(toks) else (None, [])
+
+
+DEPLOY = {  # program -> subcommands that change shared state (None = any use)
+    "kubectl": {"apply", "delete", "create", "replace", "patch", "scale", "rollout", "set"},
+    "terraform": {"apply", "destroy", "import"}, "tofu": {"apply", "destroy", "import"},
+    "helm": {"install", "upgrade", "uninstall", "rollback", "delete"},
+    "docker": {"push"}, "podman": {"push"},
+    "npm": {"publish", "unpublish", "deprecate"}, "pnpm": {"publish"}, "yarn": {"publish"},
+    "cargo": {"publish"}, "twine": {"upload"}, "gem": {"push"},
+    "fly": {"deploy"}, "flyctl": {"deploy"}, "firebase": {"deploy"}, "netlify": {"deploy"},
+    "serverless": {"deploy"}, "sls": {"deploy"}, "cdk": {"deploy", "destroy"},
+    "pulumi": {"up", "destroy"}, "heroku": {"releases:rollback"}, "eb": {"deploy"},
+}
+
+
+def ask_seg(toks, cwd):
+    """Actions with shared or external effect: ask the human (human-approval-points policy)."""
+    prog = toks[0].rsplit("/", 1)[-1]
+    args = toks[1:]
+    if prog == "git":
+        sub, rest = git_sub(toks)
+        if sub == "push":
+            refs = [a for a in rest if not a.startswith("-")]
+            targets = {r.split(":")[-1].replace("refs/heads/", "") for r in refs[1:]}
+            if not refs[1:]:
+                targets = {current_branch(cwd)}
+            if "HEAD" in targets:
+                targets = (targets - {"HEAD"}) | {current_branch(cwd)}
+            if targets & PROTECTED:
+                return "push to main/master"
+        return None
+    if prog == "gh":
+        if args[:2] == ["pr", "merge"] or args[:2] == ["release", "create"]:
+            return f"gh {args[0]} {args[1]}"
+        if args[:1] == ["api"] and re.search(r"/pulls/\d+/merge\b|/merges\b", " ".join(args)):
+            return "merge through the GitHub API"
+        return None
+    if prog == "vercel" and ("--prod" in args or "deploy" in args and "--prod" in args):
+        return "production deploy"
+    subs = DEPLOY.get(prog)
+    if subs and args:
+        if any(a in {"--dry-run", "--dryrun"} or a.startswith("--dry-run=") for a in args):
+            return None
+        # first few positional words, so option values like `-n prod` do not hide the subcommand
+        words = [a for a in args if not a.startswith("-")][:3]
+        hit = next((w for w in words if w in subs), None)
+        if hit:
+            return f"{prog} {hit} changes shared or external state"
+    return None
+
+
+def check(cmd, cwd):
+    return walk(cmd, cwd, deny_seg)
+
+
+def raw_fallback(cmd, cwd, seg_fn=deny_seg):
     """Unparseable as a whole (unbalanced quote, heredoc text): check each line on its own."""
     for line in cmd.splitlines():
         try:
-            r = check(line, cwd)
+            r = walk(line, cwd, seg_fn)
         except ValueError:
             r = None
         if r:
             return r
+    if seg_fn is not deny_seg:
+        return None
     if re.search(r"\brm\s+-[a-zA-Z]*[rR][a-zA-Z]*f|\brm\s+-[a-zA-Z]*f[a-zA-Z]*[rR]", cmd) and re.search(r"\s(/|~|\$HOME|\.)(\s|$)", cmd):
         return "rm -rf of a root, home or whole working directory"
     if re.search(r"(^|\s)--no-verify(\s|$)", cmd) and re.search(r"\bgit\b", cmd):
@@ -149,25 +219,36 @@ def raw_fallback(cmd, cwd):
 
 
 def decide(payload):
+    """Return ("deny"|"ask", reason) or None. Deny always wins over ask."""
     cmd = (payload.get("tool_input") or {}).get("command") or ""
     cwd = payload.get("cwd")
     try:
-        return check(cmd, cwd)
+        r = check(cmd, cwd)
+        if r:
+            return "deny", r
+        r = walk(cmd, cwd, ask_seg)
     except ValueError:  # unbalanced quotes: shlex cannot parse
-        return raw_fallback(cmd, cwd)
+        r = raw_fallback(cmd, cwd)
+        if r:
+            return "deny", r
+        r = raw_fallback(cmd, cwd, ask_seg)
+    return ("ask", r) if r else None
 
 
 def main():
     try:
         payload = json.load(sys.stdin)
-        reason = decide(payload)
+        result = decide(payload)
     except Exception as e:  # noqa: BLE001 -- fail open by design
         print(f"engineering-os guard: skipped ({type(e).__name__})", file=sys.stderr)
         return 0
-    if reason:
+    if result:
+        kind, reason = result
+        tail = ("If this is really intended, ask the user to run it themselves." if kind == "deny"
+                else "Needs explicit human approval (policies/human-approval-points.md).")
         print(json.dumps({"hookSpecificOutput": {
-            "hookEventName": "PreToolUse", "permissionDecision": "deny",
-            "permissionDecisionReason": f"engineering-os guard: {reason}. If this is really intended, ask the user to run it themselves."}}))
+            "hookEventName": "PreToolUse", "permissionDecision": kind,
+            "permissionDecisionReason": f"engineering-os guard: {reason}. {tail}"}}))
     return 0
 
 

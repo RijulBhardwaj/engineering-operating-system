@@ -40,3 +40,8 @@ An Accepted ADR is authoritative. If the plan or code contradicts it, do not dri
 - Review finds the plan unworkable under any alternative: loop back to `/engineering-os:eos-spec`; do not patch the ADR around a bad plan.
 - The user declines every alternative: record `Rejected` and ask for direction.
 - Do not start implementation here.
+
+## Agents and policies
+
+- Dispatch (plugin agents, as `engineering-os:<name>`): software-architect (alternatives, scoring, ADR). Only this main session dispatches; agents never spawn agents.
+- Policies that apply, in `${CLAUDE_PLUGIN_ROOT}/policies/`: `definition-of-done`, `human-approval-points` (superseding an ADR).

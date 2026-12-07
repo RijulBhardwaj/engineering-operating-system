@@ -122,3 +122,57 @@ def test_heredoc_with_apostrophe_still_checks_other_lines(tmp_path):
     subprocess.run(["git", "init", "-q", "-b", "main", str(tmp_path)], check=True)
     out = guard("git commit -F - <<EOF\ndon't\nEOF\ngit reset --hard", tmp_path)
     assert out and out["permissionDecision"] == "deny"
+
+
+ASK = [
+    "git push origin main",
+    "git push origin HEAD:main",
+    "git push origin feat:master",
+    "git -C x push origin main",
+    "git push -u origin refs/heads/main",
+    "make && gh pr merge 3 --squash",
+    'sh -c "terraform apply -auto-approve"',
+    "gh api -X PUT repos/o/r/pulls/1/merge",
+    "kubectl apply -f deploy.yaml",
+    "kubectl -n prod delete pod x",
+    "helm upgrade app ./chart",
+    "npm publish",
+    "docker push registry/app:1",
+    "vercel --prod",
+    "twine upload dist/*",
+    "gh release create v1.0.0",
+]
+NO_ASK = [
+    "git push origin feat",
+    "git push -u origin claude/x",
+    "terraform plan",
+    "kubectl get pods",
+    "npm publish --dry-run",
+    "helm template ./chart",
+    "gh pr view 3",
+    "gh pr create --draft",
+    "docker build -t app .",
+    "git fetch origin main",
+    "git log origin/main",
+]
+
+
+@pytest.mark.parametrize("cmd", ASK)
+def test_asks(cmd, tmp_path):
+    out = guard(cmd, tmp_path)
+    assert out and out["permissionDecision"] == "ask", cmd
+    assert "human-approval-points" in out["permissionDecisionReason"]
+
+
+@pytest.mark.parametrize("cmd", NO_ASK)
+def test_no_ask(cmd, tmp_path):
+    assert guard(cmd, tmp_path) is None, cmd
+
+
+def test_plain_push_on_main_asks(tmp_path):
+    subprocess.run(["git", "init", "-q", "-b", "main", str(tmp_path)], check=True)
+    assert guard("git push", tmp_path)["permissionDecision"] == "ask"
+
+
+def test_deny_wins_over_ask(tmp_path):
+    assert guard("git push -f origin main", tmp_path)["permissionDecision"] == "deny"

@@ -7,6 +7,9 @@
 #
 # Stacks detected: python (pyproject.toml/setup.py/requirements.txt/*.py tests), node (package.json),
 # shell (*.sh files). Python lint = ruff if installed, else compileall (syntax only); tests = pytest.
+# Dependency audit = pip-audit / npm audit; SAST = semgrep with a LOCAL config (.semgrep.yml, .semgrep/ or
+# EOS_SEMGREP_CONFIG; --metrics=off), else bandit for Python. Report fields: overall (passed|failed),
+# complete (false when any step was skipped), skipped (names).
 # Secret scan = gitleaks if installed, else a built-in regex scan. Set EOS_PYTHON to pick the interpreter.
 # Exit 0 = every step passed or was skipped, 1 = at least one step failed, 2 = bad usage.
 # A step that cannot run (tool missing) is "skipped" with a reason, never silently "passed".
@@ -88,6 +91,31 @@ if [ $HAS_SH = 1 ]; then
   else skip "shell lint (shellcheck)" "shellcheck not installed"; fi
 fi
 
+# --- dependency audit (offline tools only report what they can reach; a missing tool is skipped) ---
+if [ $HAS_PY = 1 ]; then
+  if "$PY" -m pip_audit --version >/dev/null 2>&1; then
+    if [ -f "$DIR/requirements.txt" ]; then run "python dependency audit (pip-audit)" "$PY" -m pip_audit -r requirements.txt --progress-spinner off
+    elif [ -f "$DIR/pyproject.toml" ]; then run "python dependency audit (pip-audit)" "$PY" -m pip_audit --progress-spinner off .
+    else skip "python dependency audit (pip-audit)" "no requirements.txt or pyproject.toml"; fi
+  else skip "python dependency audit (pip-audit)" "pip-audit not installed"; fi
+fi
+if [ $HAS_NODE = 1 ]; then
+  if command -v npm >/dev/null 2>&1 && [ -f "$DIR/package-lock.json" ]; then run "node dependency audit (npm audit)" npm audit --audit-level=high
+  else skip "node dependency audit (npm audit)" "npm or package-lock.json missing"; fi
+fi
+
+# --- static security analysis: semgrep only with a local config (no rule download, no metrics) ---
+SG_CFG="${EOS_SEMGREP_CONFIG:-}"
+[ -z "$SG_CFG" ] && [ -e "$DIR/.semgrep.yml" ] && SG_CFG=".semgrep.yml"
+[ -z "$SG_CFG" ] && [ -d "$DIR/.semgrep" ] && SG_CFG=".semgrep"
+if [ -n "$SG_CFG" ] && command -v semgrep >/dev/null 2>&1; then
+  run "SAST (semgrep, config $SG_CFG)" semgrep scan --config "$SG_CFG" --metrics=off --error --quiet
+elif [ $HAS_PY = 1 ] && "$PY" -m bandit --version >/dev/null 2>&1; then
+  run "SAST (bandit)" "$PY" -m bandit -q -r . -x ./.venv,./node_modules,./tests,./test -ll
+else
+  skip "SAST" "no local semgrep config with semgrep installed, and bandit not installed for Python"
+fi
+
 # --- secret scan ---
 if command -v gitleaks >/dev/null 2>&1; then
   run "secret scan (gitleaks)" gitleaks detect --no-git --source . --no-banner --redact
@@ -114,9 +142,11 @@ for name_f in sorted(glob.glob(d + "/*.name")):
     ex = rd(".exit")
     steps.append({"name": rd(".name"), "status": rd(".status"), "exit_code": int(ex) if ex else None,
                   "reason": rd(".reason") or None, "output_tail": rd(".out").splitlines()})
+skipped = [x["name"] for x in steps if x["status"] == "skipped"]
 rep = {"schema_version": 1, "project_dir": os.path.basename(os.environ["DIR"]), "stacks": os.environ["STACKS"].split(),
-       "started_at": os.environ["STARTED"], "overall": os.environ["OVERALL"], "source_fingerprint": os.environ.get("FP") or None, "steps": steps}
+       "started_at": os.environ["STARTED"], "overall": os.environ["OVERALL"], "complete": not skipped,
+       "skipped": skipped, "source_fingerprint": os.environ.get("FP") or None, "steps": steps}
 open(sys.argv[1], "w").write(json.dumps(rep, indent=2) + "\n")
 PYEOF
-echo "== gate: $OVERALL (report: $REPORT)"
+echo "== gate: $OVERALL (report: $REPORT)$(grep -q '"complete": false' "$REPORT" 2>/dev/null && echo '; INCOMPLETE: some checks skipped, see "skipped"')"
 [ "$FAILED" = 0 ]

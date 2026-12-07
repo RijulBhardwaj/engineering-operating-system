@@ -25,3 +25,8 @@ Append to `docs/eos/build-log.md`: symptom, reproduction command, root cause, ev
 - Three failed hypotheses on the same symptom: stop and question the design or the environment; report what was ruled out to the user.
 - The root cause is in the plan, not the code: go back to `/engineering-os:eos-spec`.
 - Never silence the symptom (catch-all `except`, retry loop, skipped test) and call it fixed.
+
+## Agents and policies
+
+- Dispatch (plugin agents, as `engineering-os:<name>`): debugger (root cause), test-runner (reproduction runs). Only this main session dispatches; agents never spawn agents.
+- Policies that apply, in `${CLAUDE_PLUGIN_ROOT}/policies/`: `delivery-loops`, `testing-policy`.

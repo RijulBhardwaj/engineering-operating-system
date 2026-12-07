@@ -12,7 +12,15 @@
 
 </div>
 
-`engineering-os` gives Claude eleven skills, three guard hooks, 15 agent personas, templates, policies and runnable validation scripts. Every loop has a cap and every stage writes a file you can inspect. The repository is also the owner's personal engineering setup, but nothing the plugin does depends on the owner's paths, accounts or global `CLAUDE.md`.
+`engineering-os` gives Claude eleven skills, 30 layer agents, three guard hooks, 19 generic policies, templates and runnable validation scripts. Every loop has a cap and every stage writes a file you can inspect. The repository is also the owner's personal engineering setup, but nothing the plugin does depends on the owner's paths, accounts or global `CLAUDE.md`.
+
+## Prerequisites
+
+- Claude Code with plugin support.
+- `bash` and Python 3.9+ on PATH (hooks and scripts). On Windows, Claude Code runs hooks in Git Bash; the hook runner also tries `python` and `py -3`. Hooks fail open if no Python is found.
+- `git` for the gate's freshness fingerprint.
+- Optional, used when present and reported as skipped when absent: `ruff`, `pytest`, `shellcheck`, `gitleaks`, `pip-audit`, `npm`, `semgrep` (only with a local `.semgrep.yml`), `bandit`, `gh`.
+- To run this repo's own tests: `python3 -m pip install -r tests/requirements.txt`.
 
 ## Install
 
@@ -53,6 +61,13 @@ Requirements use EARS acceptance criteria (`WHEN <trigger> THE SYSTEM SHALL <res
 
 Hooks (all fail open, details in [`hooks/README.md`](hooks/README.md)): `SessionStart` prints stage status; a `PreToolUse` guard denies force-push, `--no-verify`, `reset --hard` on main and `rm -rf` of root, home or the working directory; a `Stop` hook stops an EOS build at stage 5+ from finishing once when the QA gate report is missing, failing or stale (opt out per project with `enforce_gate: false`). An audit-event hook ships disabled.
 
+## Agents, policies and catalog
+
+- **30 agents** in [`.claude/agents/`](.claude/agents/), one or more per stage, each with least-privilege tools and a model tier (Haiku for search and test runs, Sonnet for building and reviewing, Opus for architecture, plan review, adversarial verification and security). Skills name which agents they dispatch. `scripts/validate/agents_lint.py` checks every agent loads and every stage has one.
+- **19 generic policies** in [`policies/`](policies/README.md): model routing, context budget, delivery loops and caps, definition of done, human approval points, AI-code tagging, data handling, orchestration, security, testing, dependencies, commits and more. [`policies/DIGEST.md`](policies/DIGEST.md) is printed at session start in EOS projects.
+- **Catalog** of the best public skills and agents per stage, with licences: [`docs/CATALOG.md`](docs/CATALOG.md) (data in `registry/factory-catalog.yaml`). They are optional companions; nothing third-party is vendored.
+- **Human approval:** the Bash guard asks before merges, pushes to main, deploys and publishes; `round-counter.sh` caps goldfish and review rounds at 3.
+
 ## The 12-stage flow
 
 ```text
@@ -71,8 +86,8 @@ Only a typo, a one-line fix or a mechanical rename skips the pipeline. Project s
 | Component | Count |
 |---|---|
 | Rules (`.claude/rules/`) | 13 |
-| Agent personas (`.claude/agents/`) | 15 |
-| Policies (`policies/`) | 9 |
+| Agent personas (`.claude/agents/`) | 30 |
+| Policies (`policies/`) | 19 |
 | Templates (`templates/`, files) | 11 |
 | Schemas (`schemas/`) | 5 |
 | Skills (`skills/`) | 11 |
@@ -87,7 +102,9 @@ Run everything with `bash scripts/validate/all.sh` (`--json` for machine output)
 | Layer | Checks |
 |---|---|
 | schemas | Registry, project and plugin JSON/YAML against `schemas/` |
-| skills-lint | Frontmatter, name equals folder, description with trigger phrase, under 500 lines, referenced files exist |
+| skills-lint | Frontmatter, name equals folder, description with trigger phrase, under 500 lines, referenced files exist, no duplicate keys |
+| agents-lint | Agent frontmatter (name, trigger, least-privilege tools without Agent, model tier), plugin.json lists every agent, every catalog stage has existing agents and skills |
+| policies-lint | Required generic policies exist and are 15-150 lines, DIGEST under 80, README has Prerequisites, no owner- or machine-specific text in shipped files |
 | links | Internal markdown links and image paths resolve |
 | counts | README and `docs/generated/COUNTS.md` match the filesystem |
 | vendored | Every vendored skill folder has a licence or a notice entry |
@@ -107,15 +124,16 @@ These files were produced by running the commands in this repository, not writte
 
 ```text
 $ scripts/validate/all.sh
-schemas      PASS
-skills-lint  PASS
-links        PASS
-counts       PASS
-vendored     PASS
-shell        PASS
+schemas       PASS
+skills-lint   PASS
+agents-lint   PASS
+policies-lint PASS
+links         PASS
+counts        PASS
+vendored      PASS
+shell         PASS
 ---
-validate-all: 6/6 layers passed
-exit code: 0
+validate-all: 8/8 layers passed
 ```
 
 The build/fix loop on the sample app: the gate fails on the seeded bug, a scripted patch is applied, the gate passes on iteration 2 (excerpt; the file has the full digest and audit events):
