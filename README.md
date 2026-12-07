@@ -67,9 +67,9 @@ Only a typo, a one-line fix or a mechanical rename skips the pipeline. Project s
 |---|---|
 | Rules (`.claude/rules/`) | 13 |
 | Agent personas (`.claude/agents/`) | 15 |
-| Policies (`policies/`) | 9 |
+| Policies (`policies/`) | 25 |
 | Templates (`templates/`, files) | 11 |
-| Schemas (`schemas/`) | 5 |
+| Schemas (`schemas/`) | 15 |
 | Skills (`skills/`) | 8 |
 | Harness modules (`harness/`) | 20 |
 | Workflows (`workflows/`) | 8 |
