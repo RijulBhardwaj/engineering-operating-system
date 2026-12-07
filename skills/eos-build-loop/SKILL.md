@@ -19,7 +19,7 @@ allowed-tools: Read Write Edit Glob Grep Bash Agent
 
 1. Preconditions. Require `docs/eos/design.md`, goldfish verdict `APPROVED`, and an `Accepted` ADR in `docs/eos/adr/`. If one is missing, name it and stop (send to `/engineering-os:eos-spec` or `/engineering-os:eos-adr`). Only a typo, one-line fix or mechanical rename skips this.
 2. Stage 5, decompose. Write `docs/eos/tasks.md`. Two tasks may not own the same file; if they would, re-decompose or return to the ADR. Mark which tasks are independent. Task identity is the `REQ-n` it traces to, not the task node.
-3. Stage 6, implement. For `team: multi-agent`, dispatch independent tasks in ONE message as parallel `Agent` calls, each given its task row, the design path and its persona file from `${CLAUDE_PLUGIN_ROOT}/.claude/agents/` (for example `backend-engineer.md`). For `solo-agent`, run tasks in sequence. Dispatched agents never spawn agents. Dependent tasks run after their dependencies. Tag AI-generated commits so reviewers focus on them.
+3. Stage 6, implement. Each task runs test-first (`/engineering-os:eos-tdd`): a failing test naming its `REQ-n`, then the code. For `team: multi-agent`, dispatch independent tasks in ONE message as parallel `Agent` calls, each given its task row, the design path and its persona file from `${CLAUDE_PLUGIN_ROOT}/.claude/agents/` (for example `backend-engineer.md`). For `solo-agent`, run tasks in sequence. Dispatched agents never spawn agents. Dependent tasks run after their dependencies. Tag AI-generated commits so reviewers focus on them.
 4. Stage 7, run the gate through the loop, never by hand-rolling retries. Each invocation is ONE iteration; the loop keeps its state between calls in `docs/eos/audit/`:
    `bash "${CLAUDE_PLUGIN_ROOT}/scripts/loops/build-fix-loop.sh" --cmd 'bash "${CLAUDE_PLUGIN_ROOT}/scripts/gate/run.sh" . --report docs/eos/gate-report.json' --max 5 --audit-dir docs/eos/audit`
    Add `--reset` on the first call of a new task. Run `--help` on both scripts if a flag is unclear. The default cap is 5; a user may lower it, never raise it silently. The failure digest is a line `EOS_FAILURE_DIGEST {json}` followed by the failing output tail.
@@ -35,7 +35,8 @@ allowed-tools: Read Write Edit Glob Grep Bash Agent
 | 12 | no working-tree change since the last failed iteration | stop, you are not making progress; report |
 | 2 | bad usage | fix the command, it did not run the gate |
 
-7. A third failure on the same requirement means stop correcting in place: choose a different approach or return to the design. If the plan itself is wrong, go to `/engineering-os:eos-spec` for a new design and a new goldfish.
+7. Before calling the build done, run `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/validate/trace.py" --root .`: every `REQ-n` must reach a task and a test. Exit 11 from the loop means debug before retrying: `/engineering-os:eos-debug`.
+8. A third failure on the same requirement means stop correcting in place: choose a different approach or return to the design. If the plan itself is wrong, go to `/engineering-os:eos-spec` for a new design and a new goldfish.
 
 ## Hard rules
 

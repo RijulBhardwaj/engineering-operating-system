@@ -3,7 +3,6 @@ import json
 import subprocess
 
 import pytest
-
 from conftest import PY, run, script, write
 
 

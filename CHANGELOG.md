@@ -4,6 +4,18 @@ All notable changes to the engineering operating system itself (not individual p
 
 ## [Unreleased]
 
+### Added (v1.1, 2026-12-07)
+- Enforcement hooks: `PreToolUse` Bash guard and `Stop` QA-gate hook (missing, failing or stale report), both fail open; `scripts/hooks/run-py.sh` interpreter fallback.
+- `source_fingerprint` in `gate-report.json` for staleness checks.
+- `scripts/validate/trace.py`: PRD `REQ-n` -> tasks -> tests traceability with orphan detection.
+- `scripts/goldfish/fresh-review.sh`: goldfish review in a separate `claude -p` process, subagent fallback.
+- Skills `eos-tdd`, `eos-debug`, `eos-verify`; EARS acceptance criteria and a clarify step in `eos-init` / `eos-spec`.
+- `docs/STAGES.md`: stage-by-stage comparison with Spec Kit, superpowers, Kiro, Trail of Bits and Anthropic plugins.
+- skills-lint rejects duplicate frontmatter keys. Evals 08 and 09.
+
+### Changed (v1.1)
+- `.claude/rules/ai-code-qa-gate.md` no longer names the owner's machine; that note moved to `knowledge/examples/profile/`.
+
 ### Added
 - Claude Code plugin packaging (`engineering-os`, marketplace `eos`): manifests, eight `eos*` skills, an advisory SessionStart hook and a disabled-by-default audit hook, plus an ADR for the packaging decision.
 - Validation layers, capped build/fix loop, project gate, audit-event writer, sample app, tests and CI jobs (`scripts/`, `tests/`, `examples/`, `.github/workflows/`).

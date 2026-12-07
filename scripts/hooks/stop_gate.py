@@ -24,7 +24,7 @@ MAX_UNTRACKED_BYTES = 1_000_000  # bigger untracked files are hashed by size onl
 
 
 def git(args, cwd):
-    p = subprocess.run(["git", *args], cwd=cwd, capture_output=True, timeout=20)
+    p = subprocess.run(["git", *args], cwd=cwd, capture_output=True, timeout=20, check=False)
     if p.returncode != 0:
         raise RuntimeError("git failed")
     return p.stdout
@@ -35,7 +35,7 @@ def fingerprint(project):
     try:
         if git(["rev-parse", "--is-inside-work-tree"], project).strip() != b"true":
             return None
-    except Exception:
+    except Exception:  # noqa: BLE001 -- not a git work tree
         return None
     h = hashlib.sha256()
     try:
@@ -62,7 +62,7 @@ def enforce_disabled(eos):
     y = eos / "project.yaml"
     if not y.is_file():
         return False
-    return bool(re.search(r"(?m)^\s*enforce_gate\s*:\s*(false|no|off)\s*(#.*)?$", y.read_text(errors="replace"), re.I))
+    return bool(re.search(r"(?m)^\s*enforce_gate\s*:\s*(false|no|off)\s*(#.*)?$", y.read_text(errors="replace"), re.IGNORECASE))
 
 
 REMEDY = 'run: bash "${CLAUDE_PLUGIN_ROOT}/scripts/gate/run.sh" . --report docs/eos/gate-report.json'
@@ -98,7 +98,7 @@ def main():
         return 0
     try:
         decision, msg = decide(json.load(sys.stdin))
-    except Exception as e:  # fail open
+    except Exception as e:  # noqa: BLE001 -- fail open by design
         print(json.dumps({"systemMessage": f"engineering-os stop gate skipped ({type(e).__name__}); QA gate freshness not checked."}))
         return 0
     if decision == "block":

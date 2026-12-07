@@ -35,6 +35,12 @@ Detect which of the 12 lifecycle stages a project is in, show it, and name the n
 
 5. Report: current stage, evidence (file paths), next skill, and any loop-back that applies (below).
 
+## Discipline skills (any stage, not stages themselves)
+
+- `/engineering-os:eos-tdd`: test first for each behaviour during stage 6.
+- `/engineering-os:eos-debug`: root cause before fixing, always after the build loop's circuit breaker.
+- `/engineering-os:eos-verify`: evidence before any "done", "fixed" or "passing" claim.
+
 ## Triviality
 
 Only a typo, a one-line fix or a mechanical rename skips the pipeline. Project size never exempts. Weekend-size projects still walk every stage with lighter documents. If unsure, treat as non-trivial and say why.

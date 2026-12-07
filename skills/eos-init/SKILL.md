@@ -26,7 +26,9 @@ Turn an idea into a PRD plus a project profile. Works in any repo; it needs no p
    - `risk`: low | elevated | regulated (regulated adds a domain reviewer at review and a compliance line in the ADR)
    - `ui`: none | basic | rich (rich adds UI-state checks to edge-case tests)
    - `team`: solo-agent | multi-agent (multi-agent dispatches independent tasks in parallel; solo runs them in sequence)
-5. Write `docs/eos/PRD.md` from the template. Give each functional requirement an ID (`REQ-1`, `REQ-2`, ...). Later stages trace to these IDs.
+5. Write `docs/eos/PRD.md` from the template. Give each functional requirement an ID (`REQ-1`, `REQ-2`, ...) and write its acceptance criteria in EARS form, so each is testable:
+   - `WHEN <trigger> THE SYSTEM SHALL <response>` (event), `WHILE <state> THE SYSTEM SHALL ...` (state), `IF <unwanted condition> THEN THE SYSTEM SHALL ...` (error handling), `THE SYSTEM SHALL ...` (always).
+   Later stages trace to these IDs; `scripts/validate/trace.py` checks every ID reaches a task and a test.
 6. Write `docs/eos/project.yaml`:
    ```yaml
    project_id: <kebab-case>
@@ -34,6 +36,7 @@ Turn an idea into a PRD plus a project profile. Works in any repo; it needs no p
    status: planned
    technology_stack: []
    profile: { size: weekend, risk: low, ui: none, team: solo-agent }
+   enforce_gate: true   # Stop hook blocks finishing on a missing/failing/stale QA gate; false = warn only
    ```
 7. Show the user the PRD summary and ask for explicit approval or edits. Requirements are not final on silence.
 8. Tell the user the next step: `/engineering-os:eos-spec`.

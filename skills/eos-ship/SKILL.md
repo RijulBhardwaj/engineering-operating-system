@@ -20,7 +20,8 @@ allowed-tools: Read Write Edit Glob Grep Bash(git *) Bash(gh pr *) Bash(bash *) 
 
 Read the files and check each. Print the table with PASS or FAIL and the file evidence.
 
-1. `docs/eos/gate-report.json` exists with `"overall": "passed"` (not stale: it must be newer than the last source change; check `git log -1 --format=%ct` against file mtime and say what you compared).
+1. `docs/eos/gate-report.json` exists with `"overall": "passed"` and is fresh: its `source_fingerprint` equals `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/hooks/stop_gate.py" --fingerprint .` (print both). If `docs/eos/project.yaml` has `enforce_gate: false`, list that in the ship report.
+1b. `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/validate/trace.py" --root .` passes (every `REQ-n` has a task and a test).
 2. `docs/eos/review-findings.md` exists, verdict is `SHIP` or `SHIP-WITH-CONDITIONS`, and no CONFIRMED CRITICAL or HIGH finding is open.
 3. Every `SHIP-WITH-CONDITIONS` condition is closed or explicitly accepted by the user.
 4. An `Accepted` ADR and an `APPROVED` goldfish review exist.

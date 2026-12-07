@@ -8,6 +8,10 @@ Built only from verified signal (GitHub repo history, this session's project). N
 - Currently building `12_Dimension_Harness` -- a Python CLI/assessment tool (git branch: harness-missing-tools-interactive-cli, recent work: codebase assessment command, interactive CLI menu, missing-tool adapters).
 - Uses Claude Code with a heavy plugin/skill setup (ECC, ponytail, caveman) -- comfortable with agentic coding workflows, not just a single-shot prompt user.
 
+## Machine notes (owner's Windows desktop)
+
+- Global Python tools go through the Windows Store Python (`AppData/Local/Microsoft/WindowsApps/python.exe -m pip install --user`); the parked `12_Dimension_Harness` venv shadows `python`, so check `which python` / `sys.prefix` before a global install. Moved here from `.claude/rules/ai-code-qa-gate.md` on 2026-12-07 so the shipped rule stays machine-neutral.
+
 ## Not verified / do not assume
 
 - Formal ECE background claimed in the pasted prompt -- not independently confirmed from available signal. Don't present it as fact until the user confirms it directly; edit this file once they do.

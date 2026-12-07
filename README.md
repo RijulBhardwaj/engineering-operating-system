@@ -12,7 +12,7 @@
 
 </div>
 
-`engineering-os` gives Claude eight skills, 15 agent personas, templates, policies and runnable validation scripts. Every loop has a cap and every stage writes a file you can inspect. The repository is also the owner's personal engineering setup, but nothing the plugin does depends on the owner's paths, accounts or global `CLAUDE.md`.
+`engineering-os` gives Claude eleven skills, three guard hooks, 15 agent personas, templates, policies and runnable validation scripts. Every loop has a cap and every stage writes a file you can inspect. The repository is also the owner's personal engineering setup, but nothing the plugin does depends on the owner's paths, accounts or global `CLAUDE.md`.
 
 ## Install
 
@@ -45,8 +45,13 @@ The same status check works without Claude: `bash scripts/eos-status.sh <project
 | `eos-review` | 8 | Review council: separate reviewers plus an adversarial verifier | `review-findings.md` |
 | `eos-validate` | 9 | Runs the validation layers and explains failures | `validation.md` |
 | `eos-ship` | 10-12 | Merge readiness, deploy and verify, postmortem, retrospective | `SETUP_AND_RUN.md`, `ship-report.md`, `postmortem.md`, `retro.md` |
+| `eos-tdd` | 6 | Test first: a failing test per behaviour, tagged with its `REQ-n` | tests in the project |
+| `eos-debug` | any | Reproduce, isolate, test one hypothesis at a time, fix with a regression test | `build-log.md` entry |
+| `eos-verify` | any | Runs the real check before any "done" / "fixed" / "passing" claim | nothing |
 
-Hooks: one advisory `SessionStart` hook prints stage status (and only when `docs/eos/` exists; it never blocks). An audit-event hook is documented in [`hooks/README.md`](hooks/README.md) and ships disabled.
+Requirements use EARS acceptance criteria (`WHEN <trigger> THE SYSTEM SHALL <response>`) with `REQ-n` ids, and `scripts/validate/trace.py` fails when an id never reaches a task and a test. The goldfish review can run in a separate `claude -p` process with no memory or project settings (`scripts/goldfish/fresh-review.sh`), with the subagent as fallback. How each stage compares with Spec Kit, superpowers, Kiro, Trail of Bits and Anthropic's official plugins, and which of them to install alongside: [`docs/STAGES.md`](docs/STAGES.md).
+
+Hooks (all fail open, details in [`hooks/README.md`](hooks/README.md)): `SessionStart` prints stage status; a `PreToolUse` guard denies force-push, `--no-verify`, `reset --hard` on main and `rm -rf` of root, home or the working directory; a `Stop` hook stops an EOS build at stage 5+ from finishing once when the QA gate report is missing, failing or stale (opt out per project with `enforce_gate: false`). An audit-event hook ships disabled.
 
 ## The 12-stage flow
 
@@ -70,7 +75,7 @@ Only a typo, a one-line fix or a mechanical rename skips the pipeline. Project s
 | Policies (`policies/`) | 9 |
 | Templates (`templates/`, files) | 11 |
 | Schemas (`schemas/`) | 5 |
-| Skills (`skills/`) | 8 |
+| Skills (`skills/`) | 11 |
 | Harness modules (`harness/`) | 20 |
 | Workflows (`workflows/`) | 8 |
 <!-- counts:end -->
@@ -157,7 +162,7 @@ The owner's own projects and profile (`projects/project-registry.yaml`, `knowled
 
 ## Limitations
 
-- Skills are prompts. Claude can still skip a step; the scripts, validators and CI are what enforce things mechanically.
+- Skills are prompts. Claude can still skip a step; the hooks, scripts, validators and CI are what enforce things mechanically. The hooks are a seatbelt, not a sandbox: they fail open and an agent could edit `enforce_gate`.
 - Reviewers, goldfish and verifier are all the same model family, so a shared blind spot can pass all of them. Human sign-off on consequential changes stays with you.
 - The QA gate script covers lint, tests and a basic secret scan for Python, Node and shell. Mutation testing and live UI walkthroughs are procedures in `.claude/rules/ai-code-qa-gate.md`, not automated.
 - No real application has shipped through the pipeline yet; the sample app exercises the loop and gate only.

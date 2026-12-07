@@ -23,8 +23,8 @@ GIT_OPTS_WITH_ARG = {"-c", "-C", "--git-dir", "--work-tree", "--namespace"}
 def current_branch(cwd):
     try:
         return subprocess.run(["git", "branch", "--show-current"], cwd=cwd or None, capture_output=True,
-                              text=True, timeout=3).stdout.strip()
-    except Exception:
+                              text=True, timeout=3, check=False).stdout.strip()
+    except Exception:  # noqa: BLE001 -- no git or timeout: treat branch as unknown
         return ""
 
 
@@ -69,7 +69,7 @@ def check_git(toks, cwd):
             return "force push rewrites remote history"
         if any(a.startswith("+") for a in args if not a.startswith("-")):
             return "force push via +refspec rewrites remote history"
-        if any(a.startswith("--force-with-lease") or a.startswith("--force-if-includes") for a in args):
+        if any(a.startswith(("--force-with-lease", "--force-if-includes")) for a in args):
             refs = [a for a in args if not a.startswith("-")][1:]
             targets = {r.split(":")[-1].replace("refs/heads/", "") for r in refs} or {current_branch(cwd)}
             if targets & PROTECTED:
@@ -138,7 +138,7 @@ def main():
     try:
         payload = json.load(sys.stdin)
         reason = decide(payload)
-    except Exception as e:  # fail open
+    except Exception as e:  # noqa: BLE001 -- fail open by design
         print(f"engineering-os guard: skipped ({type(e).__name__})", file=sys.stderr)
         return 0
     if reason:

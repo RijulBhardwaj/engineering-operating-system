@@ -12,7 +12,7 @@ import re
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from _common import Report, parser  # noqa: E402
+from _common import Report, parser
 
 try:
     import yaml
@@ -65,7 +65,7 @@ _UniqueKeyLoader.add_constructor(yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG,
 
 
 def frontmatter(text):
-    m = re.match(r"^---\n(.*?)\n---\n?", text, re.S)
+    m = re.match(r"^---\n(.*?)\n---\n?", text, re.DOTALL)
     if not m:
         return None, text
     try:

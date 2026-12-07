@@ -11,7 +11,7 @@ import re
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from _common import Report, parser  # noqa: E402
+from _common import Report, parser
 
 REQ = re.compile(r"\bREQ-[0-9]+\b")
 SKIP_DIRS = {".git", "node_modules", ".venv", "venv", "__pycache__", "dist", "build"}
