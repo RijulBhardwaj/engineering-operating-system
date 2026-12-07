@@ -14,7 +14,7 @@ The factory itself and projects that include AI features. Frameworks referenced:
 
 | ID | Rule | Enforcement | Basis | Waiver |
 |---|---|---|---|---|
-| AIGOV-R1 | Each project keeps `docs/eos/security/ai-risk-register.md` with entries organised by Govern, Map, Measure, Manage: risk, owner, control, evidence. | manual (owner: engineering-lead) | R-C s3, s9 item 4 (S5) | yes |
+| AIGOV-R1 | Each project keeps docs/eos/security/ai-risk-register.md with entries organised by Govern, Map, Measure, Manage: risk, owner, control, evidence. | manual (owner: engineering-lead) | R-C s3, s9 item 4 (S5) | yes |
 | AIGOV-R2 | The risk tier is declared in `project.yaml` and drives the profile. | `scripts/validate/schemas.py` | R-C s9 item 4 | no |
 | AIGOV-R3 | Human oversight points are exactly: ADR accept, ship, gate-change, escalation resolve, waiver approver, permission-config change. Each needs an approval record. | `scripts/gate/approvals-check.py`, `scripts/gate/approve.py` | R-C s9 item 4 (S6); INTERFACES s6 | no |
 | AIGOV-R4 | The model id is recorded on audit events for each run. | `scripts/hooks/audit_event.py` | R-C s9 item 4 | no |

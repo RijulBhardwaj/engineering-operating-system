@@ -18,7 +18,7 @@ MCP servers (`registry/mcp-servers.yaml`, `.mcp.json`), and tools granted to age
 | MCP-R2 | No wildcard MCP scopes or tool grants. | `scripts/validate/permissions_lint.py` | R-C s4 gate 8 (S20) | yes |
 | MCP-R3 | No token passthrough: a token is issued for the server it is used with, with the minimum scopes, widened progressively. | manual (owner: security-engineer) | R-C s2 (S20) | no |
 | MCP-R4 | A local server runs sandboxed with restricted filesystem and network; the exact start command is shown and consented to at install. | manual (owner: security-engineer) | R-C s2 (S20) | yes |
-| MCP-R5 | A change to `.mcp.json` needs a human approval record. | `scripts/hooks/config_change.py`, `scripts/gate/approvals-check.py` | R-C s4 gate 7 | no |
+| MCP-R5 | A change to .mcp.json needs a human approval record. | `scripts/hooks/config_change.py`, `scripts/gate/approvals-check.py` | R-C s4 gate 7 | no |
 | MCP-R6 | Open-ended tools (shell, URL fetch) are not granted to an agent unless its task needs them; reviewer agents never get them. | `scripts/validate/agents_lint.py` | R-C s2 (S14) | yes |
 | MCP-R7 | A server that fetches URLs blocks private and link-local addresses (SSRF). | manual (owner: security-engineer) | R-C s2 (S20) | yes |
 | MCP-R8 | The allow list is reviewed quarterly; entries with no owner or no recent use are removed. | manual (owner: security-engineer) | R-C s9 item 3 | yes |

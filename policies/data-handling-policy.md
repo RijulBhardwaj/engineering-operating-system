@@ -14,7 +14,7 @@ Data used or produced by factory runs and by projects: prompts, logs, audit even
 
 | ID | Rule | Enforcement | Basis | Waiver |
 |---|---|---|---|---|
-| DATA-R1 | Data is classified at stage 1 in `docs/eos/security/data-classification.md` using the levels public, internal, confidential, restricted (proposal), listing PII fields, retention, residency and lawful basis. | manual (owner: engineering-lead) | R-C s3 (proposal) | yes |
+| DATA-R1 | Data is classified at stage 1 in docs/eos/security/data-classification.md using the levels public, internal, confidential, restricted (proposal), listing PII fields, retention, residency and lawful basis. | manual (owner: engineering-lead) | R-C s3 (proposal) | yes |
 | DATA-R2 | No personal data or secrets in prompts, logs, fixtures or telemetry; secrets are also scanned mechanically. | `scripts/gate/steps.d/63-history-secrets.sh` | R-C s9 item 6; s5 (S4, S21) | no |
 | DATA-R3 | Restricted data is not sent to a model provider unless an accepted ADR allows it. | manual (owner: security-engineer) | proposal | no |
 | DATA-R4 | Tests use synthetic data, not copies of production data. | manual (owner: qa-engineer) | R-C s9 item 6 | yes |

@@ -15,7 +15,7 @@ Every project run through the factory lanes. Because the factory is itself an AI
 | ID | Rule | Enforcement | Basis | Waiver |
 |---|---|---|---|---|
 | SSDLC-R1 | Each project declares `risk_tier` (low, med, high) in `project.yaml`; the profile (lite, standard, strict) is derived from tier and size. | `scripts/gate/design-gate.sh`, `scripts/validate/schemas.py` | R-C s9 item 1; INTERFACES s8 | no |
-| SSDLC-R2 | Data classification is recorded at stage 1 in `docs/eos/security/data-classification.md`. | manual (owner: engineering-lead) | R-C s2 stage 1, s3 | yes |
+| SSDLC-R2 | Data classification is recorded at stage 1 in docs/eos/security/data-classification.md. | manual (owner: engineering-lead) | R-C s2 stage 1, s3 | yes |
 | SSDLC-R3 | A STRIDE threat model covering trust boundaries, agent tools and MCP servers is mandatory for tier med and high, with a mitigation and a test per threat. | `scripts/validate/threat_lint.py`, `scripts/gate/design-gate.sh` | R-C s2 stages 2-3, s3, s9 item 1 (S8) | yes |
 | SSDLC-R4 | Tasks touching authentication, input handling, secrets, dependencies or agent tools are tagged security-relevant at stage 5. | manual (owner: engineering-lead) | R-C s2 stage 5 (proposal) | yes |
 | SSDLC-R5 | The QA gate runs secrets, SCA and SAST layers; a missing tool is reported as skipped, never passed; layers listed in `gate.required_layers` fail when skipped. | `scripts/gate/run.sh`, `scripts/gate/steps.d/61-sast.sh`, `scripts/gate/steps.d/62-sca.sh`, `scripts/gate/steps.d/63-history-secrets.sh` | R-C s2 stage 7, s4 gates 1, 2, 4 (S13, S21) | yes |
