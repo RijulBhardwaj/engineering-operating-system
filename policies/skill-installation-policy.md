@@ -1,21 +1,29 @@
 # Skill/Tool Installation Authorization
 
-Standing rule, set 2026-10-31, supersedes the "needs per-item review before install" default in registry/skills.yaml for the case below.
+Rule ID prefix: `SKILLINST`. Status: proposal v1. Standing rule set 2026-10-31; it supersedes the "needs per-item review before install" default in `registry/skills.yaml` for the case in SKILLINST-R1. MCP servers are also governed by `mcp-and-tool-governance-policy.md`.
 
-## Authorized without asking each time
+## Purpose
 
-Installing a skill/tool/MCP server/plugin when it is actually needed to build or maintain an active project (registered in projects/project-registry.yaml). Still required before install, every time: source inspection (read what it actually does), compatibility check, dependency check, update registry/skills.yaml or registry/tools.yaml with the decision and evidence. Security review is not skipped -- only the "ask permission first" step is.
+Let a needed skill, tool, MCP server or plugin be installed without asking each time, while keeping inspection and registry records mandatory.
 
-## Still requires asking first
+## Scope
 
-- A *new* skill/tool discovered independently (not supplied by the user, not needed for an active project) -- surface it, don't install it, wait for a yes.
-- Anything requesting broad permissions (MCP/hook-level tool-call interception, unrestricted filesystem/network access) regardless of source.
-- Anything with no active project need yet (the speculative candidates in registry/skills.yaml stay not-installed until a project needs them).
+Skills, tools, MCP servers, plugins and hooks installed for this plugin or a registered project.
 
-## Daily discovery review
+## Rules
 
-User wants a once-a-day check for new GitHub skills/tools that could help the build process. `scripts/discovery/registry-refresh-check.sh` checks existing registry entries for staleness; it does not search for *new* candidates. Finding new candidates is a research task (WebSearch/gh search), not a script -- run manually or via a scheduled trigger once a day, report findings, wait for a yes before installing any of them (per "still requires asking first" above).
+| ID | Rule | Enforcement | Basis | Waiver |
+|---|---|---|---|---|
+| SKILLINST-R1 | Installing an item that is needed to build or maintain an active project (registered in `projects/project-registry.yaml`) is authorized without asking each time. | manual (owner: engineering-lead) | existing policy | yes |
+| SKILLINST-R2 | Before every install: inspect the source (read what it does), check compatibility and dependencies, and record the decision and evidence in `registry/skills.yaml` or `registry/tools.yaml`. | `scripts/validate/schemas.py` | existing policy; R-C s2 stage 9 | yes |
+| SKILLINST-R3 | Ask first for: a new item discovered independently, anything requesting broad permissions (tool-call interception, unrestricted filesystem or network) whatever its source, and anything with no active project need. | manual (owner: engineering-lead) | existing policy; R-C s5 (S20) | no |
+| SKILLINST-R4 | Daily discovery is a manual research task: report candidates, wait for a yes, install nothing. `scripts/discovery/registry-refresh-check.sh` only checks existing entries for staleness. | `scripts/discovery/registry-refresh-check.sh` | existing policy | yes |
+| SKILLINST-R5 | A new feature or resource handed over by the user is classified (skill, MCP server, plugin, tool, infrastructure, per `schemas/registry-entry.schema.json`) and added to the matching registry file. | `scripts/validate/schemas.py` | existing policy | yes |
 
-## New feature requests from the user
+## Rationale
 
-When the user hands over a new feature/resource to add (a URL, a tool name, a description): classify it (skill / MCP server / plugin / tool / infrastructure -- see schemas/registry-entry.schema.json categories), add it to the correct registry/*.yaml file with a decision, and use it going forward wherever relevant. Don't just file it and forget it -- it's live inventory the moment it's classified correctly.
+See [R-C security and governance](../docs/research/R-C-security-governance.md) section 5 (malicious or compromised MCP server or startup command) and section 8 (intake for skills, MCP servers and plugins is the closest existing coverage of MCP governance). The rules restate the standing authorization; they do not widen it.
+
+## Exceptions
+
+Waivers per [exceptions-and-waivers-policy.md](exceptions-and-waivers-policy.md); SKILLINST-R3 cannot be waived.
