@@ -1,6 +1,6 @@
 # Final Implementation Report -- Engineering Operating System
 
-> **Update 2026-12-07 (plugin v1.2, PRs #59/#60):** 30 agents with frontmatter (was 15 personas without it), 17 generic policies, 11 skills, guard and Stop hooks, 8 validation layers, 232 tests. Current state: [README](README.md) and [CHANGELOG](CHANGELOG.md). Counts below are the original build's.
+> **Update 2026-12-08 (plugin 1.2.0, PRs #59 and #60 merged):** 16 skills, 36 agents with frontmatter (was 15 personas without it), 32 generic policies, a 12-stage runner with hash-bound review verdicts, 12 QA gate steps, default and opt-in hooks, 11 validation layers, 1138 tests. Current state: [README](README.md) and [CHANGELOG](CHANGELOG.md). Counts below are the original build's.
 
 **Date:** 2026-10-31
 **Repo:** https://github.com/RijulBhardwaj/engineering-operating-system (public, protected main)

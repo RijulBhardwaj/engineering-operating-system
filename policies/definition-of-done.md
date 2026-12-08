@@ -24,7 +24,7 @@ Every stage of the pipeline and every change that ships. A stage is done only wh
 |---|---|---|
 | 1 Requirements | Every requirement has a REQ-n id in EARS form and acceptance criteria | `docs/eos/PRD.md`, `docs/eos/project.yaml` |
 | 2 Plan | Approach, alternatives, risks and test plan written | `docs/eos/design.md`, `docs/eos/test-plan.md` |
-| 3 Goldfish review | Fresh reviewer verdict `APPROVED` recorded | `docs/eos/goldfish-review.md` |
+| 3 Design review | Goldfish and elephant verdicts `APPROVED` for the current `design.md` (`design-gate.sh` passes) | `docs/eos/verdicts/` (`goldfish-review.md` is generated from them) |
 | 4 ADR | Each significant decision has an accepted ADR | `docs/eos/adr/` |
 | 5 Tasks | Tasks have dependencies, files and tests listed | `docs/eos/tasks.md` |
 | 6 Build | Tests written first, passing locally | code and tests |

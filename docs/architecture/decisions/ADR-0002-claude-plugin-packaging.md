@@ -1,7 +1,7 @@
 # ADR-0002: Package the EOS as a Claude Code marketplace plugin
 
 **Date:** 2026-12-07
-**Status:** Proposed
+**Status:** Accepted (2026-12-08: shipped in 1.2.0 via merged PRs #59 and #60)
 
 ## Context
 The EOS began as one owner's personal repo: `bootstrap/install.sh` links its rules, agents and skills into a global `~/.claude` setup that assumes the owner's paths, accounts and global CLAUDE.md. A stranger cannot adopt the staged lifecycle (requirements, spec, goldfish review, ADR, build/test loop, QA gate, review council, ship) without copying files by hand.
