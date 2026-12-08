@@ -1,0 +1,29 @@
+$ python3 scripts/factory/run.py walk --walk examples/factory-demo/walk.json --dry-run --keep
+run-<id> initialised, stage 1
+stage 1 passed; stage 2 in progress
+stage 2 passed; stage 3 in progress
+stage 3 passed; stage 4 in progress
+stage 4 passed; stage 5 in progress
+stage 5 passed; stage 6 in progress
+stage 6 passed; stage 7 in progress
+stage 7 passed; stage 8 in progress
+stage 8 passed; stage 9 in progress
+stage 9 passed; stage 10 in progress
+stage 10 passed; stage 11 in progress
+stage 11 passed; stage 12 in progress
+stage 12 passed; run complete
+walk passed at stage 12 (passed); result: <workdir>/walk-result.json
+
+$ bash scripts/release/ship-check.sh --root <workdir> --commit HEAD
+PASS ship-check: 11 item(s) checked
+(exit 0)
+
+$ verdict.py list --artifact docs/eos/PRD.md
+goldfish	1	APPROVED	docs/eos/verdicts/PRD.goldfish.1.json
+
+$ verdict.py list --artifact docs/eos/design.md
+goldfish	1	APPROVED	docs/eos/verdicts/design.goldfish.1.json
+elephant	1	APPROVED	docs/eos/verdicts/design.elephant.1.json
+
+$ verdict.py list --artifact docs/eos/review-findings.md
+goldfish	1	APPROVED	docs/eos/verdicts/review-findings.goldfish.1.json

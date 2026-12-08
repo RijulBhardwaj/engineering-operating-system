@@ -1,0 +1,25 @@
+{
+  "artifact": "docs/eos/review-findings.md",
+  "artifact_sha256": "b50ca3fe935f96147f130a6ca97d6ae21dc8bf0c241b246a5d21af25d702c7c6",
+  "attestation": "audit",
+  "audit_ref": "a186dcc344634da9e24b41e58de2bc8c8ec081f520c2c3183c46e4ce2b968ab4",
+  "author": "author-session-demo",
+  "created_at": "2026-12-08T03:34:02Z",
+  "findings": [
+    {
+      "check_id": "CG-1",
+      "evidence": "sample_app/stats.py branches on len parity and does not mutate the input; tests cover odd, even and empty input",
+      "id": "F1",
+      "severity": "low",
+      "status": "fixed"
+    }
+  ],
+  "inputs": [],
+  "reply_sha256": "ec48c10278b3dd3e7023646f37747ac3e3f2bd6876b9d7aa2b8720322dde6622",
+  "reviewer_agent": "code-goldfish",
+  "reviewer_id": "agent-cg-01",
+  "reviewer_role": "goldfish",
+  "round": 1,
+  "rubric_sha256": "79b01cda96ceffc27f206765d6c5ae62cdda000c4773932eb2b802ba531a3c06",
+  "verdict": "APPROVED"
+}

@@ -1,0 +1,195 @@
+{
+ "lane": "feature",
+ "profile": "standard",
+ "steps": [
+  {
+   "stage": 1,
+   "copy": [
+    [
+     "recorded/docs/PRD.md",
+     "docs/eos/PRD.md"
+    ],
+    [
+     "recorded/audit",
+     "observability/audit"
+    ],
+    [
+     "recorded/rubrics",
+     "docs/eos/rubrics"
+    ],
+    [
+     "recorded/patched/gitignore",
+     ".gitignore"
+    ]
+   ],
+   "reply": {
+    "goldfish": "recorded/replies/prd-goldfish.txt"
+   },
+   "artifact": "PRD.md",
+   "rubric": "docs/eos/rubrics/requirements-policy.md"
+  },
+  {
+   "stage": 2,
+   "copy": [
+    [
+     "recorded/docs/design.md",
+     "docs/eos/design.md"
+    ],
+    [
+     "recorded/docs/test-plan.md",
+     "docs/eos/test-plan.md"
+    ],
+    [
+     "recorded/docs/slo.md",
+     "docs/eos/slo.md"
+    ],
+    [
+     "recorded/docs/threat-model.md",
+     "docs/eos/threat-model.md"
+    ]
+   ]
+  },
+  {
+   "stage": 3,
+   "reply": {
+    "goldfish": "recorded/replies/design-goldfish.txt"
+   },
+   "artifact": "design.md",
+   "rubric": "docs/eos/rubrics/design-review-policy.md"
+  },
+  {
+   "stage": 3,
+   "reply": {
+    "elephant": "recorded/replies/design-elephant.txt"
+   },
+   "artifact": "design.md",
+   "rubric": "docs/eos/rubrics/design-review-policy.md",
+   "context": [
+    "docs/eos/PRD.md"
+   ],
+   "run": [
+    [
+     "sh",
+     "-c",
+     "git add -A && git -c user.name=walk -c user.email=walk@example.invalid -c commit.gpgsign=false commit -q -m 'docs: requirements, design and reviews'"
+    ]
+   ]
+  },
+  {
+   "stage": 4,
+   "copy": [
+    [
+     "recorded/docs/adr/ADR-0001-keep-sorted-copy-approach.md",
+     "docs/eos/adr/ADR-0001-keep-sorted-copy-approach.md"
+    ]
+   ],
+   "run": [
+    [
+     "sh",
+     "-c",
+     "python3 {plugin}/scripts/gate/approve.py write --root {root} --who maintainer --what docs/eos/adr/ADR-0001-keep-sorted-copy-approach.md --scope adr:1 --commit $(git rev-parse HEAD)"
+    ]
+   ]
+  },
+  {
+   "stage": 5,
+   "copy": [
+    [
+     "recorded/docs/features.json",
+     "docs/eos/features.json"
+    ]
+   ]
+  },
+  {
+   "stage": 6,
+   "copy": [
+    [
+     "recorded/patched/sample_app/stats.py",
+     "sample_app/stats.py"
+    ],
+    [
+     "recorded/patched/tests/test_stats.py",
+     "tests/test_stats.py"
+    ],
+    [
+     "recorded/docs/features.after-build.json",
+     "docs/eos/features.json"
+    ],
+    [
+     "recorded/docs/build-log.md",
+     "docs/eos/build-log.md"
+    ],
+    [
+     "recorded/docs/flags.json",
+     "docs/eos/flags.json"
+    ],
+    [
+     "recorded/patched/CHANGELOG.md",
+     "CHANGELOG.md"
+    ],
+    [
+     "recorded/patched/pyproject.toml",
+     "pyproject.toml"
+    ]
+   ]
+  },
+  {
+   "stage": 7,
+   "copy": [
+    [
+     "recorded/docs/security/sbom.cdx.json",
+     "docs/eos/security/sbom.cdx.json"
+    ]
+   ]
+  },
+  {
+   "stage": 8,
+   "copy": [
+    [
+     "recorded/docs/review-findings.md",
+     "docs/eos/review-findings.md"
+    ]
+   ],
+   "reply": {
+    "goldfish": "recorded/replies/review-code-goldfish.txt"
+   },
+   "artifact": "review-findings.md",
+   "rubric": "docs/eos/rubrics/goldfish-code-rubric.md"
+  },
+  {
+   "stage": 9,
+   "copy": [
+    [
+     "recorded/docs/validation.md",
+     "docs/eos/validation.md"
+    ]
+   ]
+  },
+  {
+   "stage": 10,
+   "copy": [
+    [
+     "recorded/docs/ship-report.md",
+     "docs/eos/ship-report.md"
+    ]
+   ],
+   "approve": {
+    "who": "maintainer",
+    "what": "docs/eos/ship-report.md",
+    "scope": "ship"
+   }
+  },
+  {
+   "stage": 11
+  },
+  {
+   "stage": 12,
+   "copy": [
+    [
+     "recorded/docs/retro.md",
+     "docs/eos/retro.md"
+    ]
+   ]
+  }
+ ]
+}

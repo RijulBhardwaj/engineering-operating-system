@@ -1,0 +1,9 @@
+[project]
+name = "sample-app"
+version = "0.1.1"
+description = "EOS example app with one seeded bug, used by the build/fix loop demo and tests."
+requires-python = ">=3.9"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "project_dir": "workdir",
+  "stacks": [
+    "python"
+  ],
+  "started_at": "2026-12-08T03:33:57Z",
+  "overall": "passed",
+  "base_ref": "HEAD~1",
+  "config_hash": "06a538b0ebc5f08f84f46eeb03246b3bd8529ce45868072fc7eaa96ba2e5d3bc",
+  "required_layers": [],
+  "profile": "standard",
+  "steps": [
+    {
+      "name": "python lint (ruff)",
+      "layer": "lint",
+      "status": "passed",
+      "exit_code": 0,
+      "reason": null,
+      "output_tail": [
+        "All checks passed!"
+      ]
+    },
+    {
+      "name": "python tests (pytest)",
+      "layer": "tests",
+      "status": "passed",
+      "exit_code": 0,
+      "reason": null,
+      "output_tail": [
+        "........                                                                 [100%]",
+        "8 passed in 0.01s"
+      ]
+    },
+    {
+      "name": "secret scan (regex fallback; gitleaks not installed)",
+      "layer": "secrets",
+      "status": "passed",
+      "exit_code": 0,
+      "reason": null,
+      "output_tail": []
+    },
+    {
+      "name": "10-gate-integrity",
+      "layer": "gate-integrity",
+      "status": "passed",
+      "exit_code": 0,
+      "reason": "no gate-sensitive paths changed",
+      "output_tail": [
+        "no gate-sensitive paths changed"
+      ]
+    },
+    {
+      "name": "20-guard",
+      "layer": "guard",
+      "status": "passed",
+      "exit_code": 0,
+      "reason": "PASS guard-tests: 24 item(s) checked",
+      "output_tail": [
+        "PASS guard-tests: 24 item(s) checked"
+      ]
+    },
+    {
+      "name": "30-deps",
+      "layer": "deps",
+      "status": "skipped",
+      "exit_code": 3,
+      "reason": "no lockfile or requirements file found (SUPPLY-R1); dependency check not possible",
+      "output_tail": []
+    },
+    {
+      "name": "40-red-green",
+      "layer": "red-green",
+      "status": "passed",
+      "exit_code": 0,
+      "reason": "3 new test(s) fail on base and pass now",
+      "output_tail": [
+        "3 new test(s) fail on base and pass now"
+      ]
+    },
+    {
+      "name": "41-flake",
+      "layer": "flake",
+      "status": "passed",
+      "exit_code": 0,
+      "reason": "3 new test(s) stable over 5 runs",
+      "output_tail": [
+        "3 new test(s) stable over 5 runs"
+      ]
+    },
+    {
+      "name": "50-mutation",
+      "layer": "mutation",
+      "status": "skipped",
+      "exit_code": 3,
+      "reason": "mutation tool not installed (mutmut) and gate.commands.mutation not set",
+      "output_tail": [],
+      "advisory": true
+    },
+    {
+      "name": "60-types",
+      "layer": "types",
+      "status": "skipped",
+      "exit_code": 3,
+      "reason": "no type checker configured (mypy config or tsconfig.json)",
+      "output_tail": []
+    },
+    {
+      "name": "61-sast",
+      "layer": "sast",
+      "status": "passed",
+      "exit_code": 0,
+      "reason": "0 high-severity finding(s), 0 total",
+      "output_tail": [
+        "0 high-severity finding(s), 0 total"
+      ]
+    },
+    {
+      "name": "62-sca",
+      "layer": "sca",
+      "status": "skipped",
+      "exit_code": 3,
+      "reason": "no requirements*.txt or lockfile to scan (the ambient environment is never audited)",
+      "output_tail": []
+    },
+    {
+      "name": "63-history-secrets",
+      "layer": "history-secrets",
+      "status": "passed",
+      "exit_code": 0,
+      "reason": "regex fallback over history (gitleaks not installed): 0 possible secret(s)",
+      "output_tail": [
+        "regex fallback over history (gitleaks not installed): 0 possible secret(s)"
+      ]
+    },
+    {
+      "name": "64-licence",
+      "layer": "licence",
+      "status": "skipped",
+      "exit_code": 3,
+      "reason": "pip-licenses not installed",
+      "output_tail": []
+    },
+    {
+      "name": "65-sbom",
+      "layer": "sbom",
+      "status": "skipped",
+      "exit_code": 3,
+      "reason": "syft not installed",
+      "output_tail": []
+    }
+  ]
+}
