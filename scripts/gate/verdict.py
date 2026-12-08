@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Write and check review verdicts bound to artifact content (INTERFACES section 5).
 
-  verdict.py write  --artifact P --role goldfish|elephant --rubric P [--context P ...]
+  verdict.py write  --artifact P --role goldfish|elephant|threat|sre --rubric P [--context P ...]
                     [--audit-dir DIR] [--round N]      reviewer reply text on stdin
   verdict.py check  --artifact P --require goldfish,elephant [--min-attestation audit]
                     [--max-rounds N] [--audit-dir DIR] [--json]
@@ -36,9 +36,9 @@ from _common import (EXIT_FAIL, EXIT_OK, EXIT_USAGE, EXIT_CAP_ITER, Report, load
                      rel)
 import audit_event  # noqa: E402
 
-ROLES = ("goldfish", "elephant")
+ROLES = ("goldfish", "elephant", "threat", "sre")
 DEFAULT_ROLE_AGENTS = {"goldfish": ["requirements-analyst", "design-goldfish", "code-goldfish", "plan-goldfish"],
-                       "elephant": ["design-elephant"]}
+                       "elephant": ["design-elephant"], "threat": ["threat-modeler"], "sre": ["sre-reviewer"]}
 FORBIDDEN = ("verdicts/", "build-log.md", ".claude/agent-memory/")  # matched as "/" + path segment
 
 
@@ -52,8 +52,8 @@ def role_agents():
         import yaml
         data = yaml.safe_load((HERE.parents[0] / "factory" / "stages.yaml").read_text(encoding="utf-8"))
         m = data.get("role_agents")
-        if isinstance(m, dict) and all(r in m for r in ROLES):
-            return {r: list(m[r]) for r in ROLES}
+        if isinstance(m, dict) and all(r in m for r in ROLES[:2]):
+            return {r: list(m.get(r, DEFAULT_ROLE_AGENTS[r])) for r in ROLES}
     except Exception:  # noqa: BLE001
         pass
     return DEFAULT_ROLE_AGENTS
@@ -149,7 +149,7 @@ def project_risk(root, docs):
 def cmd_write(a):
     root, docs = pathlib.Path(a.root).resolve(), pathlib.Path(a.docs).resolve()
     if a.role not in ROLES:
-        return _usage("--role must be goldfish or elephant")
+        return _usage("--role must be one of " + ", ".join(ROLES))
     art = resolve(a.artifact, root)
     rubric = resolve(a.rubric, root)
     for p in (art, rubric):
@@ -281,7 +281,7 @@ def cmd_check(a):
         return _usage(f"not a file: {art}")
     req = [r.strip() for r in a.require.split(",") if r.strip()]
     if not req or any(r not in ROLES for r in req):
-        return _usage("--require must list goldfish and/or elephant")
+        return _usage("--require must list roles from " + ", ".join(ROLES))
     min_att = a.min_attestation
     if min_att is None and project_risk(root, docs) == "high":
         min_att = "audit"

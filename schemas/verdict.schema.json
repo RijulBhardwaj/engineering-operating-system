@@ -32,7 +32,9 @@
     "reviewer_role": {
       "enum": [
         "goldfish",
-        "elephant"
+        "elephant",
+        "threat",
+        "sre"
       ]
     },
     "verdict": {

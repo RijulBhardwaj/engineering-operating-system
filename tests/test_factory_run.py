@@ -351,7 +351,7 @@ def test_real_stage_table_is_consistent():
     cfg = yaml.safe_load((FACTORY / "stages.yaml").read_text())
     assert [s["id"] for s in cfg["stages"]] == list(range(1, 13))
     assert all(s["exit"] and s["runs"] for s in cfg["stages"])
-    assert set(cfg["role_agents"]) == {"goldfish", "elephant"}
+    assert set(cfg["role_agents"]) == {"goldfish", "elephant", "threat", "sre"}
 
 
 def test_walk_requires_dry_run(env, tmp_path):

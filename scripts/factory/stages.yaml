@@ -13,6 +13,8 @@
 role_agents:               # verdict.py write maps a reviewer agent type to a role (INTERFACES section 5)
   goldfish: [requirements-analyst, design-goldfish, code-goldfish, plan-goldfish]
   elephant: [design-elephant]
+  threat: [threat-modeler]
+  sre: [sre-reviewer]
 fix_lane:
   skipped: [1, 2, 3, 4]    # stage 4 stays when features.json has a task with needs_adr: true
   optional: [9, 11, 12]    # skipped_by_lane with a recorded reason
@@ -92,7 +94,7 @@ stages:
       - branch:
           exists: postmortem.md
           then:
-            - cmd: "validate/postmortem.py --root {root} --docs {docs}"
+            - cmd: "validate/postmortem.py --root {root} --file {docs}/postmortem.md"
           else:
             - contains: {file: ship-report.md, pattern: "no incident"}
   - id: 12
