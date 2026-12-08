@@ -14,6 +14,20 @@
 
 `engineering-os` gives Claude eleven skills, 30 layer agents, three guard hooks, 19 generic policies, templates and runnable validation scripts. Every loop has a cap and every stage writes a file you can inspect. Nothing it does depends on a particular machine, account or global `CLAUDE.md`.
 
+## What it is for
+
+Use it when you want Claude to build software the way a disciplined team would, with evidence at each step instead of claims in chat.
+
+| Use case | What you run | What you get |
+|---|---|---|
+| Start a feature or a new project properly | `eos-init`, then `eos-spec` | A PRD, a design doc and a cold "goldfish" review of the plan before any code |
+| Make an architecture or technology choice | `eos-adr` | Compared alternatives and a recorded decision (ADR) |
+| Build with tests first, without endless retries | `eos-build-loop`, `eos-tdd` | A task list traced to requirements and a fix loop capped at 5 attempts that ends at a QA gate |
+| Get an independent review before merging | `eos-review` | Separate reviewers plus an adversarial verifier, with findings in a file |
+| Decide whether something is ready to ship | `eos-ship` | A ship report with the gate result, accepted risks, deploy and rollback steps |
+| Debug a failure without guesswork | `eos-debug` | Reproduce, isolate and test one hypothesis at a time, then add a regression test |
+| Pick up a project mid-way | `eos` | The current stage and the next action, read from `docs/eos/` |
+
 ## Download and install
 
 Pick one. The plugin is the full version; the skill zip is for places that take a single skill.
