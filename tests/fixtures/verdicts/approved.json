@@ -1,0 +1,1 @@
+Review done. {"verdict": "APPROVED", "findings": [{"id": "F1", "severity": "low", "check_id": "DG-1", "evidence": "design.md section 2 states the problem", "status": "fixed"}]}

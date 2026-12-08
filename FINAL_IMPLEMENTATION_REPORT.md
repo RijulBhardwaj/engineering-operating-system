@@ -5,7 +5,7 @@
 
 ## Executive summary
 
-Built a GitHub-backed personal engineering operating system: a thin CLAUDE.md routing layer, 8 rule files, 13 agent personas, cross-platform bootstrap scripts, 3 real CI workflows, 5 reusable templates (PRD/tech-spec/ADR/test-plan/postmortem), 8 policy files, a project registry, 4 JSON schemas, a knowledge-base skeleton, and an observability log seeded with real entries from this session, not placeholder text. Pushed to GitHub and validated by actually running the bootstrap on this machine (doctor.sh: 7/7 PASS after install).
+Built a GitHub-backed personal engineering operating system: a thin CLAUDE.md routing layer, 13 rule files, 15 agent personas, cross-platform bootstrap scripts, 2 real CI workflows, 11 reusable template files, 9 policy files, a project registry, 5 JSON schemas, 20 harness module folders, a knowledge-base skeleton, and an observability log seeded with real entries from this session, not placeholder text. Pushed to GitHub and validated by actually running the bootstrap on this machine (doctor.sh: 7/7 PASS after install).
 
 One correction from the source prompt: the target GitHub account is RijulBhardwaj, not rijulbo3 -- the latter does not exist (gh repo list rijulbo3 returned "owner handle not recognized"). Everything below uses the real account.
 
@@ -17,11 +17,11 @@ One correction from the source prompt: the target GitHub account is RijulBhardwa
 | OS-02 | Main branch | DONE | git push -u origin main succeeded. Repo made public at user request; branch protection applied to main (enforce_admins, no force-push, no deletion). Updated 2026-11-26: required approvals are 0, because GitHub blocks self-approval on a solo repo, and the policy now calls for the `shellcheck`, `yaml-lint` and `secret-scan` checks to be required. PENDING as of 2026-11-27: GitHub still has no required status checks on main, and secret scanning/push protection are still off -- set both in repo settings, then remove this note. See policies/branch-protection.md. |
 | OS-03 | Branch strategy | DONE | .claude/rules/git-workflow.md, policies/branch-protection.md, documented as ADR-0001 (trunk-based, no develop branch -- justified for a solo repo) |
 | OS-04 | PR workflow | DONE | .github/PULL_REQUEST_TEMPLATE.md, 3 issue templates, CODEOWNERS |
-| OS-05 | CI/CD | PARTIAL | 2 real workflows (validate: shellcheck+yamllint, security: gitleaks). dependency-review.yml was added then removed -- this repo has no package manifests, so the action only ever failed ("Dependency review is not supported... enable Dependency graph"); vulnerability-alerts was enabled anyway for when a manifest shows up. Not built: test/release/documentation/repository-health workflows -- no application code or release artifact exists yet to drive them. |
-| OS-06 | Claude instructions | DONE | Root CLAUDE.md plus 8 files in .claude/rules/, global ~/.claude/CLAUDE.md linked by bootstrap/install.sh (ran it, verified: backed up original, appended reference, graphify section untouched) |
+| OS-05 | CI/CD | PARTIAL | 2 real workflows (validate, security: gitleaks). dependency-review.yml was added then removed -- this repo has no package manifests, so the action only ever failed ("Dependency review is not supported... enable Dependency graph"); vulnerability-alerts was enabled anyway for when a manifest shows up. Not built: test/release/documentation/repository-health workflows -- no application code or release artifact exists yet to drive them. |
+| OS-06 | Claude instructions | DONE | Root CLAUDE.md plus 13 files in .claude/rules/, global ~/.claude/CLAUDE.md linked by bootstrap/install.sh (ran it, verified: backed up original, appended reference, graphify section untouched) |
 | OS-07 | Skills inventory | DONE | .claude/skills/inventory.md -- real audit of this session's connected tools, including what is referenced in instructions but NOT actually connected (Serena, Context7) |
 | OS-08 | MCP inventory | DONE | Same file -- MCP/connector rows included |
-| OS-09 | Agent architecture | DONE | 13 personas in .claude/agents/ (12 from spec plus Engineering Lead) |
+| OS-09 | Agent architecture | DONE | 15 personas in .claude/agents/ (12 from the original spec plus Engineering Lead, audit-evidence and technical-writer) |
 | OS-10 | Bootstrap | DONE, tested | install.sh/install.ps1, doctor.sh/doctor.ps1 written and actually run on this machine -- doctor.sh went WARN=1 to PASS=7 after install.sh |
 | OS-11 | Synchronization | DONE, sh only | sync.sh -- ff-only pull, refuses on local uncommitted changes or diverged history. No sync.ps1 -- this machine has git-bash available, so sync.sh covers it; gap noted for a pure-PowerShell machine. |
 | OS-12 | Knowledge base | PARTIAL, honest | knowledge/profile/engineering-profile.md built only from verified GitHub signal, explicitly flags the unverified ECE-background claim from the source prompt rather than restating it as fact. Taxonomy/lessons/reusable-solutions are empty skeletons by design. |
@@ -29,7 +29,7 @@ One correction from the source prompt: the target GitHub account is RijulBhardwa
 | OS-14 | Development lifecycle | DONE | .claude/rules/architecture.md (AI SDLC plus ADR gate, mandatory per your addendum), workflows/*/README.md per stage |
 | OS-15 | Quality gates | DONE | .claude/rules/testing.md, policies/testing-policy.md, enforced in CI (validate.yml) |
 | OS-16 | Security | DONE | .claude/rules/security.md, policies/security-policy.md, gitleaks CI, .gitignore blocks .env*/keys. Found and flagged, did not touch: plaintext GEMINI_API_KEY in your real ~/.claude/settings.json -- outside this repo's control, your call to rotate or move to an env var. |
-| OS-17 | Audit logs | PARTIAL | Schema defined (schemas/audit-event.schema.json), format documented, but no automated writer exists -- entries in observability/ are manually written for now. Automating needs a hook, which is machine-level config, not something to silently install without review. |
+| OS-17 | Audit logs | DONE (writer added 2026-12-07) | Schema in schemas/audit-event.schema.json; scripts/hooks/audit-event.sh appends schema-valid events and the build loop writes one per iteration. The plugin's hook for it ships disabled, so it is opt-in. Entries in observability/ remain manually written. |
 | OS-18 | Progress tracking | DONE | observability/progress/2026-10-31-engineering-operating-system.md -- a real checkpoint, not a template |
 | OS-19 | Documentation | DONE | README, CLAUDE.md, policy/rule/template files throughout, cross-linked |
 | OS-20 | Recovery | DONE, tested | Bootstrap tested end-to-end on this machine (see OS-10) |
@@ -42,7 +42,7 @@ One correction from the source prompt: the target GitHub account is RijulBhardwa
 
 1. (Resolved) Branch protection was initially blocked by the free-tier private-repo limit; repo made public at user request, protection applied to main.
 2. CI workflows are thinner than the original 7-workflow list -- no application code exists yet to make test/release/doc-validation/repo-health workflows real rather than theater. Add them when a real project needs that automation.
-3. No audit-event auto-writer -- schema exists, hook wiring doesn't. Adding a PostToolUse/Stop hook is a machine-local settings change that should be reviewed before installing, not done silently.
+3. (Resolved 2026-12-07) Audit-event writer: scripts/hooks/audit-event.sh. Wiring it as a hook is still opt-in, off by default.
 4. sync.ps1 not written -- sync.sh covers this machine via git-bash. Add if a pure-PowerShell machine needs it.
 5. Knowledge base is intentionally thin -- populating it now would mean fabricating lessons from projects that have not happened yet.
 6. No real fresh-VM test (OS-24) -- verified instead by running doctor.sh before/after install.sh on this real machine.
@@ -99,3 +99,22 @@ User asked for: Superpowers + mods + shared memory, session organization (harnes
 **A real bug was found and fixed during validation:** `registry/*.yaml` had CRLF line endings (Windows `core.autocrlf=true`). Adding them to CI's yamllint coverage (also done this pass) would have broken every future PR touching the registry on a line-ending technicality, not a real defect. Fixed at the root: `.gitattributes`, on-disk renormalization, and `core.autocrlf=false` set locally in this repo. Re-verified clean twice.
 
 **Still open, honestly:** everything above validates the harness's *own* infrastructure. None of it has been exercised against a real application build yet -- that's the next test, and it's gated on the user naming their first project.
+
+## Addendum -- plugin packaging pass (2026-12-07)
+
+Goal: make this repo installable as a Claude Code plugin by someone who is not the owner (`/plugin marketplace add RijulBhardwaj/engineering-operating-system`, then `/plugin install engineering-os@eos`). Counts in this report were corrected against the filesystem: 13 rules, 15 agents, 9 policies, 11 template files, 5 schemas, 20 harness folders, 8 workflow folders (the generated list is in `docs/generated/COUNTS.md`).
+
+**Closed gaps**
+- Audit writer: `scripts/hooks/audit-event.sh` (OS-17, Known limitation 3).
+- Automated tests and a real CI test job: `tests/`, `.github/workflows/validate.yml`. Run results are in the pull request, not claimed here.
+- Plugin packaging: `.claude-plugin/`, `skills/`, packaging ADR.
+- Missing licence: MIT `LICENSE` added and `THIRD_PARTY_NOTICES.md` for vendored skills (the MIT choice and the copyright holder are owner decisions, to be confirmed).
+- Stub workflow and harness READMEs now state real content or point to `ROADMAP.md`.
+- `bootstrap/doctor.sh` treats owner-specific checks as WARN and gains `--json` and `--plugin-mode`.
+
+**Honest remaining gaps**
+- No LLM-driven run of the skills or of `claude plugin eval` has been executed (no API key in the build environment). The eval cases are authored and lint-checked only.
+- Still no real application has been built and shipped through the pipeline; the sample app in `examples/sample-app/` exercises the loop and gate only.
+- Main branch protection: no required status checks and secret scanning off, as noted under OS-02.
+- No mutation testing or live UI walkthrough automation; PowerShell parity only for bootstrap (see `ROADMAP.md`).
+- `knowledge/examples/` and the project registry hold the owner's personal overlay; the plugin does not use them.

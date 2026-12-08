@@ -1,0 +1,27 @@
+{
+  "timestamp": "2026-01-01T00:00:00Z",
+  "actor": "a",
+  "event_type": "subagent_stop",
+  "status": "passed",
+  "tool": "Bash",
+  "permission_decision": "allow",
+  "approver": "alice",
+  "approval_ref": "ship",
+  "artifact_path": "x.md",
+  "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "reply_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "model": "m",
+  "tokens": {
+    "input": 10,
+    "output": 5
+  },
+  "cost_usd": -1,
+  "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+  "redacted": false,
+  "run_id": "run-20260101T000000-abc123",
+  "stage": 3,
+  "agent_id": "ag",
+  "agent_type": "design-goldfish",
+  "parent_session_id": "s",
+  "escalation_id": "ESC-1"
+}

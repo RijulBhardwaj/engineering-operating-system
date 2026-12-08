@@ -1,0 +1,85 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Features",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "tasks"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "tasks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "reqs",
+          "files",
+          "acceptance_cmd",
+          "depends_on",
+          "max_iterations",
+          "passes"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "title": {
+            "type": "string"
+          },
+          "reqs": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "pattern": "^(REQ|NFR)-\\d+$"
+            }
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "acceptance_cmd": {
+            "type": "string",
+            "minLength": 1
+          },
+          "depends_on": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "max_iterations": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "passes": {
+            "type": "boolean"
+          },
+          "touches_tests": {
+            "type": "boolean"
+          },
+          "needs_adr": {
+            "type": "boolean"
+          },
+          "frozen": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "Field names that must not change after the plan is approved."
+          }
+        }
+      }
+    }
+  }
+}

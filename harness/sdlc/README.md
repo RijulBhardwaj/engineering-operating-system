@@ -1,3 +1,3 @@
 # SDLC
 
-Implemented. The actual gate lives in .claude/rules/architecture.md (mandatory for non-trivial work, trivial changes exempt) and workflows/*/README.md per stage. This folder is a pointer, not a duplicate.
+**Status: implemented (pointer).** The gate is `.claude/rules/architecture.md`; the staged pipeline is [workflows/end-to-end-development](../../workflows/end-to-end-development/README.md); the plugin skills implement it stage by stage (`/engineering-os:eos` shows where a project is).

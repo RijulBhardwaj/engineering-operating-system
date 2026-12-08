@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "agents": [
+    {
+      "name": "design-goldfish",
+      "tools": [
+        "Read",
+        "Grep"
+      ],
+      "mode": "read-only",
+      "network": "none"
+    }
+  ]
+}

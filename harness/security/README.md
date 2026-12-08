@@ -1,3 +1,3 @@
 # Security
 
-Implemented. Standards: .claude/rules/security.md, policies/security-policy.md. Enforced in CI: .github/workflows/security.yml (gitleaks secret scan). Dependency scanning: vulnerability-alerts enabled on this repo; dependency-review workflow was tried and removed since this repo has no package manifests (see observability/decisions log).
+**Status: implemented.** Standards: `.claude/rules/security.md`, `policies/security-policy.md`. CI: `.github/workflows/security.yml` (gitleaks). The project gate (`scripts/gate/run.sh`) runs gitleaks if installed, else a simple regex scan. Dependency review was tried and removed because this repo has no package manifests.

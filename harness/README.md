@@ -18,11 +18,11 @@ Each module below has a README stating what's real, what's policy-only, and what
 | [project_manager](project_manager/) | Implemented -- `projects/project-registry.yaml` + isolation convention |
 | [execution](execution/) | Policy -- delegates to platform's Bash/Agent/Workflow tools |
 | [process_monitor](process_monitor/) | Real but lightweight -- on-demand script, not a background daemon |
-| [testing](testing/) | Implemented -- `.claude/rules/testing.md`, CI `validate.yml` |
+| [testing](testing/) | Implemented -- `.claude/rules/testing.md`, CI `validate.yml`, `scripts/gate/run.sh` |
 | [security](security/) | Implemented -- `.claude/rules/security.md`, CI `security.yml` (gitleaks) |
 | [github](github/) | Implemented -- branch protection, PR templates, CI, this repo's own practice |
-| [deployment](deployment/) | Policy only -- no application has been deployed from this harness yet |
-| [observability](observability/) | Implemented -- `observability/` directory, manually-written entries |
+| [deployment](deployment/) | Policy plus checklist (`eos-ship`) -- no application has been deployed from this harness yet |
+| [observability](observability/) | Implemented -- `observability/` directory (manual entries) plus the `scripts/hooks/audit-event.sh` writer, opt-in |
 | [recovery](recovery/) | Policy -- see process_monitor; no automated recovery daemon |
 | [improvement](improvement/) | Implemented as a manual review procedure -- `scripts/discovery/`, not a cron job |
 | [video-generation](video-generation/) | Verified/working -- generic Remotion + Manim + Kokoro TTS explainer-video pipeline, `setup.sh` scaffolds an independent per-project workspace; see [video-generation/README.md](video-generation/README.md) |

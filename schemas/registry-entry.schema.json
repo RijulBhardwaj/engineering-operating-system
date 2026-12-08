@@ -10,7 +10,7 @@
     "description": {"type": "string"},
     "category": {"type": "string"},
     "source": {"type": "string"},
-    "installation_status": {"enum": ["installed", "not-installed", "blocked", "not-applicable"]},
+    "installation_status": {"enum": ["installed", "not-installed", "blocked", "not-applicable", "not-installable", "not-installable-here", "evaluation"]},
     "installation_location": {"type": "string"},
     "compatible": {"type": "boolean"},
     "lifecycle_stages": {"type": "array", "items": {"type": "string"}},

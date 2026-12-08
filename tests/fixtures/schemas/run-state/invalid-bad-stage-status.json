@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "run_id": "run-20260101T000000-abc123",
+  "lane": "feature",
+  "profile": "standard",
+  "stage": 2,
+  "stage_status": "in_progress",
+  "iteration": 0,
+  "tree_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "commit": "abc1234",
+  "caps": {
+    "max_rounds": 3,
+    "max_iterations": 5,
+    "max_seconds": 3600,
+    "max_cost_usd": 5
+  },
+  "stages": {
+    "1": {
+      "status": "done"
+    }
+  },
+  "open_escalations": 0,
+  "history": [
+    {
+      "at": "2026-01-01T00:10:00Z",
+      "from": 1,
+      "to": 2,
+      "reason": "advance"
+    }
+  ],
+  "started_at": "2026-01-01T00:00:00Z",
+  "updated_at": "2026-01-01T00:10:00Z"
+}

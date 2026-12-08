@@ -1,0 +1,39 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Approval",
+  "type": "object",
+  "required": [
+    "who",
+    "what",
+    "artifact_sha256",
+    "commit",
+    "scope",
+    "at"
+  ],
+  "properties": {
+    "who": {
+      "type": "string",
+      "minLength": 1
+    },
+    "what": {
+      "type": "string",
+      "minLength": 1
+    },
+    "artifact_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{7,40}$"
+    },
+    "scope": {
+      "type": "string",
+      "pattern": "^(ship|gate-change|adr:[0-9]+|escalation:ESC-[0-9]+|waiver:[A-Za-z0-9._-]+|permission-change)$"
+    },
+    "at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

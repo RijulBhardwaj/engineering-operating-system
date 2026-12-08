@@ -1,0 +1,13 @@
+{
+  "tool": "prd_lint",
+  "status": "ok",
+  "findings": [
+    {
+      "id": "E",
+      "severity": "error",
+      "path": "PRD.md",
+      "line": 3,
+      "message": "bad"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+{"schema_version": 1, "tasks": [
+ {"id": "T1", "reqs": ["REQ-1"], "files": ["src/a.py"], "acceptance_cmd": "pytest tests/test_a.py", "depends_on": [], "max_iterations": 5, "passes": false},
+ {"id": "T2", "reqs": ["REQ-2", "NFR-1"], "files": ["src/b.py", "src/a.py"], "acceptance_cmd": "pytest tests/test_b.py", "depends_on": ["T1"], "max_iterations": 5, "passes": false}
+]}

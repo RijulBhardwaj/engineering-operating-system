@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash -c 'S=\"${CLAUDE_PLUGIN_ROOT}/scripts/hooks/audit-event.sh\"; [ -f \"$S\" ] && bash \"$S\" --hook 2>/dev/null; exit 0'",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

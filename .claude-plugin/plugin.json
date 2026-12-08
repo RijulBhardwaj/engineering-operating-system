@@ -1,0 +1,44 @@
+{
+  "name": "engineering-os",
+  "displayName": "Engineering Operating System",
+  "version": "1.1.0",
+  "description": "Staged AI software lifecycle as skills: requirements, spec, goldfish review, ADR, build/test loop, QA gate, review council, ship, retrospective.",
+  "author": {
+    "name": "Rijul Bhardwaj"
+  },
+  "homepage": "https://github.com/RijulBhardwaj/engineering-operating-system",
+  "repository": "https://github.com/RijulBhardwaj/engineering-operating-system",
+  "license": "MIT",
+  "keywords": [
+    "sdlc",
+    "workflow",
+    "code-review",
+    "adr",
+    "qa-gate"
+  ],
+  "skills": "./skills",
+  "agents": [
+    "./.claude/agents/ai-ml-engineer.md",
+    "./.claude/agents/audit-evidence.md",
+    "./.claude/agents/backend-engineer.md",
+    "./.claude/agents/cloud-engineer.md",
+    "./.claude/agents/code-goldfish.md",
+    "./.claude/agents/code-reviewer.md",
+    "./.claude/agents/data-engineer.md",
+    "./.claude/agents/design-elephant.md",
+    "./.claude/agents/design-goldfish.md",
+    "./.claude/agents/devops-engineer.md",
+    "./.claude/agents/engineering-lead.md",
+    "./.claude/agents/failure-recovery.md",
+    "./.claude/agents/frontend-engineer.md",
+    "./.claude/agents/plan-goldfish.md",
+    "./.claude/agents/qa-engineer.md",
+    "./.claude/agents/quality-gatekeeper.md",
+    "./.claude/agents/requirements-analyst.md",
+    "./.claude/agents/security-engineer.md",
+    "./.claude/agents/software-architect.md",
+    "./.claude/agents/sre-reviewer.md",
+    "./.claude/agents/technical-writer.md",
+    "./.claude/agents/threat-modeler.md"
+  ]
+}

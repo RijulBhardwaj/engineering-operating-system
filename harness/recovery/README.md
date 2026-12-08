@@ -1,3 +1,3 @@
 # Recovery
 
-Policy only, see process_monitor/README.md. A STALLED report from process-check.sh is a human decision point, not an automated recovery trigger. No auto-retry or auto-reassignment logic was built -- that would require the always-on daemon this account can't currently host.
+**Status: not built.** A STALLED report from `process-check.sh` is a human decision. Automated retry or reassignment would need the always-on watcher in [ROADMAP.md](../../ROADMAP.md). The human-run recovery procedure is the `failure-recovery` persona (`.claude/agents/failure-recovery.md`) and the circuit breakers in the end-to-end workflow.

@@ -1,3 +1,3 @@
 # Project Manager
 
-Implemented. Registry: projects/project-registry.yaml, schema: schemas/project.schema.json. Isolation convention: see projects/README.md and PART 9 of the source spec -- each project keeps its own branches, specs, ADRs, secrets, and progress checkpoints; only standards/templates/agent definitions are shared from this repo.
+**Status: implemented.** Registry `projects/project-registry.yaml` validated against `schemas/project.schema.json` (by `scripts/validate/schemas.py`). For plugin users, `/engineering-os:eos-init` writes the project's own registry entry and profile to `docs/eos/project.yaml`, not to this file. Isolation convention: `projects/README.md`.

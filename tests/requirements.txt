@@ -1,0 +1,6 @@
+# Test and validator dependencies (pinned). Install into a venv:
+#   python3 -m venv .venv && .venv/bin/pip install -r tests/requirements.txt
+PyYAML==6.0.4
+jsonschema==4.26.0
+pytest==9.2.0
+shellcheck-py==0.11.0.1

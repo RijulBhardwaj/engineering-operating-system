@@ -1,0 +1,3 @@
+requests==2.31.0
+reqeusts-oauth-helper==0.1.0
+fastjsonx==9.9.9

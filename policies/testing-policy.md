@@ -1,3 +1,38 @@
-# Testing Policy
+# Testing policy
 
-See `.claude/rules/testing.md`. Policy-level addition: a PR cannot merge with a known-failing test marked skip/xfail without a linked issue explaining why and when it'll be fixed.
+Policy ID prefix: `TEST`. Status: active. Version 2. Day-to-day guidance stays in `.claude/rules/testing.md`.
+
+## Scope
+
+Applies to every change that adds or alters behaviour, human or agent authored. Thresholds are read from `policies/factory-thresholds.yaml` (`mutation_threshold`, `flake_runs`), where values are proposals.
+
+## Rules
+
+- **TEST-R1** Every REQ is covered by at least one test that names it by ID.
+- **TEST-R2** A new test fails on the base commit and passes on HEAD (red then green).
+- **TEST-R3** Tests assert observable outcomes. A trivially wrong implementation (constant return, empty body) must not pass. Tests are not deleted or weakened to turn a gate green.
+- **TEST-R4** A PR cannot merge with a known-failing test marked skip, xfail or only without a linked issue explaining why and when it will be fixed.
+- **TEST-R5** Diff-scoped mutation score meets `mutation_threshold` (default 70, a proposal) where the tool is available. Where the tool or platform is unavailable the layer is reported as skipped with the reason, never as passed.
+- **TEST-R6** New or changed tests are rerun for flakiness under `policies/flaky-test-policy.md`.
+- **TEST-R7** Coverage is reported, never the sole gate. Where consumers and providers are declared, a contract check gates deploy.
+
+## Enforcement
+
+| Rule | Mechanism | Path | Status |
+|---|---|---|---|
+| TEST-R1 | Requirement to test trace | `scripts/validate/trace.py` | implemented |
+| TEST-R2 | Red-green gate step | `scripts/gate/steps.d/40-red-green.sh` | implemented |
+| TEST-R3 | Guard tests | `scripts/gate/guard-tests.sh` | implemented |
+| TEST-R4 | Guard tests (skip and xfail scan) | `scripts/gate/guard-tests.sh` | implemented |
+| TEST-R5 | Mutation gate step | `scripts/gate/steps.d/50-mutation.sh` | implemented |
+| TEST-R6 | Flake gate step | `scripts/gate/steps.d/41-flake.sh` | implemented |
+| TEST-R1..R7 | Test design guidance | `skills/eos-test-design/SKILL.md` | implemented |
+| TEST-R3, R5 | QA gate rules | `.claude/rules/ai-code-qa-gate.md` | existing |
+
+## Rationale
+
+Line coverage shows what ran, not what was asserted, so mutation testing and red-green checks target test strength (R-B section 4, S7, S13). Google runs mutation testing incrementally on changed lines, so diff scope is used (S7). A tautological test that passes on an empty implementation is a listed agent failure mode, as is gaming visible tests (R-B section 4, S5, S18). The no-skip-without-issue rule extends this policy's earlier rule (R-B section 4, gate check 5). The 70 threshold is a proposal in the research. Contract gating with `can-i-deploy` is from S12.
+
+## Waivers
+
+Through `docs/eos/security/waivers.jsonl` (`schemas/waiver.schema.json`), citing the rule ID, with owner, approver and expiry of at most 90 days; `scripts/gate/waiver-check.py` rejects expired records. TEST-R3 is not waivable.

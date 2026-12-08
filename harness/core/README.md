@@ -1,3 +1,3 @@
 # Core
 
-This module's "implementation" is the harness/README.md status table plus the registry/ files. There is no separate orchestration binary or runtime -- Claude Code itself, driven by CLAUDE.md and .claude/rules/, is the runtime.
+**Status: policy only.** There is no orchestration binary. Claude Code, driven by `CLAUDE.md`, `.claude/rules/` and (for plugin users) the `engineering-os` skills, is the runtime; this folder's index and `registry/` are the core. Not built: see [ROADMAP.md](../../ROADMAP.md).
