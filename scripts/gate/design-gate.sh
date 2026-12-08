@@ -61,7 +61,7 @@ else echo "[SKIP] design_lint.py nfr_lint.py threat_lint.py (profile lite)"; fi
 lint trace.py --prd "$DOCS/PRD.md" --design "$DOCS/design.md" --test-plan "$DOCS/test-plan.md"
 RC=0
 if [ "$NOV" = 0 ]; then
-  V=("$PY" "$HERE/verdict.py" check --root "$ROOT" --docs "$DOCS" --artifact "$DOCS/design.md" --require goldfish,elephant)
+  V=("$PY" "$HERE/verdict.py" check --root "$ROOT" --docs "$DOCS" --artifact "$DOCS/design.md" --require "goldfish,elephant")
   [ "$PROFILE" = strict ] && V+=(--min-attestation audit)
   if out="$("${V[@]}" 2>&1)"; then echo "[PASS] verdict check"
   else RC=$?; echo "[FAIL] verdict check"; printf '%s\n' "$out" | sed 's/^/    | /'; FAIL=1; fi

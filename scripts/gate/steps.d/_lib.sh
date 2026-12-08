@@ -2,7 +2,7 @@
 # Helpers for gate steps (sourced, not a step: the loader only runs NN-<layer> files).
 # A step exits 0 passed, 1 failed, 3 skipped, and may write {status, detail} to $EOS_STEP_OUT.
 PY="${EOS_PYTHON:-python3}"
-GATE_DIR="${EOS_PLUGIN_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)}/scripts/gate"
+export GATE_DIR="${EOS_PLUGIN_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)}/scripts/gate"
 
 _step_out() {
   [ -n "${EOS_STEP_OUT:-}" ] || return 0
