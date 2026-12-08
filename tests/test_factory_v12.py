@@ -93,7 +93,7 @@ def test_gate_reports_skipped_and_incomplete(sample, tmp_path):
     shadow.mkdir()
     for d in ("/usr/local/bin", "/usr/bin", "/bin"):
         for f in sorted(pathlib.Path(d).iterdir()) if pathlib.Path(d).is_dir() else []:
-            if f.name not in hide and not (shadow / f.name).exists():
+            if f.name not in hide and not (shadow / f.name).is_symlink():
                 (shadow / f.name).symlink_to(f)
     env = {"PATH": str(shadow)}
     run(["bash", script("gate/run.sh"), sample, "--report", rep], env=env)
