@@ -179,3 +179,21 @@ File formats invented in Wave 2 (all proposals)
 - `ui:` field in `project.yaml`: accessibility and usability NFR coverage is required only when it is set and not `none`.
 - `docs/eos/.spec-loop.state` (round counter and last artifact hash) and `docs/eos/run-state.json` (written only by `run.py`).
 - `docs/eos/ship-report.md` needs a "Rollback plan" section with command, trigger and owner lines (`ship-check.sh`).
+
+## Wave 3 as built
+
+Skills added or rewritten: `eos-init`, `eos-spec`, `eos-adr`, `eos-threat-model`, `eos-test-design` (spec side); `eos-build-loop`, `eos-review`, `eos-refactor`, `eos-validate` (build side); `eos-ship`, `eos-approve`, `eos-incident` (ship and ops). Skills call the Wave 1 and 2 scripts (`design-gate.sh`, `verdict.py`, `guard-tests.sh`, `approvals-check.py`, `ship-check.sh`, `escalate.py`, `postmortem.py`) rather than describing checks in prose.
+
+Agents: reviewer personas are read-only files under `.claude/agents/` (`code-goldfish`, `design-goldfish`, `plan-goldfish`, `design-elephant`, `threat-modeler`, `sre-reviewer`, among others) and every one is listed in `.claude-plugin/plugin.json`. `tests/test_integration_w3.py` asserts that each agent named in a SKILL.md or in `stages.yaml` exists and is listed.
+
+Templates (all validated by the matching lint in tests): `templates/PRD`, `architecture-decision-record`, `technical-specification`, `test-plan`, `release` (changelog, release notes, ship report), `migration`, `observability` (SLO, error budget policy, alert rules), `runbook`, `retro`, `postmortem`, `setup-and-run`, `governance`.
+
+Decisions made in the integration pass
+- Postmortem path: the current incident is `docs/eos/postmortem.md`. Stage 11 runs `validate/postmortem.py --root {root} --file {docs}/postmortem.md` when that file exists, else it requires "no incident" in `ship-report.md`. Earlier postmortems may be kept under `docs/eos/postmortems/` (read by `dora.py` and by the INC-R8 repeat-cause check); `postmortem.py` without `--file` still scans that directory.
+- Verdict roles: `verdict.py` accepts `goldfish`, `elephant`, `threat`, `sre`. `stages.yaml` `role_agents` maps `threat` to `threat-modeler` and `sre` to `sre-reviewer`; `schemas/verdict.schema.json` `reviewer_role` lists all four. Only goldfish refuses `--context`. `verdict.py check --require` accepts the new roles. `eos-threat-model` writes the threat model verdict with `--role threat --rubric policies/secure-sdlc-policy.md --context docs/eos/design.md`.
+- Ship approval binding: the approval stores the commit and the sha256 of `ship-report.md`. Committing `approvals.jsonl` moves HEAD, so `ship-check.sh --commit <approved sha>` is the documented rerun. Post-deploy evidence goes in `docs/eos/verification.md` (unbound); editing `ship-report.md` after approval fails with STALE. The "no incident" line at the end of monitoring voids the approval by design; a new release needs a new approval. `stages.yaml` stage 10 still uses `--commit HEAD` (proposal: have `run.py` read the approved commit from the record).
+- Rubric: `verdict.py write` still requires `--rubric`; skills pass a policy file (design: `design-review-policy.md`, threat: `secure-sdlc-policy.md`).
+
+Invented formats (proposals): postmortem and ship-report section names as in the templates; skill step numbering in `eos-ship` (steps 1 to 11 across stages 10 and 11).
+
+Not verified: no live subagent run; verdict attestation in tests is `self-asserted` via environment variables, never `audit`.
