@@ -1,41 +1,64 @@
-# ADR-NNNN: <title>
+# ADR-NNNN: ___
+
+<!-- Replace the four-letter number in the title and every triple-underscore field.
+     Check with: python3 scripts/validate/adr_lint.py --file <this file>.
+     The unfilled template fails with ADR-PLACEHOLDER on purpose. Rules: policies/architecture-policy.md.
+     Status takes one value: Proposed, Accepted, Rejected, Deprecated, or "Superseded by ADR-<n>".
+     Set Accepted only after a human approves; record it with scripts/gate/approve.py (skill eos-approve).
+     Requirements lists the REQ-n, NFR-n or ASR-n ids this decision serves (at least one).
+     Supersedes names the older ADR id, or none. The author and the approver must differ. -->
 
 **Date:** YYYY-MM-DD
-**Status:** Proposed | Accepted | Rejected | Superseded by ADR-NNNN | Deprecated
+**Status:** Proposed
+**Author:** ___
+**Approver:** ___
+**Topic:** ___
+**Requirements:** ___
+**Supersedes:** none
 
 ## Context
-What situation forces this decision.
+___
 
 ## Problem statement
-The actual question being answered.
+___
 
-## Requirements
-What the decision must satisfy (functional + non-functional).
+## Decision drivers
+<!-- State each driver as a measurable requirement and cite its REQ-n or NFR-n. -->
+- ___
 
 ## Alternatives considered
-| Option | Pros | Cons |
-|---|---|---|
+<!-- At least two options. Every option except the chosen one gives a reason it was rejected. -->
+| Option | Pros | Cons | Rejected because |
+|---|---|---|---|
+| ___ | ___ | ___ | chosen |
+| ___ | ___ | ___ | ___ |
 
 ## Evaluation criteria
-What mattered and how it was weighted.
+___
 
 ## Decision
-The choice, stated plainly.
+___
 
 ## Rationale
-Why, in detail -- not just "best fit."
+___
 
 ## Trade-offs
-What this gives up.
+___
 
 ## Risks
-What could go wrong, and the mitigation.
+___
 
 ## Consequences
-What changes because of this -- for the codebase, the team, ops.
+- Good: ___
+- Bad: ___
 
 ## Validation evidence
-Spike results, benchmarks, docs consulted -- not just confidence.
+<!-- Spike results, benchmarks, documents consulted; not just confidence. -->
+___
+
+## Confirmation
+<!-- How compliance with this decision is verified: a test id, a lint, a review check. -->
+___
 
 ## Related
-Specs: ... | ADRs: ...
+Specs: ___ | ADRs: ___
