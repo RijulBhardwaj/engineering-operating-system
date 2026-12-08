@@ -2,7 +2,7 @@
 
 <h1><img src="assets/mascot.svg" width="120" align="absmiddle" alt="Mascot: a robot foreman with a hard hat and clipboard"> Engineering Operating System</h1>
 
-<p><b>A Claude Code plugin that runs software work through a staged, auditable lifecycle: requirements, spec, review, build/test loop, QA gate, ship.</b></p>
+<p><b>An enterprise-style AI software factory, packaged as a Claude Code plugin: 12 stages, each with a file or a script exit code as its exit criterion.</b></p>
 
 <p>
 <a href="https://github.com/RijulBhardwaj/engineering-operating-system/actions/workflows/validate.yml"><img src="https://github.com/RijulBhardwaj/engineering-operating-system/actions/workflows/validate.yml/badge.svg" alt="validate workflow status"></a>
@@ -12,7 +12,11 @@
 
 </div>
 
-`engineering-os` gives Claude eight skills, 15 agent personas, templates, policies and runnable validation scripts. Every loop has a cap and every stage writes a file you can inspect. The repository is also the owner's personal engineering setup, but nothing the plugin does depends on the owner's paths, accounts or global `CLAUDE.md`.
+## What it is
+
+`engineering-os` runs a change through requirements, design, review, build, QA gate, ship and retrospective. Skills and agent personas do the judgement work. Scripts under `scripts/` do the checking. A stage is done when its exit commands pass, not when a model says so: evidence is files and exit codes, a check that cannot run is `skipped` and never a pass, every loop has a cap, and reviews and approvals are bound to the sha256 of the exact bytes reviewed. Reviewers are separate read-only subagents, so the author never approves its own work.
+
+Everything runs in the project checkout. Nothing is hosted, and nothing the plugin does depends on the owner's paths, accounts or global `CLAUDE.md`. Overview: [`docs/factory/FACTORY.md`](docs/factory/FACTORY.md). Operating runbook: [`docs/factory/OPERATING.md`](docs/factory/OPERATING.md).
 
 ## Install
 
@@ -21,46 +25,57 @@
 /plugin install engineering-os@eos
 ```
 
-Skills then run as `/engineering-os:<skill>`.
+Skills then run as `/engineering-os:<skill>`. Requirements for the scripts: bash, git, `python3` with PyYAML and jsonschema (`python3 -m pip install -r tests/requirements.txt`). No network and no model is needed to run the validators, the gate or the demo walk.
 
-## 60-second quickstart
+## Quick start
 
-In any project directory, inside Claude Code:
+In a project directory, inside Claude Code:
 
-1. `/engineering-os:eos` shows which of the 12 stages the project is in and what to do next. It reads `docs/eos/` and changes nothing.
-2. `/engineering-os:eos-init "add CSV export to the report page"` runs discovery and writes `docs/eos/PRD.md`.
-3. Continue with the skill the router names: `eos-spec`, `eos-adr`, `eos-build-loop`, `eos-review`, `eos-ship`.
+1. **Init.** `/engineering-os:eos` shows the current stage and the next step (read-only). `/engineering-os:eos-init "add CSV export to the report page"` runs discovery and writes `docs/eos/PRD.md` and `project.yaml`.
+2. **Spec.** `/engineering-os:eos-spec` writes the design, test plan, SLOs and threat model, then dispatches goldfish and elephant reviewers. `/engineering-os:eos-adr` records an architecture decision; a human accepts it.
+3. **Build loop.** `/engineering-os:eos-build-loop` splits tasks, implements them and runs the QA gate in a capped fix loop (`scripts/loops/build-fix-loop.sh`). Reaching a cap opens an escalation that only a human resolves.
+4. **Review.** `/engineering-os:eos-review` runs the review council and writes `review-findings.md`; `/engineering-os:eos-validate` runs the validation layers.
+5. **Ship.** `/engineering-os:eos-approve` records the human approval bound to a commit; `/engineering-os:eos-ship` checks readiness with `scripts/release/ship-check.sh`. `/engineering-os:eos-incident` handles a post-release incident.
 
-The same status check works without Claude: `bash scripts/eos-status.sh <project-dir>`. To try the scripts offline, `examples/sample-app/` is a small Python app with one seeded bug.
+The runner tracks where a run is: `python3 scripts/factory/run.py init|status|check|advance|resume`. Without Claude: `bash scripts/eos-status.sh <project-dir>`.
 
-## Skills
+## The 12-stage map
 
-| Skill | Stages | What it does | Writes (under the project's `docs/eos/`) |
+Stage ids match `scripts/factory/stages.yaml`. Exact commands: [`workflows/factory-stages/`](workflows/factory-stages/README.md).
+
+| # | Stage | Runs | Exit criterion (all must pass) |
 |---|---|---|---|
-| `eos` | all | Router: detects the stage, names the next skill | nothing |
-| `eos-init` | 1 | Discovery, PRD, project profile | `PRD.md`, `project.yaml` |
-| `eos-spec` | 2-3 | Design doc, then a review by a fresh "goldfish" subagent | `design.md`, `goldfish-review.md`, `test-plan.md` |
-| `eos-adr` | 4 | Compares architecture alternatives, records the decision | `adr/ADR-*.md` |
-| `eos-build-loop` | 5-7 | Task split, implement, run the QA gate in a capped fix loop | `tasks.md`, `build-log.md`, `gate-report.json` |
-| `eos-review` | 8 | Review council: separate reviewers plus an adversarial verifier | `review-findings.md` |
-| `eos-validate` | 9 | Runs the validation layers and explains failures | `validation.md` |
-| `eos-ship` | 10-12 | Merge readiness, deploy and verify, postmortem, retrospective | `SETUP_AND_RUN.md`, `ship-report.md`, `postmortem.md`, `retro.md` |
+| 1 | requirements | `eos-init`, `requirements-analyst` | `prd_lint.py`; goldfish verdict on `PRD.md` |
+| 2 | design | `eos-spec` | `design-gate.sh --no-verdict` |
+| 3 | design review | `spec-review-loop.sh`, `design-goldfish`, `design-elephant` | `design-gate.sh` (lints plus both verdicts) |
+| 4 | adr | `eos-adr`, human accepts | `adr_lint.py`; `approvals-check.py` per accepted ADR |
+| 5 | tasks | `eos-build-loop` (planning) | `tasks_lint.py`; `trace.py` |
+| 6 | build | `eos-build-loop`, `build-fix-loop.sh` | `guard-tests.sh`; `run.sh --quick` |
+| 7 | qa gate | `gate/run.sh` | `gate-report.json` overall passes |
+| 8 | review | `eos-review`, `code-goldfish`, `design-elephant` | `findings_lint.py`; goldfish verdict |
+| 9 | validate | `eos-validate`, `plan-goldfish` | `validation.md`; `waiver-check.py` |
+| 10 | ship | `eos-ship`, `eos-approve` | `ship-check.sh` (human approval bound to commit) |
+| 11 | monitor | `eos-ship`, `eos-incident` | `postmortem.py`, or a "no incident" line in `ship-report.md` |
+| 12 | retro | `metrics/dora.py` | `retro.md`; `dora.py` exits 0 |
 
-Hooks: one advisory `SessionStart` hook prints stage status (and only when `docs/eos/` exists; it never blocks). An audit-event hook is documented in [`hooks/README.md`](hooks/README.md) and ships disabled.
+A defect returns to the stage that owns it. A fix lane (`run.py init --lane fix`) skips stages 1 to 4 unless a task needs an ADR, and marks 9, 11 and 12 optional with a recorded reason. Only a typo, a one-line fix or a mechanical rename skips the pipeline.
 
-## The 12-stage flow
+## Elephant and goldfish reviewers
 
-```text
-1 requirements -> 2 plan -> 3 goldfish review -> 4 ADR -> 5 tasks -> 6 build
-   -> 7 QA gate -> 8 review council -> 9 infra/compliance/perf -> 10 ship
-   -> 11 monitor -> 12 retrospective
-```
+A goldfish gets one artifact and a rubric and nothing else: no history, no author summary. An elephant also sees the project record: the PRD, accepted ADRs and a memory file. The goldfish answers whether the artifact is correct on its face; the elephant answers whether it is consistent with what was already decided. Both are read-only agents, and the verdict is a file written by `verdict.py write`, which computes the hashes itself. Editing the artifact afterwards makes the verdict `STALE`. Details, what each reviewer catches and where the pattern stops working: [`docs/factory/ELEPHANT_GOLDFISH.md`](docs/factory/ELEPHANT_GOLDFISH.md).
 
-A defect returns to the stage that owns it (for example a failing gate goes back to stage 6, a rejected plan back to stage 2), never patched at the wrong layer. Full stage table, artifacts and loop-back table: [`workflows/end-to-end-development/`](workflows/end-to-end-development/README.md). Per-stage pages: [specification](workflows/specification-driven-development/README.md), [autonomous build](workflows/autonomous-development/README.md), [testing](workflows/testing/README.md), [code review](workflows/code-review/README.md), [deployment](workflows/deployment/README.md).
+## Layers
 
-Only a typo, a one-line fix or a mechanical rename skips the pipeline. Project size changes how deep each stage goes, not which stages exist.
+| Layer | What it is | Where |
+|---|---|---|
+| Policies | Rules with IDs, an Enforcement table naming the script for each rule, and thresholds marked as proposals | [`policies/`](policies/), [`policies/factory-thresholds.yaml`](policies/factory-thresholds.yaml) |
+| Loops | Capped build/fix and spec-review loops; exit 10 to 15 on a cap, repeat failure or no progress | [`scripts/loops/`](scripts/loops/) |
+| Gates | Design gate, QA gate with plug-in steps, guard against weakened tests, approvals and waiver checks, ship readiness | [`scripts/gate/`](scripts/gate/), [`scripts/release/`](scripts/release/) |
+| Hooks | Advisory `SessionStart` on by default; audit and enforcement hooks ship off and are opt-in | [`hooks/README.md`](hooks/README.md) |
+| Evals | 16 authored cases; a deterministic offline runner proves the mechanical guards fire. It does not test model behaviour | [`evals/`](evals/), [`scripts/evals/`](scripts/evals/) |
+| CI | ShellCheck, YAML lint, pytest, all validation layers, counts, offline evals, the demo walk, `claude plugin validate` | [`.github/workflows/validate.yml`](.github/workflows/validate.yml) |
 
-## At a glance
+Validation layers (`bash scripts/validate/all.sh`, `--json` for machine output): schemas, skills-lint, links, counts, vendored, shell, agents-lint, policies-lint, permissions-lint, rulesets, project-docs.
 
 <!-- counts:start -->
 | Component | Count |
@@ -75,30 +90,31 @@ Only a typo, a one-line fix or a mechanical rename skips the pipeline. Project s
 | Workflows (`workflows/`) | 9 |
 <!-- counts:end -->
 
-## Validation layers
+## Worked example results
 
-Run everything with `bash scripts/validate/all.sh` (`--json` for machine output).
+[`examples/factory-demo/`](examples/factory-demo/README.md) walks the sample app through all 12 stages with `run.py walk --dry-run`. Reviewer replies and documents are recorded inputs, so no model is called; the checks, hashes, verdict files, approvals and gate are real script runs. The outputs below are copied from [`examples/factory-demo/recorded/outputs/`](examples/factory-demo/recorded/outputs/):
 
-| Layer | Checks |
-|---|---|
-| schemas | Registry, project and plugin JSON/YAML against `schemas/` |
-| skills-lint | Frontmatter, name equals folder, description with trigger phrase, under 500 lines, referenced files exist |
-| links | Internal markdown links and image paths resolve |
-| counts | README and `docs/generated/COUNTS.md` match the filesystem |
-| vendored | Every vendored skill folder has a licence or a notice entry |
-| shell | `bash -n` on scripts, ShellCheck if installed |
+```text
+$ python3 scripts/factory/run.py walk --walk examples/factory-demo/walk.json --dry-run --keep
+run-<id> initialised, stage 1
+stage 1 passed; stage 2 in progress
+...
+stage 11 passed; stage 12 in progress
+stage 12 passed; run complete
+walk passed at stage 12 (passed); result: <workdir>/walk-result.json
 
-Other scripts: `scripts/gate/run.sh` (detect stack, lint, tests, secret scan, writes `gate-report.json`), `scripts/loops/build-fix-loop.sh` (capped fix loop), `scripts/eos-status.sh`, `scripts/hooks/audit-event.sh`, `bootstrap/doctor.sh` (`--json`, `--plugin-mode`).
+$ bash scripts/release/ship-check.sh --root <workdir> --commit approved
+PASS ship-check: 11 item(s) checked
+(exit 0)
 
-## Example results
+$ verdict.py list --artifact docs/eos/design.md
+goldfish	1	APPROVED	docs/eos/verdicts/design.goldfish.1.json
+elephant	1	APPROVED	docs/eos/verdicts/design.elephant.1.json
+```
 
-These files were produced by running the commands in this repository, not written by hand:
+`--commit approved` takes the commit from the newest approval record. It stays valid after `approvals.jsonl` is committed, and fails if source, test or config files changed since the approval or the approved artifact was edited.
 
-- [`docs/examples/validate-all.txt`](docs/examples/validate-all.txt)
-- [`docs/examples/loop-run.txt`](docs/examples/loop-run.txt)
-- [`docs/examples/gate-report.json`](docs/examples/gate-report.json)
-
-`validate-all` (full output):
+`validate-all` ([`docs/examples/validate-all.txt`](docs/examples/validate-all.txt)):
 
 ```text
 $ scripts/validate/all.sh
@@ -118,22 +134,35 @@ validate-all: 10/11 layers passed (1 skipped as n/a)
 exit code: 0
 ```
 
-The build/fix loop on the sample app: the gate fails on the seeded bug, a scripted patch is applied, the gate passes on iteration 2 (excerpt; the file has the full digest and audit events):
+The build/fix loop on the sample app ([`docs/examples/loop-run.txt`](docs/examples/loop-run.txt), excerpt): the gate fails on the seeded bug, a scripted patch is applied, the gate passes on iteration 2. The full gate report is [`docs/examples/gate-report.json`](docs/examples/gate-report.json).
 
 ```text
-$ scripts/loops/build-fix-loop.sh --cmd "python3 -m pytest -q" --workdir <copy of examples/sample-app> --fix-cmd "patch -p1 < expected/fix.patch" --max 5
 == build-fix-loop: iteration 1/5: python3 -m pytest -q
 E       assert 3 == 2.5
 1 failed, 4 passed in 0.02s
 == applying fix-cmd
 == build-fix-loop: iteration 2/5: python3 -m pytest -q
-.....                                                                    [100%]
 5 passed in 0.01s
 == PASS on iteration 2
-exit code: 0
 ```
 
-Not shown here and not run: an LLM-driven session using the skills, and `claude plugin eval` (it needs an API key). The eval cases in `evals/` are authored but were not run as a suite; see [`evals/README.md`](evals/README.md) for exactly what was tried.
+## Profiles
+
+The profile comes from `project.yaml`: `strict` if `risk_tier: high`; `lite` if `size: small` and `risk_tier: low`; otherwise `standard`. Profiles scale how deep the design gate and QA gate go and never remove a stage. Which projects should use which tier is a decision for the team. See [`docs/factory/FACTORY.md`](docs/factory/FACTORY.md) (Profiles) and `profiles:` in [`policies/factory-thresholds.yaml`](policies/factory-thresholds.yaml); the thresholds are proposals, not sourced standards.
+
+## Verified offline and not run
+
+Verified offline (bash, python3, git and fixtures; no network, no model): the behaviour of every factory script on constructed inputs, covered by `python3 -m pytest -q tests` and `bash scripts/validate/all.sh`; the eval fixtures (`python3 scripts/evals/offline.py`); the recorded 12-stage demo walk; skill, agent and policy files as files (frontmatter, references, read-only reviewer tools).
+
+Not run:
+
+- No live Claude Code session has driven the skills end to end, so whether a model follows them is unverified. Skills are prompts and can be skipped; the scripts, validators and CI are what enforce things.
+- `claude plugin eval` has not been run, so there are no eval pass rates. The eval cases are authored; only their mechanical fixtures run offline.
+- Reviewer judgement quality is unmeasured. Reviewers share a model family, so a shared blind spot can pass all of them. Human sign-off on consequential changes stays with you.
+- Hook behaviour inside Claude Code (payload field names, Stop and SubagentStop semantics) was not verified; verdict attestation falls back to `self-asserted` without the audit event.
+- Third-party tool steps (gitleaks, mutation testing, SBOM, OSV) are tested for skip behaviour and assumed output formats only. No real application has shipped through the pipeline; the sample app exercises the loop and gate.
+
+Full list: [`docs/factory/LIMITATIONS.md`](docs/factory/LIMITATIONS.md). Threats to the factory itself: [`docs/factory/THREAT_MODEL.md`](docs/factory/THREAT_MODEL.md).
 
 ## Use it in your own setup
 
@@ -142,32 +171,23 @@ Not shown here and not run: an LLM-driven session using the skills, and `claude 
 | For | Anyone, in any project | The repository owner's machines |
 | Gets you | Skills, agents, hooks, scripts | Clone plus a reference line in your global `~/.claude/CLAUDE.md` |
 | Needs | Claude Code | git, a clone, optional `gh` |
-| Check | `claude plugin validate --strict .` | `bash bootstrap/doctor.sh` (`--plugin-mode` also checks the manifests) |
+| Check | `claude plugin validate .` | `bash bootstrap/doctor.sh` (`--plugin-mode` also checks the manifests) |
 
-`doctor.sh` only reads. A missing `gh` login or an unlinked global `CLAUDE.md` is a WARN, not a failure. Windows: `bootstrap/*.ps1` mirror the bash scripts; the validators and loop scripts are bash plus Python and have no PowerShell wrappers yet ([ROADMAP.md](ROADMAP.md)).
+`doctor.sh` only reads. Windows: `bootstrap/*.ps1` mirror the bash scripts; the validators and loop scripts are bash plus Python and have no PowerShell wrappers yet ([ROADMAP.md](ROADMAP.md)). The owner's own projects and profile (`projects/project-registry.yaml`, `knowledge/examples/`) are an example overlay that the plugin does not read.
 
-The owner's own projects and profile (`projects/project-registry.yaml`, `knowledge/examples/`) are an example overlay. The plugin does not read them.
-
-## Repository layout
+## Project layout
 
 | Path | Purpose |
 |---|---|
 | [`skills/`](skills/), [`hooks/`](hooks/), [`.claude-plugin/`](.claude-plugin/) | The plugin |
 | [`.claude/`](.claude/) | Rules and agent personas (the plugin points at the agents) |
-| [`scripts/`](scripts/), [`tests/`](tests/), [`examples/`](examples/) | Validators, loop, gate, tests, sample app |
-| [`templates/`](templates/), [`policies/`](policies/), [`schemas/`](schemas/), [`registry/`](registry/) | Templates, policies, JSON schemas, tool and skill registries |
-| [`workflows/`](workflows/), [`harness/`](harness/) | Stage docs; harness modules with honest status per module |
-| [`bootstrap/`](bootstrap/) | Install, sync, doctor for the owner's machines |
+| [`scripts/`](scripts/) | `factory/` runner, `gate/`, `validate/`, `loops/`, `release/`, `metrics/`, `hooks/`, `evals/` |
+| [`policies/`](policies/), [`schemas/`](schemas/), [`templates/`](templates/) | Policies with rule IDs, JSON schemas, document templates |
+| [`workflows/`](workflows/), [`docs/factory/`](docs/factory/), [`docs/research/`](docs/research/) | Stage pages, factory docs, research behind the thresholds |
+| [`tests/`](tests/), [`evals/`](evals/), [`examples/`](examples/) | Offline tests, eval cases and fixtures, sample app and factory demo |
+| [`bootstrap/`](bootstrap/), [`registry/`](registry/), [`harness/`](harness/) | Owner's install scripts, tool registries, harness modules |
 | [`knowledge/`](knowledge/), [`observability/`](observability/), [`engineering/`](engineering/) | Owner's notes and records |
-
-## Limitations
-
-- Skills are prompts. Claude can still skip a step; the scripts, validators and CI are what enforce things mechanically.
-- Reviewers, goldfish and verifier are all the same model family, so a shared blind spot can pass all of them. Human sign-off on consequential changes stays with you.
-- The QA gate script covers lint, tests and a basic secret scan for Python, Node and shell. Mutation testing and live UI walkthroughs are procedures in `.claude/rules/ai-code-qa-gate.md`, not automated.
-- No real application has shipped through the pipeline yet; the sample app exercises the loop and gate only.
-- Declared gaps and unbuilt items: [`FINAL_IMPLEMENTATION_REPORT.md`](FINAL_IMPLEMENTATION_REPORT.md) and [`ROADMAP.md`](ROADMAP.md).
 
 ## Contributing and licence
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md). Changes are tracked in [CHANGELOG.md](CHANGELOG.md). MIT licensed ([LICENSE](LICENSE)); vendored third-party skills keep their own licences ([THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)).
+See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md). Run `python3 -m pytest -q tests` and `bash scripts/validate/all.sh` before a pull request; regenerate counts with `python3 scripts/validate/counts.py`. Changes are tracked in [CHANGELOG.md](CHANGELOG.md); architecture decisions are in [`docs/architecture/decisions/`](docs/architecture/decisions/README.md). Gaps and unbuilt items: [`FINAL_IMPLEMENTATION_REPORT.md`](FINAL_IMPLEMENTATION_REPORT.md), [`ROADMAP.md`](ROADMAP.md). MIT licensed ([LICENSE](LICENSE)); vendored third-party skills keep their own licences ([THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)).
