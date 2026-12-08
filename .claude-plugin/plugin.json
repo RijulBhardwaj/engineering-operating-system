@@ -22,16 +22,23 @@
     "./.claude/agents/audit-evidence.md",
     "./.claude/agents/backend-engineer.md",
     "./.claude/agents/cloud-engineer.md",
+    "./.claude/agents/code-goldfish.md",
     "./.claude/agents/code-reviewer.md",
     "./.claude/agents/data-engineer.md",
+    "./.claude/agents/design-elephant.md",
+    "./.claude/agents/design-goldfish.md",
     "./.claude/agents/devops-engineer.md",
     "./.claude/agents/engineering-lead.md",
     "./.claude/agents/failure-recovery.md",
     "./.claude/agents/frontend-engineer.md",
+    "./.claude/agents/plan-goldfish.md",
     "./.claude/agents/qa-engineer.md",
     "./.claude/agents/quality-gatekeeper.md",
+    "./.claude/agents/requirements-analyst.md",
     "./.claude/agents/security-engineer.md",
     "./.claude/agents/software-architect.md",
-    "./.claude/agents/technical-writer.md"
+    "./.claude/agents/sre-reviewer.md",
+    "./.claude/agents/technical-writer.md",
+    "./.claude/agents/threat-modeler.md"
   ]
 }
