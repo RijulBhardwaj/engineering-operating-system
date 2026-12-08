@@ -102,14 +102,19 @@ These files were produced by running the commands in this repository, not writte
 
 ```text
 $ scripts/validate/all.sh
-schemas      PASS
-skills-lint  PASS
-links        PASS
-counts       PASS
-vendored     PASS
-shell        PASS
+schemas           PASS
+skills-lint       PASS
+links             PASS
+counts            PASS
+vendored          PASS
+shell             PASS
+agents-lint       PASS
+policies-lint     PASS
+permissions-lint  PASS
+rulesets          PASS
+project-docs      SKIP
 ---
-validate-all: 6/6 layers passed
+validate-all: 10/11 layers passed (1 skipped as n/a)
 exit code: 0
 ```
 
