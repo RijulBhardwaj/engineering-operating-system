@@ -108,6 +108,14 @@ def head_commit(ctx):
     return o.decode().strip() if rc == 0 else ""
 
 
+def base_ref(ctx):
+    """Same default as gate/run.sh: origin/HEAD, else HEAD~1, else the unresolvable word NONE."""
+    for ref in ("origin/HEAD", "HEAD~1"):
+        if git(ctx, "rev-parse", "--verify", "-q", ref + "^{commit}")[0] == 0:
+            return ref
+    return "NONE"
+
+
 def tree_sha256(ctx):
     """Hash of project files (tracked plus untracked-not-ignored) excluding run-state.json,
     observability/** and gate-report.json."""
@@ -172,7 +180,7 @@ def emit_audit(ctx, etype, st, stage, **extra):
 def subst(ctx, st, s, **kw):
     vals = {"root": str(ctx.root), "docs": str(ctx.docs), "profile": st["profile"],
             "commit": st.get("commit") or head_commit(ctx) or "HEAD",
-            "today": datetime.date.today().isoformat(), "plugin": str(ctx.plugin), **kw}
+            "today": datetime.date.today().isoformat(), "base": base_ref(ctx), "plugin": str(ctx.plugin), **kw}
     return s.format(**vals)
 
 

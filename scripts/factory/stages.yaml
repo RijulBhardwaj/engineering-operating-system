@@ -9,7 +9,7 @@
 #   json_prefix: {file, key, prefix}  top-level JSON string field must start with prefix
 #   for_each_adr: "<cmd>"    one command per accepted ADR ({n} = its number); fails if none accepted
 #   branch: {exists, then, else}  choose a list of entries on whether a docs file exists
-# Placeholders: {root} {docs} {profile} {commit} {today} {n}
+# Placeholders: {root} {docs} {profile} {commit} {today} {base} {n}
 role_agents:               # verdict.py write maps a reviewer agent type to a role (INTERFACES section 5)
   goldfish: [requirements-analyst, design-goldfish, code-goldfish, plan-goldfish]
   elephant: [design-elephant]
@@ -55,7 +55,7 @@ stages:
     runs: ["skill:eos-build-loop", "script:loops/build-fix-loop.sh"]
     entry: stage 5 passed
     exit:
-      - cmd: "gate/guard-tests.sh --features {docs}/features.json"
+      - cmd: "gate/guard-tests.sh --base {base} --features {docs}/features.json"
       - cmd: "gate/run.sh {root} --quick"
   - id: 7
     name: qa gate
