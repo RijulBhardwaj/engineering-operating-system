@@ -28,7 +28,8 @@ Pick one. The plugin is the full version; the skill zip is for places that take 
 Release zips are attached when a version tag (for example `v1.2.0`) is pushed. Until then, or to build from a checkout:
 
 ```bash
-bash scripts/package/build.sh          # writes dist/engineering-os-skill-<version>.zip and dist/engineering-os-plugin-<version>.zip
+# writes dist/engineering-os-skill-<version>.zip and dist/engineering-os-plugin-<version>.zip
+bash scripts/package/build.sh
 ```
 
 After installing the plugin, skills run as `/engineering-os:<skill>`. The standalone skill triggers on requests such as "write a PRD", "review this plan before I build it" or "is this ready to ship".
@@ -126,7 +127,7 @@ flowchart LR
   H3 -.->|checks| ART
 ```
 
-A defect returns to the stage that owns it (for example a failing gate goes back to stage 6, a rejected plan back to stage 2), never patched at the wrong layer. Full stage table, artifacts and loop-back table: [`workflows/end-to-end-development/`](workflows/end-to-end-development/README.md). Per-stage pages: [specification](workflows/specification-driven-development/README.md), [autonomous build](workflows/autonomous-development/README.md), [testing](workflows/testing/README.md), [code review](workflows/code-review/README.md), [deployment](workflows/deployment/README.md).
+A defect is fixed at the stage that owns it, never patched at a later layer. Full stage table, artifacts and loop-back table: [`workflows/end-to-end-development/`](workflows/end-to-end-development/README.md). Per-stage pages: [specification](workflows/specification-driven-development/README.md), [autonomous build](workflows/autonomous-development/README.md), [testing](workflows/testing/README.md), [code review](workflows/code-review/README.md), [deployment](workflows/deployment/README.md).
 
 Only a typo, a one-line fix or a mechanical rename skips the pipeline. Project size changes how deep each stage goes, not which stages exist.
 
@@ -189,7 +190,9 @@ validate-all: 8/8 layers passed
 The build/fix loop on the sample app: the gate fails on the seeded bug, a scripted patch is applied, the gate passes on iteration 2 (excerpt; the file has the full digest and audit events):
 
 ```text
-$ scripts/loops/build-fix-loop.sh --cmd "python3 -m pytest -q" --workdir <copy of examples/sample-app> --fix-cmd "patch -p1 < expected/fix.patch" --max 5
+$ scripts/loops/build-fix-loop.sh --cmd "python3 -m pytest -q" \
+    --workdir <copy of examples/sample-app> \
+    --fix-cmd "patch -p1 < expected/fix.patch" --max 5
 == build-fix-loop: iteration 1/5: python3 -m pytest -q
 E       assert 3 == 2.5
 1 failed, 4 passed in 0.02s
