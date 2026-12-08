@@ -184,7 +184,7 @@ Placeholders in commands: `{root}` project root, `{docs}` `docs/eos`, `{profile}
 - **Escalation.** Scope `ship` also fails on any open escalation.
 - **Human approval.** Yes, mandatory, via `approve.py write --scope ship --commit <HEAD>`; an agent cannot approve its own ship.
 - **Review points.** None new; ship-check re-reads the earlier verdicts.
-- **Failure modes.** Approval for a different commit, unexpired feature flags, destructive migrations without expand/contract, missing rollback ([R-D](../../docs/research/R-D-delivery-ops.md) stages 10a and 10b, database migrations). Skills `eos-approve` and `eos-incident` are named in `stages.yaml`; check `skills/` for their current status.
+- **Failure modes.** Approval for a different commit, unexpired feature flags, destructive migrations without expand/contract, missing rollback ([R-D](../../docs/research/R-D-delivery-ops.md) stages 10a and 10b, database migrations). Skills [`eos-approve`](../../skills/eos-approve/SKILL.md) and [`eos-incident`](../../skills/eos-incident/SKILL.md) are named in `stages.yaml`.
 
 ## Stage 11: monitor
 
@@ -193,7 +193,7 @@ Placeholders in commands: `{root}` project root, `{docs}` `docs/eos`, `{profile}
 - **Entry.** Stage 10 passed.
 - **Exit.** Branch on whether `postmortem.md` exists.
   ```
-  validate/postmortem.py --root {root} --docs {docs}
+  validate/postmortem.py --root {root} --file {docs}/postmortem.md
   contains: ship-report.md pattern "no incident"
   ```
   The first applies when `postmortem.md` exists; otherwise the second applies.
@@ -201,7 +201,7 @@ Placeholders in commands: `{root}` project root, `{docs}` `docs/eos`, `{profile}
 - **Loop edges.** An incident triggers rollback per the ship-report plan and opens fix-lane work.
 - **Escalation.** `manual`; see [`policies/incident-policy.md`](../../policies/incident-policy.md).
 - **Human approval.** Postmortem reviewer must differ from the author.
-- **Review points.** Goldfish read of the postmortem for blame and missing causes (proposal).
+- **Review points.** Goldfish read of the postmortem for blame and missing causes (proposal). Reviewer agents: [`sre-reviewer`](../../.claude/agents/sre-reviewer.md) for observability and runbooks, [`threat-modeler`](../../.claude/agents/threat-modeler.md) for the threat model (stage 2), [`code-goldfish`](../../.claude/agents/code-goldfish.md) and [`design-elephant`](../../.claude/agents/design-elephant.md) for code and design verdicts. The `threat` and `sre` roles of `verdict.py write` map to the first two.
 - **Failure modes.** Missing detection time, action items without owners, alerts that never fire ([R-D](../../docs/research/R-D-delivery-ops.md) stages 11 and 11b).
 
 ## Stage 12: retro
