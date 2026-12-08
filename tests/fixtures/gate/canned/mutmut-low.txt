@@ -1,0 +1,3 @@
+Mutation testing summary (assumed format, unverified)
+Killed: 3
+Survived: 7
