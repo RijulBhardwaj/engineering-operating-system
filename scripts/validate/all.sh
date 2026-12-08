@@ -52,22 +52,29 @@ shell_layer() {
   return $rc
 }
 
-# project-docs: run the spec/task lints whose script and input both exist (exit 3 = n/a).
-# TODO(W2I): trace.py, adr_lint.py, design_lint.py, nfr_lint.py, threat_lint.py are wired by
-# existence below; confirm each landed after the W2A merge.
+# project-docs: run the spec/task lints whose input exists under docs/eos; a lint with no input
+# is skipped, and the layer is n/a (exit 3) when nothing could be linted. Arguments follow
+# INTERFACES.md section 2. A lint script that is missing while its input exists is a failure.
 project_docs_layer() {
   local D="$ROOT/docs/eos" rc=0 ran=0
   [ -d "$D" ] || { echo "no docs/eos in $ROOT"; return 3; }
-  try() { # try NAME INPUT-FILE ARGS...
+  try() { # try NAME INPUT-PATH ARGS...
     local n="$1" in="$2"; shift 2
-    [ -f "$HERE/$n" ] && [ -e "$in" ] || return 0
-    ran=$((ran + 1)); "$PY" "$HERE/$n" --root "$ROOT" "$@" || rc=1
+    [ -e "$in" ] || return 0
+    if [ ! -f "$HERE/$n" ]; then echo "ERROR $n: script missing"; rc=1; return 0; fi
+    ran=$((ran + 1)); echo "-- $n"
+    "$PY" "$HERE/$n" --root "$ROOT" --docs "$D" "$@" || rc=1
   }
-  try tasks_lint.py "$D/features.json"
   try prd_lint.py "$D/PRD.md"
+  try tasks_lint.py "$D/features.json"
   try design_lint.py "$D/design.md"
   try nfr_lint.py "$D/PRD.md"
   try threat_lint.py "$D/threat-model.md"
+  try adr_lint.py "$(compgen -G "$D/adr/ADR-*.md" | head -n1)"
+  if [ -e "$D/PRD.md" ] && [ -e "$D/design.md" ] && [ -e "$D/test-plan.md" ]; then
+    if [ -e "$D/features.json" ]; then try trace.py "$D/PRD.md" --tasks "$D/features.json"
+    else try trace.py "$D/PRD.md"; fi
+  fi
   [ "$ran" -gt 0 ] || { echo "no project docs to lint"; return 3; }
   return $rc
 }

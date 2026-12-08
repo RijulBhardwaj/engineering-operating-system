@@ -52,3 +52,35 @@ def test_project_docs_runs_tasks_lint(root):
     run([script("validate/counts.py"), "--root", root])
     p = run([ALL, "--root", root, "--json"])
     assert layers(p)["project-docs"] == "FAIL" and p.returncode == 1
+
+
+def _spec_root(root):
+    import shutil
+    shutil.copytree(REPO / "tests" / "fixtures" / "spec" / "good", root / "docs" / "eos")
+    run([script("validate/counts.py"), "--root", root])
+
+
+def test_project_docs_passes_on_good_spec(root):
+    _spec_root(root)
+    p = run([ALL, "--root", root, "--json"])
+    assert layers(p)["project-docs"] == "PASS", p.out
+    out = next(x for x in json.loads(p.stdout)["layers"] if x["layer"] == "project-docs")["output"]
+    for n in ("prd_lint", "tasks_lint", "design_lint", "nfr_lint", "threat_lint", "adr_lint", "trace"):
+        assert f"-- {n}.py" in out, n
+
+
+def test_project_docs_fails_when_spec_mutated(root):
+    _spec_root(root)
+    prd = root / "docs" / "eos" / "PRD.md"
+    import re
+    # drop every requirement ID so the PRD and the trace both break
+    prd.write_text(re.sub(r"REQ-\d+", "REQ-X", prd.read_text()))
+    p = run([ALL, "--root", root, "--json"])
+    assert layers(p)["project-docs"] == "FAIL" and p.returncode == 1, p.out
+
+
+def test_project_docs_fails_on_bad_threat_model(root):
+    _spec_root(root)
+    (root / "docs" / "eos" / "threat-model.md").write_text("# Threat model\n\nnothing\n")
+    p = run([ALL, "--root", root, "--json"])
+    assert layers(p)["project-docs"] == "FAIL", p.out
