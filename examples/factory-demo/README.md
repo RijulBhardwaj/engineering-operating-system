@@ -16,7 +16,7 @@ and then breaks the result on purpose to show each gate fails closed.
 ## What is hand-authored and what is real
 
 Hand-authored stand-ins (written by a person for this example; NO MODEL WAS RUN to produce them):
-- `recorded/replies/*.txt`: the four reviewer replies (requirements-analyst, design-goldfish, design-elephant,
+- `recorded/replies/*.txt`: the four reviewer replies (prd-goldfish, design-goldfish, design-elephant,
   code-goldfish). They are canned text in the reply shape `verdict.py write` reads.
 - `recorded/docs/PRD.md`, `design.md`, `test-plan.md`, `slo.md`, `threat-model.md`, `adr/ADR-0001-*.md`,
   `features.json` (and `features.after-build.json`, the same tasks with `passes: true`), `build-log.md`,

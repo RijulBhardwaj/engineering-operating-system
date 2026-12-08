@@ -14,7 +14,7 @@ import subprocess
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from _common import DEFAULT_ROOT, EXIT_USAGE, Report, main, parser, rel  # noqa: E402
+from _common import DEFAULT_ROOT, Report, main, parser, rel  # noqa: E402
 from _md import req_ids  # noqa: E402
 
 

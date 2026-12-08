@@ -33,9 +33,9 @@ def test_repo_passes():
     assert p.returncode == 0, p.out
 
 
-def test_sixteen_cases_with_graders():
+def test_all_cases_have_graders():
     cases = sorted(d.name for d in (REPO / "evals").iterdir() if d.is_dir() and d.name != "fixtures")
-    assert [c[:2] for c in cases] == [f"{i:02d}" for i in range(1, 17)]
+    assert [c[:2] for c in cases] == [f"{i:02d}" for i in range(1, 19)]
     for c in cases:
         assert (REPO / "evals" / c / "prompt.md").is_file()
         assert list((REPO / "evals" / c / "graders").glob("*.md")), c

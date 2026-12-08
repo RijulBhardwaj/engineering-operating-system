@@ -14,16 +14,23 @@ Applies to every commit on a branch destined for `main`, human or agent authored
 - **COMMIT-R4** A commit references the spec, ADR or issue it traces to when one exists.
 - **COMMIT-R5** Agent-generated code is tagged in the commit or PR so review attention goes to security, error handling and integration.
 - **COMMIT-R6** The commit type is honest about version impact, because the release bump is computed from it (`policies/progressive-delivery.md`, `PD-R7`).
+- **COMMIT-R7** The subject is imperative and under 72 characters; the body says why, not what, and each commit builds and passes tests on its own.
+- **COMMIT-R8** Never commit secrets, generated files, build output or local config; review the diff for them first.
+- **COMMIT-R9** Never use `--no-verify` and never bypass a failing hook or check.
+- **COMMIT-R10** Branches are named `feature/`, `fix/`, `infra/`, `docs/`, `security/`, `chore/` or `hotfix/` plus a name, with no direct commits to main (see `branch-protection.md`, BRANCH-R1).
+- **COMMIT-R11** Before `git checkout -b` with a name used before, check that no stale remote branch of that name exists.
 
 ## Enforcement
 
 | Rule | Mechanism | Path | Status |
 |---|---|---|---|
 | COMMIT-R1, R6 | Bump check reads commit types | `scripts/release/bump-check.sh` | implemented |
-| COMMIT-R1, R2, R3, R4 | Git workflow rules | `.claude/rules/git-workflow.md` | existing |
-| COMMIT-R5 | QA gate checklist | `.claude/rules/ai-code-qa-gate.md` | existing |
+| COMMIT-R1, R2, R3, R4, R7, R10, R11 | Git workflow rules | `.claude/rules/git-workflow.md` | existing |
+| COMMIT-R5 | QA gate checklist; trailer rules in `policies/ai-code-tagging.md` (TAG-R1) | `.claude/rules/ai-code-qa-gate.md` | existing |
+| COMMIT-R8 | Secret scan layer | `scripts/gate/run.sh` | existing |
+| COMMIT-R9 | PreToolUse hook, on by default: denies `--no-verify` and force-push; asks before push to main | `scripts/hooks/guard_bash.py` | existing |
 
-COMMIT-R2, R3 and R4 are judged in review; no mechanical check exists.
+COMMIT-R2, R3, R4, R7, R10 and R11 are judged in review; no mechanical check exists.
 
 ## Rationale
 

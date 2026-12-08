@@ -1,4 +1,4 @@
-Requirements review of PRD.md (hand-authored stand-in for a requirements-analyst reply; no model was run).
+Requirements review of PRD.md (hand-authored stand-in for a prd-goldfish reply; no model was run).
 
 {
   "verdict": "APPROVED",

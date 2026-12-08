@@ -28,7 +28,7 @@ Reviewers are never the session or agent that wrote the code. The orchestrating 
    - add `frontend-engineer`, `data-engineer`, `devops-engineer`, `cloud-engineer` or `ai-ml-engineer` when the diff touches that domain
    - for `risk: regulated`, add a domain reviewer for the named regime
 4. Each reviewer returns findings as `ID | severity | file:line | issue | evidence | suggested fix`. Merge them into `docs/eos/review-findings.json`.
-5. Adversarial verification: send every finding rated critical or high to a FRESH subagent with no knowledge of who raised it, told to try to disprove it. It returns `CONFIRMED` or `PLAUSIBLE`; record its reasoning in the finding's `verifier` field.
+5. Adversarial verification: send every finding rated critical or high to a FRESH `adversarial-verifier` with no knowledge of who raised it, told to try to disprove it. It returns `CONFIRMED` or `PLAUSIBLE`; record its reasoning in the finding's `verifier` field.
 6. Lint the findings against the diff: `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/validate/findings_lint.py" --findings docs/eos/review-findings.json --base <base>`. It fails on a `file:line` not in the diff, a critical or high finding with no verifier, a changed file that no finding or `files_reviewed` entry mentions (coverage), a critical or high finding still `open`, and a missing `residual_risk`. Exit 1: fix the file and rerun; do not edit the diff to match.
 7. Goldfish and elephant, each a separate dispatch bound to the findings artifact:
    - Goldfish: dispatch `code-goldfish` (fresh, read-only) with `${CLAUDE_PLUGIN_ROOT}/templates/governance/goldfish-code-rubric.md`, the diff range, `features.json`, the design and the ADRs. It gets no history of who wrote or reviewed what.
@@ -56,3 +56,8 @@ PLAUSIBLE findings are never dropped; `quality-gatekeeper` or the user decides w
 - ADR violation: supersede the ADR via `/engineering-os:eos-adr`, or make the code conform.
 - The plan itself is wrong: back to `/engineering-os:eos-spec`.
 - A council never replaces human sign-off on consequential or irreversible changes. Say so in the report.
+
+## Agents and policies
+
+- Dispatch (plugin agents, as `engineering-os:<name>`): code-reviewer, security-engineer, qa-engineer, performance-engineer (when performance matters), adversarial-verifier on every critical or high finding, code-goldfish and design-elephant for the bound verdicts, quality-gatekeeper last. Only this main session dispatches.
+- Policies that apply, in `${CLAUDE_PLUGIN_ROOT}/policies/`: `delivery-loops` (3 review rounds), `security-policy`, `secure-sdlc-policy`, `ai-code-tagging`.

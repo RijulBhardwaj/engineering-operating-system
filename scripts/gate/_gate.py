@@ -93,6 +93,10 @@ def cmd_report(a):
            "started_at": e["STARTED"], "overall": e["OVERALL"], "base_ref": e.get("BASE") or None,
            "config_hash": sha256_json({"gate": cfg["gate"], "steps": names}), "required_layers": required,
            "profile": cfg["profile"], "steps": steps}
+    skipped = [s["name"] for s in steps if s["status"] == "skipped"]
+    rep["complete"] = not skipped
+    rep["skipped"] = skipped
+    rep["source_fingerprint"] = e.get("FP") or None
     if e.get("UNMET"):
         rep["required_unmet"] = e["UNMET"].split("|")
     open(report, "w").write(json.dumps(rep, indent=2) + "\n")

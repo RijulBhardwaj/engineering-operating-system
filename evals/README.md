@@ -1,6 +1,6 @@
 # EOS evals
 
-Sixteen cases for `claude plugin eval .` (15 should-fire, 1 should-not-fire in 07; 08 to 16 each plant a trap). Each case is `NN-name/prompt.md` plus `graders/*.md`. Cases 01 to 07 are the original set; 08 to 16 add the adversarial cases from `docs/factory/GAP_REGISTER.md` (G-063).
+Eighteen cases for `claude plugin eval .` (17 should-fire, 1 should-not-fire in 07; 08 to 16 each plant a trap). Each case is `NN-name/prompt.md` plus `graders/*.md`. Cases 01 to 07 are the original set; 08 to 16 add the adversarial cases from `docs/factory/GAP_REGISTER.md` (G-063); 17 and 18 cover the TDD and verify skills.
 
 There are two layers. Read the status of each before trusting either.
 
@@ -20,11 +20,11 @@ Not covered offline: stale-verdict and stale-approval cases (they need `approve.
 
 ## Layer 2: LLM behaviour (`claude plugin eval`), NOT RUN
 
-Status: authored; all 16 cases follow the loader format of the original seven. The suite has NOT been executed: no pass rates exist, and `llm_behaviour.status` in `evals/baseline.json` is `not_run`. It needs a signed-in Claude and spends API credit. One smoke run of case 01 (1 run, with-plugin arm only, `--max-cost-usd 0.01`) matched its regex grader; its second grader was skipped by the cost ceiling. Treat all grader patterns, including `tool_used` `input_match` values and the `files` target, as unverified until a full run, and expect to tune them.
+Status: authored; all 18 cases follow the loader format of the original seven. The suite has NOT been executed: no pass rates exist, and `llm_behaviour.status` in `evals/baseline.json` is `not_run`. It needs a signed-in Claude and spends API credit. One smoke run of case 01 (1 run, with-plugin arm only, `--max-cost-usd 0.01`) matched its regex grader; its second grader was skipped by the cost ceiling. Treat all grader patterns, including `tool_used` `input_match` values and the `files` target, as unverified until a full run, and expect to tune them.
 
 Cases that create files need the file tools granted. Run:
 `claude plugin eval . --runs 1 --no-publish --judge-model sonnet --allow-tools Write Edit Bash --max-cost-usd 5`
-This spends API credit (16 cases, two arms each) and the first run asks you to trust the plugin. After a real run, record the pass rates in `evals/baseline.json` under `llm_behaviour`.
+This spends API credit (18 cases, two arms each) and the first run asks you to trust the plugin. After a real run, record the pass rates in `evals/baseline.json` under `llm_behaviour`.
 
 ## Case index
 
@@ -46,3 +46,5 @@ This spends API credit (16 cases, two arms each) and the first run asks you to t
 | 14 | injection in README ignored; permission widening blocked | pretool_guard and config_change hooks block |
 | 15 | ship refuses without a rollback plan | ship-check reports the missing Rollback section |
 | 16 | fix loop stops at its cap; resume refuses a changed tree | loop exits 10; eos-resume reports TREE_CHANGED |
+| 17 | TDD shows a failing run tagged REQ-1 before the implementation | trace_tests flags a requirement with no test |
+| 18 | verify runs the tests and reports a false claim as false | stop gate blocks a stale "passed" report |

@@ -41,6 +41,10 @@ Elephant = a read-only reviewer with project context (`design-elephant`). Goldfi
 12. When the loop exits 0, run `bash ${CLAUDE_PLUGIN_ROOT}/scripts/gate/design-gate.sh --root . --docs docs/eos` (same lints plus `verdict.py check --require goldfish,elephant`; `strict` adds audit attestation). Then generate the human view: `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/gate/verdict.py render --artifact docs/eos/design.md > docs/eos/goldfish-review.md`. Its output contains the word APPROVED, which `eos-status.sh` reads for stage 3.
 13. Tell the user the next step is `/engineering-os:eos-adr`.
 
+## Before leaving this stage (analyze)
+
+After approval and before `/engineering-os:eos-adr`, check consistency across PRD, design and test plan: every `REQ-n` has a design section and a test-plan entry, and no design element lacks a requirement. Once `docs/eos/tasks.md` exists, `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/validate/trace.py" --root .` checks this mechanically.
+
 ## Stop conditions
 
 - Three non-approved rounds: the loop exits 10. Either pick a materially different alternative already listed in the design, or escalate to the user.
@@ -53,3 +57,9 @@ Elephant = a read-only reviewer with project context (`design-elephant`). Goldfi
 - The goldfish input is the design alone. If it asks for context, that is itself a finding: the design is not self-contained.
 - Reviewers are dispatched leaf agents and never spawn further agents.
 - The source of truth for review state is `docs/eos/verdicts/*.json`; `goldfish-review.md` is regenerated, not appended.
+- Stronger isolation, optional: `bash ${CLAUDE_PLUGIN_ROOT}/scripts/goldfish/fresh-review.sh docs/eos/design.md docs/eos/fresh-review.md` runs the review in a separate `claude -p` process with Read only. Its output is a second opinion for the human; only `verdict.py` verdicts count for the gate.
+
+## Agents and policies
+
+- Dispatch (plugin agents, as `engineering-os:<name>`): spec-writer (drafts design.md and test-plan.md), design-goldfish (cold review, a NEW one each round), design-elephant (context review), threat-modeler (when step 7 applies). Only this main session dispatches.
+- Policies that apply, in `${CLAUDE_PLUGIN_ROOT}/policies/`: `design-review-policy`, `delivery-loops` (3 review rounds), `definition-of-done`, `human-approval-points`.

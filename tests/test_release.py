@@ -1,11 +1,10 @@
 import json
 import pathlib
-import subprocess
 import sys
 
 import pytest
 
-from conftest import REPO, run, script, write
+from conftest import run, script, write
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent / "fixtures" / "ops"))
 from gitkit import commit, git, tag  # noqa: E402

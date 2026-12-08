@@ -54,7 +54,7 @@ Stage ids match `scripts/eos-status.sh` and `scripts/factory/stages.yaml`. The e
 
 | # | Stage | Who or what runs it | Who checks it | Exit criterion (all must pass) |
 |---|---|---|---|---|
-| 1 | requirements | skill `eos-init` | agent `requirements-analyst` (goldfish) | `prd_lint.py`; goldfish verdict on `PRD.md` |
+| 1 | requirements | skill `eos-init` | agent `prd-goldfish` (goldfish) | `prd_lint.py`; goldfish verdict on `PRD.md` |
 | 2 | design | skill `eos-spec` (plus `eos-threat-model`, `eos-test-design`) | lints only | `design-gate.sh --no-verdict` |
 | 3 | design review | `spec-review-loop.sh` | agents `design-goldfish`, `design-elephant` | `design-gate.sh` (lints plus both verdicts) |
 | 4 | adr | skill `eos-adr` | `design-goldfish`; human accepts each ADR | `adr_lint.py`; `approvals-check.py --scope adr:<n>` per accepted ADR |

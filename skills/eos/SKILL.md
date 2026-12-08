@@ -36,6 +36,12 @@ Detect which of the 12 lifecycle stages a project is in, show it, and name the n
 
 5. Report: current stage, evidence (file paths), next skill, and any loop-back that applies (below).
 
+## Discipline skills (any stage, not stages themselves)
+
+- `/engineering-os:eos-tdd`: test first for each behaviour during stage 6.
+- `/engineering-os:eos-debug`: root cause before fixing, always after the build loop's circuit breaker.
+- `/engineering-os:eos-verify`: evidence before any "done", "fixed" or "passing" claim.
+
 ## Triviality
 
 Only a typo, a one-line fix or a mechanical rename skips the pipeline. Project size never exempts. Weekend-size projects still walk every stage with lighter documents. If unsure, treat as non-trivial and say why.
@@ -56,3 +62,8 @@ Only a typo, a one-line fix or a mechanical rename skips the pipeline. Project s
 - Stage evidence is contradictory (for example an ADR with no design doc): report it, do not guess a stage.
 - Never advance a stage on assurance. Only files on disk count.
 - Agents never spawn agents: every stage skill runs in this main session and dispatches leaf subagents itself.
+
+## Agents and policies
+
+- Dispatch (plugin agents, as `engineering-os:<name>`): engineering-lead (planning the dispatch), codebase-explorer (cheap read-only lookups). Only this main session dispatches; agents never spawn agents.
+- Policies that apply, in `${CLAUDE_PLUGIN_ROOT}/policies/`: `agent-orchestration`, `delivery-loops`, `DIGEST`.

@@ -12,7 +12,7 @@ import re
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from _common import Report, parser  # noqa: E402
+from _common import Report, parser
 
 try:
     import yaml
@@ -47,14 +47,31 @@ def split_tools(value):
     return out
 
 
+class _UniqueKeyLoader(yaml.SafeLoader):
+    """SafeLoader that rejects duplicate mapping keys (PyYAML silently keeps the last one)."""
+
+
+def _no_dupes(loader, node, deep=False):
+    seen = set()
+    for k, _ in node.value:
+        key = loader.construct_object(k, deep=deep)
+        if key in seen:
+            raise yaml.constructor.ConstructorError(None, None, f"duplicate key {key!r}", k.start_mark)
+        seen.add(key)
+    return loader.construct_mapping(node, deep)
+
+
+_UniqueKeyLoader.add_constructor(yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, _no_dupes)
+
+
 def frontmatter(text):
-    m = re.match(r"^---\n(.*?)\n---\n?", text, re.S)
+    m = re.match(r"^---\n(.*?)\n---\n?", text, re.DOTALL)
     if not m:
         return None, text
     try:
-        return yaml.safe_load(m.group(1)) or {}, text[m.end():]
-    except yaml.YAMLError:
-        return False, text
+        return yaml.load(m.group(1), Loader=_UniqueKeyLoader) or {}, text[m.end():]
+    except yaml.YAMLError as e:
+        return str(e).splitlines()[0] if "duplicate key" in str(e) else False, text
 
 
 def strip_trailing(p):
@@ -83,6 +100,9 @@ def main():
         fm, body = frontmatter(text)
         if fm is None:
             r.error(where, "no YAML frontmatter")
+            continue
+        if isinstance(fm, str):
+            r.error(where, f"frontmatter: {fm}")
             continue
         if fm is False or not isinstance(fm, dict):
             r.error(where, "frontmatter is not valid YAML mapping")

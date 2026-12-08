@@ -339,7 +339,7 @@ def test_skills_lint_passes():
 
 
 @pytest.mark.parametrize("name,needles", [
-    ("eos-init", ["prd_lint.py", "nfr_lint.py", "verdict.py", "design-gate.sh", "requirements-analyst", "risk_tier"]),
+    ("eos-init", ["prd_lint.py", "nfr_lint.py", "verdict.py", "design-gate.sh", "prd-goldfish", "risk_tier"]),
     ("eos-spec", ["design-gate.sh", "prd_lint.py", "verdict.py", "verdict.py render", "design-goldfish", "design-elephant",
                   "spec-review-loop.sh", "nfr_lint.py", "docs/eos/slo.md", "eos-threat-model", "--role elephant"]),
     ("eos-adr", ["design-gate.sh", "adr_lint.py", "verdict.py", "design-goldfish", "eos-approve"]),
@@ -358,7 +358,7 @@ def test_skill_asks_clarifying_questions_and_references_exist(name):
     for m in re.finditer(r"\$\{CLAUDE_PLUGIN_ROOT\}/([\w./-]+)", body):
         path = m.group(1).rstrip(".,")
         assert (REPO / path).exists(), f"{name} references missing {path}"
-    for agent in re.findall(r"`((?:design-goldfish|design-elephant|requirements-analyst|threat-modeler|software-architect))`", body):
+    for agent in re.findall(r"`((?:design-goldfish|design-elephant|prd-goldfish|threat-modeler|software-architect))`", body):
         assert (REPO / ".claude" / "agents" / f"{agent}.md").is_file(), agent
 
 

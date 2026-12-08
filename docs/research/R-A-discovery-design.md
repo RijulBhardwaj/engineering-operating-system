@@ -42,7 +42,7 @@ Current EOS baseline (read from repo): `skills/eos-init` (PRD with REQ-n IDs, 6 
 **Proposed additions.**
 - Skill: extend `eos-init` with an ambiguity-detection pass (agent lists what is underspecified before asking, asks only behavioural/failure-mode questions) [S21].
 - Script: `scripts/validate/prd_lint.py` implementing gates 1-7 (new test `tests/test_prd_lint.py`).
-- Agent/persona: `requirements-analyst` (read-only) as goldfish for PRD; checklist above.
+- Agent/persona: `prd-goldfish` (read-only) as goldfish for PRD; checklist above.
 - Template: add Assumptions, Glossary, Stakeholders/sign-off, per-REQ `priority`, `EARS` form.
 - Policy: `policies/requirements-policy.md` (ID scheme, EARS, vague-term list, blocking-question rule).
 

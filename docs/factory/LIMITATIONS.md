@@ -20,7 +20,7 @@ Not run, so not verified:
 | Item | Why it matters |
 |---|---|
 | Whether skills are followed end to end by a model | Skills are prompts; Claude can skip a step (README Limitations). No real application has shipped through the pipeline; the sample app exercises the loop and gate only. |
-| Reviewer quality: whether `design-goldfish`, `design-elephant`, `code-goldfish`, `plan-goldfish`, `requirements-analyst`, `threat-modeler`, `sre-reviewer` find real defects and avoid style noise | Verdict records are verified; the judgement inside them is not. |
+| Reviewer quality: whether `design-goldfish`, `design-elephant`, `code-goldfish`, `plan-goldfish`, `prd-goldfish`, `threat-modeler`, `sre-reviewer` find real defects and avoid style noise | Verdict records are verified; the judgement inside them is not. |
 | `tools:` frontmatter enforcement and what `memory: project` grants (GAP_REGISTER G-047) | The research does not state whether `memory:` adds write tools. |
 | Hook behaviour inside Claude Code: `PreToolUse`, `ConfigChange`, `Stop`, `TaskCompleted`, `SubagentStop`, and the payload field names the scripts parse (`tool_input.file_path`, `last_assistant_message`, `agent_id`, `agent_type`, `parent_session_id`, `stop_hook_active`) | Verdict attestation `audit` depends on the SubagentStop payload; until verified, assume verdicts are `self-asserted` (`hooks/README.md`). |
 | Eval pass rates (`claude plugin eval`) | It needs an API key and spends credit. `evals/README.md` records that the first seven cases were authored and parse but were not executed as a suite. Cases 08 to 16 were added later with offline helpers under `scripts/evals/`; no pass rate exists for them, and baseline values are expected to stay empty until a live run (GAP_REGISTER G-064). |

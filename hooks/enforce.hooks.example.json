@@ -13,12 +13,12 @@
     ],
     "Stop": [
       {
-        "hooks": [{"type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/hooks/stop_gate.py\"", "timeout": 300}]
+        "hooks": [{"type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/hooks/stop_gate_rerun.py\"", "timeout": 300}]
       }
     ],
     "TaskCompleted": [
       {
-        "hooks": [{"type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/hooks/stop_gate.py\"", "timeout": 300}]
+        "hooks": [{"type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/hooks/stop_gate_rerun.py\"", "timeout": 300}]
       }
     ],
     "SubagentStop": [

@@ -105,7 +105,7 @@ Stages (ids match `scripts/eos-status.sh`; register section 1 merges 2-3 and 5-6
 
 | # | Stage | Runs (skill / agent / script) | Entry | Exit commands (all exit 0) |
 |---|---|---|---|---|
-| 1 | requirements | `eos-init`; agent `requirements-analyst` (PRD goldfish) | run initialised | `prd_lint.py`; `verdict.py check --artifact PRD.md --require goldfish` |
+| 1 | requirements | `eos-init`; agent `prd-goldfish` (PRD goldfish) | run initialised | `prd_lint.py`; `verdict.py check --artifact PRD.md --require goldfish` |
 | 2 | design | `eos-spec` | 1 passed | `design-gate.sh --profile P --no-verdict` |
 | 3 | design review | `spec-review-loop.sh`; agents `design-goldfish`, `design-elephant` | 2 passed | `design-gate.sh --profile P` (lints plus `verdict.py check --require goldfish,elephant`) |
 | 4 | ADR | `eos-adr`; `design-goldfish` on the ADR; **human accept (`adr:<n>`)** | 3 passed | `adr_lint.py`; `approvals-check.py --scope adr:<n>` per accepted ADR |

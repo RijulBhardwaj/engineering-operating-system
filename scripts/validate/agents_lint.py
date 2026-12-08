@@ -6,9 +6,15 @@
   (policies/factory-thresholds.yaml, overridable by project.yaml thresholds) are exempt.
 - `--require-readonly NAMES` (comma separated): the agent must have frontmatter whose `tools` is
   a subset of Read, Grep, Glob and must not set `permissionMode: bypassPermissions`.
+- `--strict` (used by all.sh on this repo; no legacy exemption): every agent needs `description`
+  >= 40 chars with a trigger ("Use when ..."), pinned known `tools` without Agent/Task (agents never
+  spawn agents), `model` in haiku|sonnet|opus|inherit, and reviewer/verifier/auditor/goldfish agents
+  never get Write or Edit. Every stage in registry/factory-catalog.yaml names existing agents and
+  skills, and each external entry records its licence.
 """
 import json
 import pathlib
+import re
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
@@ -16,6 +22,53 @@ from _common import Report, load_thresholds, main, parser, rel  # noqa: E402
 from _md import frontmatter  # noqa: E402
 
 READONLY_TOOLS = {"Read", "Grep", "Glob"}
+KNOWN_TOOLS = {"Read", "Write", "Edit", "Glob", "Grep", "Bash", "WebFetch", "WebSearch", "NotebookEdit",
+               "TodoWrite", "Skill"}
+MODELS = {"haiku", "sonnet", "opus", "inherit"}
+TRIGGER = re.compile(r"(?i)use (it |this agent )?(when|at|for|after|before)|invoke when|when the user|dispatch(ed)? (when|for|at)")
+NO_WRITE = re.compile(r"review|verifier|auditor|gatekeeper|goldfish|elephant|modeler")
+
+
+def strict_checks(rep, where, name, fm):
+    desc = str(fm.get("description") or "")
+    if len(desc) < 40 or not TRIGGER.search(desc):
+        rep.finding("AGENT-TRIGGER", "error", where, 0, "description must be >= 40 chars and say when to use it ('Use when ...')")
+    tools = tool_list(fm.get("tools")) or []
+    if not tools:
+        rep.finding("AGENT-TOOLS", "error", where, 0, "tools missing (least privilege: list them)")
+    bases = {t.split("(")[0] for t in tools}
+    if bases & {"Agent", "Task"}:
+        rep.finding("AGENT-SPAWN", "error", where, 0, "tools include Agent/Task: agents never spawn agents")
+    for t in sorted(bases - KNOWN_TOOLS - {"Agent", "Task"}):
+        if not t.startswith("mcp__"):
+            rep.finding("AGENT-TOOLS", "error", where, 0, f"unknown tool {t!r}")
+    if NO_WRITE.search(name) and bases & {"Write", "Edit", "NotebookEdit"}:
+        rep.finding("AGENT-SELF-FIX", "error", where, 0, "reviewer agents must not have Write or Edit (no self-fixing)")
+    if str(fm.get("model")) not in MODELS:
+        rep.finding("AGENT-MODEL", "error", where, 0, f"model {fm.get('model')!r} not in {sorted(MODELS)}")
+
+
+def catalog_checks(rep, root, names):
+    cat = root / "registry" / "factory-catalog.yaml"
+    if not cat.is_file():
+        return
+    import yaml
+    data = yaml.safe_load(cat.read_text(encoding="utf-8")) or {}
+    skills = {d.name for d in (root / "skills").iterdir() if d.is_dir()} if (root / "skills").is_dir() else set()
+    for st in data.get("stages", []):
+        sid = f"catalog:{st.get('id', '?')}"
+        if not st.get("eos_agents"):
+            rep.finding("CATALOG-AGENTS", "error", sid, 0, "no eos_agents")
+        for ag in st.get("eos_agents") or []:
+            if ag not in names:
+                rep.finding("CATALOG-AGENTS", "error", sid, 0, f"agent {ag!r} does not exist")
+        for sk in st.get("eos_skills") or []:
+            if sk not in skills:
+                rep.finding("CATALOG-SKILLS", "error", sid, 0, f"skill {sk!r} does not exist")
+        for ext in st.get("external") or []:
+            if not isinstance(ext.get("licence_verified"), bool) or not ext.get("licence"):
+                rep.finding("CATALOG-LICENCE", "error", sid, 0, f"external {ext.get('name')!r} needs licence and licence_verified")
+        rep.ok()
 
 
 def tool_list(v):
@@ -46,10 +99,11 @@ def listed_agents(root, rep):
 def run():
     ap = parser("Lint .claude/agents/*.md.", project=True)
     ap.add_argument("--require-readonly", default="", help="comma separated agent names that must be read-only")
+    ap.add_argument("--strict", action="store_true", help="quality rules for every agent and the factory catalog")
     a = ap.parse_args()
     root = pathlib.Path(a.root).resolve()
     rep = Report("agents-lint")
-    legacy = set(load_thresholds(root).get("legacy_agents") or [])
+    legacy = set() if a.strict else set(load_thresholds(root).get("legacy_agents") or [])
     adir = root / ".claude" / "agents"
     files = sorted(adir.glob("*.md")) if adir.is_dir() else []
     listed = listed_agents(root, rep)
@@ -68,6 +122,11 @@ def run():
         if name in legacy and name not in required:
             rep.ok()
             continue
+        if a.strict and not fm:
+            rep.finding("AGENT-FRONTMATTER", "error", where, 0, "missing YAML frontmatter")
+            continue
+        if a.strict:
+            strict_checks(rep, where, name, fm)
         if fm:
             if fm.get("name") != name:
                 rep.finding("AGENT-NAME", "error", where, 0, f"frontmatter name {fm.get('name')!r} != file name {name!r}")
@@ -100,6 +159,8 @@ def run():
         for l in sorted(listed):
             if l.startswith(".claude/agents/") and not (root / l).is_file():
                 rep.finding("AGENT-LISTED-MISSING", "error", l, 0, "listed in plugin.json but file missing")
+    if a.strict:
+        catalog_checks(rep, root, seen)
     return rep.finish(a.json)
 
 

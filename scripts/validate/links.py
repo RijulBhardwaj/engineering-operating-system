@@ -14,7 +14,8 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from _common import Report, parser, rel  # noqa: E402
 
 SKIP_PARTS = {".git", "node_modules", ".venv", "__pycache__", "venv"}
-SKIP_PREFIXES = ("harness/skills/", "harness/video-generation/_eval/", "knowledge/", "tests/fixtures/",
+SKIP_PREFIXES = ("packaging/skill/",  # links resolve inside the built zip; tests/test_package.py checks them
+                 "harness/skills/", "harness/video-generation/_eval/", "knowledge/", "tests/fixtures/",
                  ".claude/checkpoints/")
 LINK = re.compile(r"!?\[[^\]]*\]\(\s*(<[^>]+>|[^)\s]+)(?:\s+\"[^\"]*\")?\s*\)")
 FENCE = re.compile(r"^\s*(```|~~~)")

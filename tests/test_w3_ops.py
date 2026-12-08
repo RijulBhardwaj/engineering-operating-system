@@ -1,6 +1,5 @@
 """Wave 3C: ship and ops skills name the real scripts and flags and keep human approval out of agent hands
 (G-008, G-051, G-055)."""
-import pathlib
 import re
 import sys
 

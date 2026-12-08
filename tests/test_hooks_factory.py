@@ -9,7 +9,7 @@ from conftest import PY, REPO, jsonl, run, script, write
 AUDIT = script("hooks/audit_event.py")
 GUARD = script("hooks/pretool_guard.py")
 CONFIG = script("hooks/config_change.py")
-STOP = script("hooks/stop_gate.py")
+STOP = script("hooks/stop_gate_rerun.py")
 SUBSTOP = script("hooks/subagent_stop.py")
 SCHEMA = json.loads((REPO / "schemas/audit-event.schema.json").read_text())
 

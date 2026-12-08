@@ -13,7 +13,7 @@
 # scope, valid while it is HEAD or an ancestor and only approval-flow files changed since (see approvals-check.py).
 # Placeholders: {root} {docs} {profile} {commit} {today} {base} {n}
 role_agents:               # verdict.py write maps a reviewer agent type to a role (INTERFACES section 5)
-  goldfish: [requirements-analyst, design-goldfish, code-goldfish, plan-goldfish]
+  goldfish: [prd-goldfish, design-goldfish, code-goldfish, plan-goldfish]
   elephant: [design-elephant]
   threat: [threat-modeler]
   sre: [sre-reviewer]
@@ -23,7 +23,7 @@ fix_lane:
 stages:
   - id: 1
     name: requirements
-    runs: ["skill:eos-init", "agent:requirements-analyst"]
+    runs: ["skill:eos-init", "agent:prd-goldfish"]
     entry: run initialised
     exit:
       - cmd: "validate/prd_lint.py --root {root} --docs {docs}"

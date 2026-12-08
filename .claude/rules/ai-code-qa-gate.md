@@ -15,7 +15,7 @@ Trivial fixes (typo, one-line change) don't need the full gate -- same exception
 
 Skip a layer and you create a blind spot -- static analysis alone misses logic errors, tests alone miss naming/duplication. Mutation testing (below) checks whether layer 2 is actually strong, not just present -- a green test suite with weak assertions is false confidence.
 
-## Tool stack (installed on this machine 2026-11-24, see registry/tools.yaml)
+## Tool stack (reference set, see registry/tools.yaml)
 
 | Layer | JS/TS | Python |
 |---|---|---|
@@ -28,7 +28,7 @@ Skip a layer and you create a blind spot -- static analysis alone misses logic e
 
 **Snyk Code deliberately not installed** -- account/paid-tier gated, violates the zero-budget default (policies/engineering-principles.md). Semgrep + Bandit + pip-audit/npm audit together cover the same ground for free; use those instead. If a project genuinely needs Snyk's specific coverage, that's a per-project ADR decision, not a default.
 
-Global installs: Python tools via the Windows Store Python at `AppData/Local/Microsoft/WindowsApps/python.exe -m pip install --user`, not whatever venv happens to be on PATH (this machine has the parked `12_Dimension_Harness` venv shadowing `python` -- always check `which python`/`sys.prefix` before a global pip install, or the tool lands in the wrong place). JS tools via `npm install -g`.
+Global installs: install Python tools with the interpreter you mean (`python3 -m pip install --user ...`), and check `which python` / `sys.prefix` first so an activated venv does not catch a global install. JS tools via `npm install -g`. Machine-specific notes belong in your own knowledge base, not here.
 
 ## Checklist (apply per change/PR)
 

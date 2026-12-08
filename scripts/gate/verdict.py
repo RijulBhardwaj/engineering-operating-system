@@ -31,13 +31,13 @@ import sys
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[0] / "validate"))
 sys.path.insert(0, str(HERE.parents[0] / "hooks"))
-from _artifact import sha256_bytes, sha256_file  # noqa: E402
+from _artifact import sha256_file  # noqa: E402
 from _common import (EXIT_FAIL, EXIT_OK, EXIT_USAGE, EXIT_CAP_ITER, Report, load_thresholds, parser,  # noqa: E402
                      rel)
 import audit_event  # noqa: E402
 
 ROLES = ("goldfish", "elephant", "threat", "sre")
-DEFAULT_ROLE_AGENTS = {"goldfish": ["requirements-analyst", "design-goldfish", "code-goldfish", "plan-goldfish"],
+DEFAULT_ROLE_AGENTS = {"goldfish": ["prd-goldfish", "design-goldfish", "code-goldfish", "plan-goldfish"],
                        "elephant": ["design-elephant"], "threat": ["threat-modeler"], "sre": ["sre-reviewer"]}
 FORBIDDEN = ("verdicts/", "build-log.md", ".claude/agent-memory/")  # matched as "/" + path segment
 

@@ -1,6 +1,5 @@
 """Helpers for the spec lint tests: copy the good fixture set and mutate one file."""
 import json
-import pathlib
 import shutil
 
 from conftest import REPO, run, script

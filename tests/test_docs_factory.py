@@ -180,7 +180,7 @@ def test_runner_subcommands_in_docs_exist():
 
 
 def test_goldfish_agents_named_are_read_only_files():
-    for agent in ("design-goldfish", "design-elephant", "code-goldfish", "plan-goldfish", "requirements-analyst",
+    for agent in ("design-goldfish", "design-elephant", "code-goldfish", "plan-goldfish", "prd-goldfish",
                   "threat-modeler", "sre-reviewer"):
         f = REPO / ".claude/agents" / f"{agent}.md"
         assert f.is_file(), agent

@@ -24,7 +24,7 @@ Every layer should print PASS or SKIP. `counts` is skipped here because it compa
 ## First run
 
 1. In the project, start with `/engineering-os:eos`. It reads `docs/eos/` and names the next skill. It changes nothing.
-2. Run `/engineering-os:eos-init "<what you want>"`. It reads the repository, asks at most a few batches of questions, writes `docs/eos/PRD.md` and `docs/eos/project.yaml`, lints the PRD, and dispatches the `requirements-analyst` reviewer.
+2. Run `/engineering-os:eos-init "<what you want>"`. It reads the repository, asks at most a few batches of questions, writes `docs/eos/PRD.md` and `docs/eos/project.yaml`, lints the PRD, and dispatches the `prd-goldfish` reviewer.
 3. Create the run record: `python3 $EOS/scripts/factory/run.py init` (add `--lane fix` for a bug fix or small change, `--profile lite|standard|strict` to override the derived profile). It exits 1 if a run already exists.
 4. Look at where you are: `python3 $EOS/scripts/factory/run.py status`. It prints the stage, its status, the next action from the stage table and any open escalations.
 5. Work the stage with the skill it names. When the stage is done, `run.py check` runs the exit commands without changing state, and `run.py advance` runs them again, requires zero open escalations, marks the stage passed and starts the next one. `advance` refuses and writes nothing if any command fails.

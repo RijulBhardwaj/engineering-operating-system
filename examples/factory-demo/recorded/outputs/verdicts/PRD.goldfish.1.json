@@ -2,9 +2,9 @@
   "artifact": "docs/eos/PRD.md",
   "artifact_sha256": "cb15474b673be8cdaaf38c1c3317c3873acc66078242479df09e3c0c5949c21f",
   "attestation": "audit",
-  "audit_ref": "3bbb1d8cc4cac74e7951dd698e6fd5c70e1c4262630d5f899f319330533ca112",
+  "audit_ref": "af59cdc3e35c586efc7a8c5cfb9419d4a7d1c3e1cde330cc1e123195428517a8",
   "author": "author-session-demo",
-  "created_at": "2026-12-08T03:52:17Z",
+  "created_at": "2026-12-08T04:29:33Z",
   "findings": [
     {
       "check_id": "REQ-R3",
@@ -22,8 +22,8 @@
     }
   ],
   "inputs": [],
-  "reply_sha256": "207b71e1d7b5be40f6cf2de59bf53afd95da7b3e20a6f91a18854e404ba5bf39",
-  "reviewer_agent": "requirements-analyst",
+  "reply_sha256": "5a57bb17685ee2b3c82de62ef71e93b4aaa832e9d30f79e2b11d95581da57f3c",
+  "reviewer_agent": "prd-goldfish",
   "reviewer_id": "agent-req-01",
   "reviewer_role": "goldfish",
   "round": 1,

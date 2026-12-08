@@ -19,7 +19,7 @@ def failed_ids(p):
 def test_repo_passes():
     p = offline()
     assert p.returncode == 0, p.out
-    assert "22/22 assertions hold" in p.out
+    assert "26/26 assertions hold" in p.out
 
 
 def test_json_and_only():

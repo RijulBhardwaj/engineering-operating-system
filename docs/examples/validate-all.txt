@@ -1,4 +1,3 @@
-$ scripts/validate/all.sh
 schemas           PASS
 skills-lint       PASS
 links             PASS
@@ -12,4 +11,3 @@ rulesets          PASS
 project-docs      SKIP
 ---
 validate-all: 10/11 layers passed (1 skipped as n/a)
-exit code: 0

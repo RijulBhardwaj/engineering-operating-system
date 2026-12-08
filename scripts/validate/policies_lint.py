@@ -6,7 +6,12 @@ Two layouts are accepted (see tests/test_policy_ids.py and tests/test_policies_s
   B  a Rules table whose first cell is the ID
 Checks: each policy has Scope and Rules sections and at least one rule ID; IDs are unique across
 policies and their prefix is stable inside one file; every ID cited in scripts/{gate,hooks,factory,
-release}/** is defined by some policy.
+release}/** is defined by some policy. README.md and DIGEST.md are indexes, not policies: they skip the
+rule checks.
+Portability checks (`--portability`, run by all.sh): the core policy set exists; a policy is 15-150 lines and DIGEST.md at most 80;
+the repo README has a '## Prerequisites' heading; and no shipped generic file (policies/, skills/,
+hooks/, .claude/agents/, scripts/hooks/, packaging/) contains an owner- or machine-specific string.
+LICENSE, plugin.json `author` and owner records outside these folders are exempt by design.
 """
 import pathlib
 import re
@@ -19,6 +24,44 @@ ID_DEF = re.compile(r"^\s*(?:[-*]\s+\*\*|\|\s*)([A-Z]+(?:-[A-Z]+)*-R\d+)(?:\*\*|
 ID_ANY = re.compile(r"(?<![\w-])[A-Z]+(?:-[A-Z]+)*-R\d+(?![\w-])")
 CITE_DIRS = ("gate", "hooks", "factory", "release")
 CITE_EXT = (".py", ".sh", ".yaml", ".yml", ".json")
+INDEXES = {"README.md", "DIGEST.md"}
+REQUIRED = [
+    "README.md", "DIGEST.md", "model-routing.md", "context-budget.md", "delivery-loops.md",
+    "definition-of-done.md", "human-approval-points.md", "ai-code-tagging.md", "data-handling-policy.md",
+    "agent-orchestration.md", "agent-permissions.md", "security-policy.md", "testing-policy.md",
+    "dependency-policy.md", "documentation-policy.md", "commit-policy.md", "branch-protection.md",
+    "data-retention.md", "skill-installation-policy.md", "requirements-policy.md", "design-review-policy.md",
+    "secure-sdlc-policy.md", "incident-policy.md", "progressive-delivery.md",
+]
+FORBIDDEN = re.compile(r"(?i)rijul|DESKTOP-8569|SMNLT-161|12_Dimension|C:\\\\|AppData[\\/]|instagram|reddit\.com|r/vibecoding|per explicit user instruction")
+SHIPPED = ["policies", "skills", "hooks", ".claude/agents", "scripts/hooks", "packaging"]
+
+
+def portability(rep, root):
+    pol = root / "policies"
+    for name in REQUIRED:
+        f = pol / name
+        if not f.is_file():
+            rep.finding("POL-MISSING", "error", f"policies/{name}", 0, "required policy missing")
+    for f in sorted(pol.glob("*.md")):
+        n = len(f.read_text(encoding="utf-8").splitlines())
+        cap = 80 if f.name == "DIGEST.md" else 150
+        if n < 15 or n > cap:
+            rep.finding("POL-LENGTH", "error", rel(f, root), 0, f"{n} lines (allowed 15-{cap})")
+    readme = root / "README.md"
+    if not readme.is_file() or not re.search(r"(?m)^## Prerequisites\b", readme.read_text(encoding="utf-8")):
+        rep.finding("POL-README", "error", "README.md", 0, "missing '## Prerequisites' section")
+    for d in SHIPPED:
+        base = root / d
+        if not base.exists():
+            continue
+        for f in sorted(p for p in base.rglob("*") if p.is_file() and p.suffix in {".md", ".json", ".py", ".sh", ".yaml", ".yml"}):
+            if f.name == "policies_lint.py" or "__pycache__" in f.parts:
+                continue
+            for i, line in enumerate(f.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
+                m = FORBIDDEN.search(line)
+                if m:
+                    rep.finding("POL-OWNER-TEXT", "error", rel(f, root), i, f"owner/machine-specific text {m.group(0)!r} in a shipped generic file")
 
 
 def sections(text):
@@ -35,11 +78,12 @@ def sections(text):
 
 def run():
     ap = parser("Lint policies/*.md (rule IDs, sections, cited IDs).", project=True)
+    ap.add_argument("--portability", action="store_true", help="also check the core set, lengths, README and owner text (plugin repo)")
     a = ap.parse_args()
     root = pathlib.Path(a.root).resolve()
     rep = Report("policies-lint")
     pdir = root / "policies"
-    files = sorted(pdir.glob("*.md")) if pdir.is_dir() else []
+    files = sorted(f for f in pdir.glob("*.md") if f.name not in INDEXES) if pdir.is_dir() else []
     if not files:
         rep.error("policies", "no policies/*.md found")
         return rep.finish(a.json)
@@ -81,6 +125,8 @@ def run():
                                     f"cites unknown policy rule {cid}")
                     else:
                         rep.ok()
+    if a.portability:
+        portability(rep, root)
     return rep.finish(a.json)
 
 

@@ -1,4 +1,5 @@
 {
+  "description": "engineering-os: stage status on start; guard high-risk Bash; block finishing an EOS build on a missing, failing or stale QA gate. All hooks fail open.",
   "hooks": {
     "SessionStart": [
       {
@@ -6,8 +7,31 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash -c 'S=\"${CLAUDE_PLUGIN_ROOT}/scripts/eos-status.sh\"; if [ -f \"$S\" ] && [ -d \"${CLAUDE_PROJECT_DIR:-.}/docs/eos\" ]; then bash \"$S\" \"${CLAUDE_PROJECT_DIR:-.}\" 2>/dev/null || true; fi; exit 0'",
+            "command": "bash -c 'S=\"${CLAUDE_PLUGIN_ROOT}/scripts/eos-status.sh\"; if [ -f \"$S\" ] && [ -d \"${CLAUDE_PROJECT_DIR:-.}/docs/eos\" ]; then bash \"$S\" \"${CLAUDE_PROJECT_DIR:-.}\" 2>/dev/null || true; D=\"${CLAUDE_PLUGIN_ROOT}/policies/DIGEST.md\"; [ -f \"$D\" ] && cat \"$D\"; fi; exit 0'",
             "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/scripts/hooks/run-py.sh\" \"${CLAUDE_PLUGIN_ROOT}/scripts/hooks/guard_bash.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/scripts/hooks/run-py.sh\" \"${CLAUDE_PLUGIN_ROOT}/scripts/hooks/stop_gate.py\"",
+            "timeout": 30
           }
         ]
       }

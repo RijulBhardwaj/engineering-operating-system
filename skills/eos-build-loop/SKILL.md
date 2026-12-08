@@ -33,7 +33,7 @@ allowed-tools: Read Write Edit Glob Grep Bash Agent
 
 | Exit | Meaning | Action |
 |---|---|---|
-| 0 | gate passed | write `build-log.md`, mark `passes`, proceed to `/engineering-os:eos-review` |
+| 0 | gate passed | run `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/validate/trace_tests.py" --root .` (every `REQ-n` reaches a task and a test file); write `build-log.md` now (until it exists, `eos-status` shows stage 7 passed but stage 6 still open), mark `passes`, proceed to `/engineering-os:eos-review` |
 | 1 | gate failed, cap not reached | fix the code and call the loop again |
 | 10 | iteration cap | escalate (below), stop |
 | 11 | same failure fingerprint twice | one materially different approach is allowed once; a second 11 on the task is `repeat_failure`: escalate |
@@ -58,3 +58,8 @@ Never keep looping past a cap. Without `--run-id`, or when the loop did not open
 ## Stop conditions
 
 Exit 10 to 15; a missing precondition; a needed change outside the task's `files[]`; a secret found in the diff (stop and report, do not commit).
+
+## Agents and policies
+
+- Dispatch (plugin agents, as `engineering-os:<name>`): task-planner (stage 5), implementer or a stack specialist (backend-engineer, frontend-engineer, data-engineer, ai-ml-engineer) per task, test-engineer, debugger on a failure whose cause is not obvious (`/engineering-os:eos-debug`), test-runner to run and summarise. Test-first per task: `/engineering-os:eos-test-design` decides what to test, `/engineering-os:eos-tdd` runs the red-green cycle. Only this main session dispatches.
+- Policies that apply, in `${CLAUDE_PLUGIN_ROOT}/policies/`: `delivery-loops` (build/fix cap 5), `testing-policy`, `flaky-test-policy`, `ai-code-tagging`, `model-routing`.

@@ -1,0 +1,543 @@
+# Factory catalog: stage to skills, agents and companions. Edit by hand; docs/CATALOG.md mirrors it.
+version: 1
+last_reviewed: '2026-12-08'
+stages:
+- id: requirements
+  stage: '1'
+  title: Requirements
+  eos_skills:
+  - eos-init
+  eos_agents:
+  - requirements-analyst
+  - prd-goldfish
+  external:
+  - name: brainstorming
+    kind: skill
+    repo: obra/superpowers
+    licence: MIT
+    licence_verified: true
+    install: /plugin install superpowers@claude-plugins-official
+    why: Turns a vague idea into questions and a design before any code.
+  - name: /speckit.clarify
+    kind: command
+    repo: github/spec-kit
+    licence: MIT
+    licence_verified: true
+    install: see repo README
+    why: Surfaces underspecified areas in a requirement.
+  - name: BMAD analyst and PM roles
+    kind: agent
+    repo: bmad-code-org/BMAD-METHOD
+    licence: MIT
+    licence_verified: true
+    install: see repo README (BMAD is a trademark of BMad Code, LLC)
+    why: Role prompts for requirements and product framing.
+  - name: Kiro specs (EARS requirements)
+    kind: skill
+    repo: kiro.dev (docs)
+    licence: docs, n/a
+    licence_verified: false
+    install: n/a (concept only)
+    why: 'Concept: EARS-style requirements in requirements.md.'
+- id: specification
+  stage: '2'
+  title: Specification
+  eos_skills:
+  - eos-spec
+  eos_agents:
+  - spec-writer
+  external:
+  - name: /speckit.specify
+    kind: command
+    repo: github/spec-kit
+    licence: MIT
+    licence_verified: true
+    install: see repo README
+    why: Writes a feature spec from a plain description.
+  - name: /speckit.constitution
+    kind: command
+    repo: github/spec-kit
+    licence: MIT
+    licence_verified: true
+    install: see repo README
+    why: Records project principles the spec must respect.
+  - name: Kiro specs (requirements/design/tasks)
+    kind: skill
+    repo: kiro.dev (docs)
+    licence: docs, n/a
+    licence_verified: false
+    install: n/a (concept only)
+    why: 'Concept: three-file spec layout.'
+- id: plan-review
+  stage: '3'
+  title: Plan review
+  eos_skills:
+  - eos-spec
+  eos_agents:
+  - design-goldfish
+  - design-elephant
+  - plan-goldfish
+  external:
+  - name: /speckit.analyze
+    kind: command
+    repo: github/spec-kit
+    licence: MIT
+    licence_verified: true
+    install: see repo README
+    why: Cross-checks spec, plan and tasks for gaps.
+  - name: architect-reviewer
+    kind: agent
+    repo: VoltAgent/awesome-claude-code-subagents
+    licence: MIT
+    licence_verified: true
+    install: 'see repo README (upstream: agents not audited, review before use)'
+    why: Independent review of a design before build.
+  - name: writing-plans
+    kind: skill
+    repo: obra/superpowers
+    licence: MIT
+    licence_verified: true
+    install: /plugin install superpowers@claude-plugins-official
+    why: Checks a plan is concrete enough to execute.
+- id: architecture
+  stage: '4'
+  title: Architecture and ADR
+  eos_skills:
+  - eos-adr
+  eos_agents:
+  - software-architect
+  external:
+  - name: architect-reviewer
+    kind: agent
+    repo: VoltAgent/awesome-claude-code-subagents
+    licence: MIT
+    licence_verified: true
+    install: 'see repo README (upstream: agents not audited, review before use)'
+    why: Reviews architecture choices and trade-offs.
+  - name: /speckit.plan
+    kind: command
+    repo: github/spec-kit
+    licence: MIT
+    licence_verified: true
+    install: see repo README
+    why: Produces a technical plan from a spec.
+  - name: BMAD architect role
+    kind: agent
+    repo: bmad-code-org/BMAD-METHOD
+    licence: MIT
+    licence_verified: true
+    install: see repo README (BMAD is a trademark of BMad Code, LLC)
+    why: Architect role prompt and design workflow.
+- id: task-planning
+  stage: '5'
+  title: Task planning
+  eos_skills:
+  - eos-build-loop
+  eos_agents:
+  - task-planner
+  - plan-goldfish
+  external:
+  - name: writing-plans
+    kind: skill
+    repo: obra/superpowers
+    licence: MIT
+    licence_verified: true
+    install: /plugin install superpowers@claude-plugins-official
+    why: Breaks work into small, verifiable steps.
+  - name: /speckit.tasks
+    kind: command
+    repo: github/spec-kit
+    licence: MIT
+    licence_verified: true
+    install: see repo README
+    why: Generates an ordered task list from a plan.
+  - name: executing-plans
+    kind: skill
+    repo: obra/superpowers
+    licence: MIT
+    licence_verified: true
+    install: /plugin install superpowers@claude-plugins-official
+    why: Runs a written plan step by step with checkpoints.
+- id: implementation
+  stage: '6'
+  title: Implementation
+  eos_skills:
+  - eos-build-loop
+  - eos-tdd
+  - eos-refactor
+  eos_agents:
+  - implementer
+  - backend-engineer
+  - frontend-engineer
+  - data-engineer
+  - ai-ml-engineer
+  external:
+  - name: subagent-driven-development
+    kind: skill
+    repo: obra/superpowers
+    licence: MIT
+    licence_verified: true
+    install: /plugin install superpowers@claude-plugins-official
+    why: One fresh subagent per task with review between.
+  - name: /speckit.implement
+    kind: command
+    repo: github/spec-kit
+    licence: MIT
+    licence_verified: true
+    install: see repo README
+    why: Executes the task list.
+  - name: using-git-worktrees
+    kind: skill
+    repo: obra/superpowers
+    licence: MIT
+    licence_verified: true
+    install: /plugin install superpowers@claude-plugins-official
+    why: Isolated worktrees for parallel branches.
+  - name: wshobson agents and plugins
+    kind: plugin
+    repo: wshobson/agents
+    licence: MIT
+    licence_verified: true
+    install: see repo README
+    why: Large set of language and domain agents.
+- id: testing
+  stage: 6-7
+  title: Testing
+  eos_skills:
+  - eos-tdd
+  - eos-build-loop
+  - eos-test-design
+  eos_agents:
+  - test-engineer
+  - qa-engineer
+  - test-runner
+  external:
+  - name: test-driven-development
+    kind: skill
+    repo: obra/superpowers
+    licence: MIT
+    licence_verified: true
+    install: /plugin install superpowers@claude-plugins-official
+    why: Enforces red, green, refactor.
+  - name: test-automator
+    kind: agent
+    repo: VoltAgent/awesome-claude-code-subagents
+    licence: MIT
+    licence_verified: true
+    install: 'see repo README (upstream: agents not audited, review before use)'
+    why: Builds automated test suites.
+  - name: qa-expert
+    kind: agent
+    repo: VoltAgent/awesome-claude-code-subagents
+    licence: MIT
+    licence_verified: true
+    install: 'see repo README (upstream: agents not audited, review before use)'
+    why: Test planning and quality strategy.
+  - name: /speckit.checklist
+    kind: command
+    repo: github/spec-kit
+    licence: MIT
+    licence_verified: true
+    install: see repo README
+    why: Quality checklist for requirements.
+- id: debugging
+  stage: 6-7
+  title: Debugging
+  eos_skills:
+  - eos-debug
+  eos_agents:
+  - debugger
+  external:
+  - name: systematic-debugging
+    kind: skill
+    repo: obra/superpowers
+    licence: MIT
+    licence_verified: true
+    install: /plugin install superpowers@claude-plugins-official
+    why: Root-cause process before any fix.
+  - name: debugger
+    kind: agent
+    repo: VoltAgent/awesome-claude-code-subagents
+    licence: MIT
+    licence_verified: true
+    install: 'see repo README (upstream: agents not audited, review before use)'
+    why: Agent persona for isolating failures.
+- id: qa-gate
+  stage: '7'
+  title: QA gate
+  eos_skills:
+  - eos-build-loop
+  - eos-verify
+  - eos-validate
+  eos_agents:
+  - test-runner
+  - quality-gatekeeper
+  external:
+  - name: verification-before-completion
+    kind: skill
+    repo: obra/superpowers
+    licence: MIT
+    licence_verified: true
+    install: /plugin install superpowers@claude-plugins-official
+    why: No done claim without fresh evidence.
+  - name: static-analysis
+    kind: skill
+    repo: trailofbits/skills
+    licence: CC-BY-SA-4.0
+    licence_verified: true
+    install: /plugin marketplace add trailofbits/skills, then /plugin menu
+    why: Static analysis workflows (reference only).
+  - name: /speckit.checklist
+    kind: command
+    repo: github/spec-kit
+    licence: MIT
+    licence_verified: true
+    install: see repo README
+    why: Checks requirement quality before sign-off.
+- id: code-review
+  stage: '8'
+  title: Code review
+  eos_skills:
+  - eos-review
+  eos_agents:
+  - code-reviewer
+  - adversarial-verifier
+  - code-goldfish
+  external:
+  - name: requesting-code-review
+    kind: skill
+    repo: obra/superpowers
+    licence: MIT
+    licence_verified: true
+    install: /plugin install superpowers@claude-plugins-official
+    why: Structured request for review of a change.
+  - name: receiving-code-review
+    kind: skill
+    repo: obra/superpowers
+    licence: MIT
+    licence_verified: true
+    install: /plugin install superpowers@claude-plugins-official
+    why: Handles review feedback with verification.
+  - name: code-review
+    kind: plugin
+    repo: anthropics/claude-plugins-official
+    licence: unverified (per plugin)
+    licence_verified: false
+    install: /plugin menu
+    why: Official review plugin.
+  - name: code-reviewer
+    kind: agent
+    repo: VoltAgent/awesome-claude-code-subagents
+    licence: MIT
+    licence_verified: true
+    install: 'see repo README (upstream: agents not audited, review before use)'
+    why: Agent persona for diff review.
+- id: security
+  stage: 8-9
+  title: Security
+  eos_skills:
+  - eos-review
+  - eos-validate
+  - eos-threat-model
+  eos_agents:
+  - security-engineer
+  - adversarial-verifier
+  - threat-modeler
+  external:
+  - name: differential-review
+    kind: skill
+    repo: trailofbits/skills
+    licence: CC-BY-SA-4.0
+    licence_verified: true
+    install: /plugin marketplace add trailofbits/skills, then /plugin menu
+    why: Security-focused review of changes (reference only).
+  - name: insecure-defaults
+    kind: skill
+    repo: trailofbits/skills
+    licence: CC-BY-SA-4.0
+    licence_verified: true
+    install: /plugin marketplace add trailofbits/skills, then /plugin menu
+    why: Finds unsafe default configuration (reference only).
+  - name: security-auditor
+    kind: agent
+    repo: VoltAgent/awesome-claude-code-subagents
+    licence: MIT
+    licence_verified: true
+    install: 'see repo README (upstream: agents not audited, review before use)'
+    why: Agent persona for security audit.
+  - name: security-scanning
+    kind: plugin
+    repo: wshobson/agents
+    licence: MIT
+    licence_verified: true
+    install: see repo README
+    why: Security scanning plugin in the collection.
+- id: performance
+  stage: '9'
+  title: Performance
+  eos_skills:
+  - eos-validate
+  eos_agents:
+  - performance-engineer
+  external:
+  - name: performance-engineer
+    kind: agent
+    repo: VoltAgent/awesome-claude-code-subagents
+    licence: MIT
+    licence_verified: true
+    install: 'see repo README (upstream: agents not audited, review before use)'
+    why: Agent persona for profiling and tuning.
+  - name: wshobson agents and plugins
+    kind: plugin
+    repo: wshobson/agents
+    licence: MIT
+    licence_verified: true
+    install: see repo README
+    why: Performance-related agents in the collection.
+- id: supply-chain
+  stage: '9'
+  title: Supply chain
+  eos_skills:
+  - eos-validate
+  eos_agents:
+  - dependency-auditor
+  external:
+  - name: supply-chain-risk-auditor
+    kind: skill
+    repo: trailofbits/skills
+    licence: CC-BY-SA-4.0
+    licence_verified: true
+    install: /plugin marketplace add trailofbits/skills, then /plugin menu
+    why: Dependency risk review (reference only).
+  - name: semgrep-rule-creator
+    kind: skill
+    repo: trailofbits/skills
+    licence: CC-BY-SA-4.0
+    licence_verified: true
+    install: /plugin marketplace add trailofbits/skills, then /plugin menu
+    why: Custom Semgrep rules (reference only).
+- id: documentation
+  stage: '10'
+  title: Documentation
+  eos_skills:
+  - eos-ship
+  eos_agents:
+  - technical-writer
+  external:
+  - name: docx
+    kind: skill
+    repo: anthropics/skills
+    licence: see repo (document skills may be source-available, not open source)
+    licence_verified: false
+    install: see repo README
+    why: Word document output.
+  - name: pdf
+    kind: skill
+    repo: anthropics/skills
+    licence: see repo (document skills may be source-available, not open source)
+    licence_verified: false
+    install: see repo README
+    why: PDF output.
+  - name: pptx
+    kind: skill
+    repo: anthropics/skills
+    licence: see repo (document skills may be source-available, not open source)
+    licence_verified: false
+    install: see repo README
+    why: Slide deck output.
+- id: release
+  stage: '10'
+  title: Release
+  eos_skills:
+  - eos-ship
+  - eos-approve
+  eos_agents:
+  - release-manager
+  - devops-engineer
+  - cloud-engineer
+  external:
+  - name: finishing-a-development-branch
+    kind: skill
+    repo: obra/superpowers
+    licence: MIT
+    licence_verified: true
+    install: /plugin install superpowers@claude-plugins-official
+    why: Merge, PR or discard options at branch end.
+  - name: commit-commands
+    kind: plugin
+    repo: anthropics/claude-plugins-official
+    licence: unverified (per plugin)
+    licence_verified: false
+    install: /plugin menu
+    why: Commit and PR helper commands.
+  - name: pr-review-toolkit
+    kind: plugin
+    repo: anthropics/claude-plugins-official
+    licence: unverified (per plugin)
+    licence_verified: false
+    install: /plugin menu
+    why: PR review helpers.
+- id: operations
+  stage: '11'
+  title: Operations
+  eos_skills:
+  - eos-ship
+  - eos-incident
+  eos_agents:
+  - sre-engineer
+  - failure-recovery
+  - sre-reviewer
+  external:
+  - name: wshobson agents and plugins
+    kind: plugin
+    repo: wshobson/agents
+    licence: MIT
+    licence_verified: true
+    install: see repo README
+    why: Infra, incident and observability agents.
+- id: retrospective
+  stage: '12'
+  title: Retrospective
+  eos_skills:
+  - eos-ship
+  eos_agents:
+  - retro-facilitator
+  external:
+  - name: BMAD epic retrospectives
+    kind: agent
+    repo: bmad-code-org/BMAD-METHOD
+    licence: MIT
+    licence_verified: true
+    install: see repo README (BMAD is a trademark of BMad Code, LLC)
+    why: Retrospective workflow after each epic.
+- id: orchestration
+  stage: any
+  title: Orchestration
+  eos_skills:
+  - eos
+  eos_agents:
+  - engineering-lead
+  - codebase-explorer
+  - audit-evidence
+  external:
+  - name: dispatching-parallel-agents
+    kind: skill
+    repo: obra/superpowers
+    licence: MIT
+    licence_verified: true
+    install: /plugin install superpowers@claude-plugins-official
+    why: Runs independent tasks in parallel.
+  - name: agent-organizer
+    kind: agent
+    repo: VoltAgent/awesome-claude-code-subagents
+    licence: MIT
+    licence_verified: true
+    install: 'see repo README (upstream: agents not audited, review before use)'
+    why: Coordinates multi-agent work.
+  - name: skill-creator
+    kind: plugin
+    repo: anthropics/claude-plugins-official
+    licence: unverified (per plugin)
+    licence_verified: false
+    install: /plugin menu
+    why: Helps author new skills.

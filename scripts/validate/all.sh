@@ -91,8 +91,8 @@ run_layer() {
     counts) "$PY" "$HERE/counts.py" --root "$ROOT" --check;;
     vendored) "$PY" "$HERE/vendored.py" --root "$ROOT";;
     shell) shell_layer;;
-    agents-lint) na "$ROOT/.claude/agents" && "$PY" "$HERE/agents_lint.py" --root "$ROOT";;
-    policies-lint) na "$ROOT/policies" && "$PY" "$HERE/policies_lint.py" --root "$ROOT";;
+    agents-lint) na "$ROOT/.claude/agents" && "$PY" "$HERE/agents_lint.py" --root "$ROOT" --strict;;
+    policies-lint) na "$ROOT/policies" && "$PY" "$HERE/policies_lint.py" --root "$ROOT" --portability;;
     permissions-lint)
       if compgen -G "$ROOT/.claude/settings*.json" >/dev/null || compgen -G "$ROOT/hooks/*.json" >/dev/null; then
         "$PY" "$HERE/permissions_lint.py" --root "$ROOT"; else echo "n/a: no permission configs"; return 3; fi;;

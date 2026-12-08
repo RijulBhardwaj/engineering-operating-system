@@ -9,6 +9,9 @@
 #
 # Stacks detected: python (pyproject.toml/setup.py/requirements.txt/*.py tests), node (package.json),
 # shell (*.sh files). Python lint = ruff if installed, else compileall (syntax only); tests = pytest.
+# Dependency audit (62-sca) = osv-scanner, pip-audit or npm audit; SAST (61-sast) = semgrep with a LOCAL config (.semgrep.yml, .semgrep/ or
+# EOS_SEMGREP_CONFIG; --metrics=off), else bandit for Python. Report fields: overall (passed|failed),
+# complete (false when any step was skipped), skipped (names).
 # Secret scan = gitleaks if installed, else a built-in regex scan. Set EOS_PYTHON to pick the interpreter.
 # Plug-in steps: scripts/gate/steps.d/NN-<layer>.sh, then <project>/<gate.steps_dir> (default .eos/steps.d;
 # add-only, a name equal to a plugin step exits 2). Config: gate: block of docs/eos/project.yaml.
@@ -81,6 +84,21 @@ run() {
 }
 skip() { record "$1" skipped "" "" "$2"; }
 
+# run_net NAME CMD... -> like run, for tools that need the network (dependency audits): capped at
+# EOS_NET_TIMEOUT seconds (default 120); a timeout or a network error is "skipped" with the reason,
+# never "passed" and never a false "failed".
+run_net() {
+  local name="$1"; shift
+  local out="$STEPS/run.out" rc t="${EOS_NET_TIMEOUT:-120}"
+  if command -v timeout >/dev/null 2>&1; then (cd "$DIR" && timeout "$t" "$@") >"$out" 2>&1; rc=$?
+  else (cd "$DIR" && "$@") >"$out" 2>&1; rc=$?; fi
+  if [ "$rc" -eq 0 ]; then record "$name" passed 0 "$out"
+  elif [ "$rc" -eq 124 ]; then record "$name" skipped "" "$out" "timed out after ${t}s"
+  elif grep -Eqi 'ConnectionError|Max retries exceeded|ENOTFOUND|EAI_AGAIN|getaddrinfo|Name or service not known|Temporary failure in name resolution|Network is unreachable|network request .* failed|ECONNREFUSED|ETIMEDOUT' "$out"; then
+    record "$name" skipped "" "$out" "network unavailable"
+  else record "$name" failed "$rc" "$out"; fi
+}
+
 HAS_PY=0; HAS_NODE=0; HAS_SH=0
 { [ -f "$DIR/pyproject.toml" ] || [ -f "$DIR/setup.py" ] || [ -f "$DIR/requirements.txt" ] \
   || [ -n "$(find "$DIR" -maxdepth 3 -name '*.py' -not -path '*/node_modules/*' -not -path '*/.venv/*' -print -quit)" ]; } && HAS_PY=1
@@ -124,6 +142,8 @@ if [ $HAS_SH = 1 ]; then
     run "shell lint (shellcheck)" shellcheck $SHFILES
   else skip "shell lint (shellcheck)" "shellcheck not installed"; fi
 fi
+
+# Dependency audit (SCA) and SAST run as plug-in steps 62-sca and 61-sast (scripts/gate/_tools.py).
 
 # --- secret scan ---
 LAYER=secrets
@@ -193,6 +213,8 @@ for l in ${REQUIRED//,/ }; do
 done
 
 OVERALL=passed; [ "$FAILED" = 1 ] && OVERALL=failed
-STEPS_DIR="$STEPS" CFG="$CFG" BASE="$BASE" REQUIRED="$REQUIRED" UNMET="$UNMET" DIR="$DIR" STACKS="$STACKS" STARTED="$STARTED" OVERALL="$OVERALL" "$PY" "$PLUGIN/scripts/gate/_gate.py" report "$STEPS" "$REPORT"
-echo "== gate: $OVERALL (report: $REPORT)"
+# Same fingerprint the Stop hook compares against, so a later source edit marks this report stale.
+FP="$("$PY" "$(dirname "${BASH_SOURCE[0]}")/../hooks/stop_gate.py" --fingerprint "$DIR" 2>/dev/null || true)"
+FP="$FP" STEPS_DIR="$STEPS" CFG="$CFG" BASE="$BASE" REQUIRED="$REQUIRED" UNMET="$UNMET" DIR="$DIR" STACKS="$STACKS" STARTED="$STARTED" OVERALL="$OVERALL" "$PY" "$PLUGIN/scripts/gate/_gate.py" report "$STEPS" "$REPORT"
+echo "== gate: $OVERALL (report: $REPORT)$(grep -q '"complete": false' "$REPORT" 2>/dev/null && echo '; INCOMPLETE: some checks skipped, see "skipped"')"
 [ "$FAILED" = 0 ]

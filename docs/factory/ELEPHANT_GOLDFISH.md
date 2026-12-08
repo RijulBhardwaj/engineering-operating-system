@@ -19,7 +19,7 @@ R-B section 6 and failure mode F12 record that agent self-assessment is unreliab
 
 | Property | Mechanism | Where |
 |---|---|---|
-| Read-only reviewers | Agent frontmatter `tools: Read, Grep, Glob`; `agents_lint.py --require-readonly` fails if a reviewer lists an edit or shell tool | `.claude/agents/design-goldfish.md`, `design-elephant.md`, `code-goldfish.md`, `plan-goldfish.md`, `requirements-analyst.md`; AGENT-PERM-R7 |
+| Read-only reviewers | Agent frontmatter `tools: Read, Grep, Glob`; `agents_lint.py --require-readonly` fails if a reviewer lists an edit or shell tool | `.claude/agents/design-goldfish.md`, `design-elephant.md`, `code-goldfish.md`, `plan-goldfish.md`, `prd-goldfish.md`; AGENT-PERM-R7 |
 | Fresh each round | The skill dispatches a new Agent call every round; an elephant keeps only its memory file | `skills/eos-spec/SKILL.md`, `eos-init`, `eos-adr`, `eos-review` |
 | Goldfish input | One artifact path and one rubric path; no author summary, no context files (`verdict.py write` refuses `--context` for goldfish) | skill text, `verdict.py` |
 | Elephant input | Artifact, rubric, and only these hashed context classes: `PRD.md`, `docs/eos/adr/ADR-*.md` with `Status: Accepted`, `docs/eos/glossary.md`. Verdicts, `build-log.md` and agent memory are refused as inputs (exit 2) | `verdict.py write --context` |
@@ -40,7 +40,7 @@ From the agent files and [R-D](../research/R-D-delivery-ops.md) per-stage lists.
 
 | Stage | Goldfish (artifact only) | Elephant (project context) |
 |---|---|---|
-| 1 requirements | Untestable acceptance criteria, undefined terms, hidden assumptions (`requirements-analyst`) | Not scheduled by the stage table |
+| 1 requirements | Untestable acceptance criteria, undefined terms, hidden assumptions (`prd-goldfish`) | Not scheduled by the stage table |
 | 3 design | Problem statement, real alternatives, rationale follows drivers, honest consequences, diagram labels, failure modes, jargon, name consistency (`design-goldfish` default checks G-PROBLEM to G-CONSISTENCY) | Contradiction with an Accepted ADR, rebuilt existing components, boundary violations, data model against migrations, cumulative complexity, security continuity (`design-elephant` default checks E-ADR to E-SECURITY) |
 | 4 adr | Options, drivers, consequences of one ADR | Consistency with earlier ADRs, when stage 3 ran it |
 | 7 gate (retro-time question) | Does a diff of workflows or gate scripts reduce what is enforced (R-D stage 7) | Has any required check been removed, renamed or made non-blocking since the last release (R-D stage 7) |

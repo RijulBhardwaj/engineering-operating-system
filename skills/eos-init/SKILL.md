@@ -47,15 +47,16 @@ Turn an idea into a PRD plus a project profile. Works in any repo; it needs no p
    risk_tier: low
    ui: none
    team: solo-agent
+   enforce_gate: true   # Stop hook blocks finishing on a missing, failing or stale QA gate; false = warn only
    ```
 9. Lint: `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/validate/prd_lint.py --root . --prd docs/eos/PRD.md`. Fix every error and re-run until exit 0. Also run `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/validate/nfr_lint.py --root . --file docs/eos/PRD.md` and fix its errors. Do not start a model review of a PRD that fails a lint.
-10. Fresh review: dispatch the `requirements-analyst` agent (read-only) with only the path `docs/eos/PRD.md`. Pass nothing from this conversation. Pipe its reply, unedited, to the verdict writer:
+10. Fresh review: dispatch the `prd-goldfish` agent (read-only) with only the path `docs/eos/PRD.md`. Pass nothing from this conversation. Pipe its reply, unedited, to the verdict writer:
     ```
     python3 ${CLAUDE_PLUGIN_ROOT}/scripts/gate/verdict.py write --artifact docs/eos/PRD.md --role goldfish --rubric ${CLAUDE_PLUGIN_ROOT}/policies/requirements-policy.md <<'REPLY'
     <the reply, verbatim>
     REPLY
     ```
-    Then `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/gate/verdict.py check --artifact docs/eos/PRD.md --require goldfish`. On `REVISE` or `REJECTED`, fix the findings, re-run step 9, and dispatch a new `requirements-analyst`. After 3 non-approved rounds `verdict.py check` exits 10: stop and tell the user; do not reword and resubmit.
+    Then `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/gate/verdict.py check --artifact docs/eos/PRD.md --require goldfish`. On `REVISE` or `REJECTED`, fix the findings, re-run step 9, and dispatch a new `prd-goldfish`. After 3 non-approved rounds `verdict.py check` exits 10: stop and tell the user; do not reword and resubmit.
 11. Show the user the PRD summary and ask for explicit approval or edits. Requirements are not final on silence. If the user edits the PRD, repeat steps 9 and 10 (the verdict is bound to the file hash).
 12. Next step: `/engineering-os:eos-spec`. Its first stage gate is `bash ${CLAUDE_PLUGIN_ROOT}/scripts/gate/design-gate.sh --no-verdict --root . --docs docs/eos`, which re-runs `prd_lint.py` together with the design checks.
 
@@ -70,3 +71,8 @@ Turn an idea into a PRD plus a project profile. Works in any repo; it needs no p
 
 - Optional owner-specific registry (`projects/project-registry.yaml` in the EOS repo itself) is not required. Use it only if the project lives in that repo.
 - Optional audit trail: if `${CLAUDE_PLUGIN_ROOT}/scripts/hooks/audit-event.sh` exists, run it with `--help` and record a `stage_complete` event. Skip silently if absent.
+
+## Agents and policies
+
+- Dispatch (plugin agents, as `engineering-os:<name>`): requirements-analyst (discovery and EARS requirements, writes the PRD draft), prd-goldfish (cold PRD review), codebase-explorer (read the repo before asking). Only this main session dispatches; agents never spawn agents.
+- Policies that apply, in `${CLAUDE_PLUGIN_ROOT}/policies/`: `requirements-policy`, `definition-of-done`, `data-handling-policy`.

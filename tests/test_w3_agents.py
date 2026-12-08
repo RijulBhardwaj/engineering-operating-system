@@ -10,7 +10,7 @@ sys.path.insert(0, str(REPO / "scripts" / "validate"))
 from _md import frontmatter  # noqa: E402
 
 REVIEWERS = ["design-goldfish", "design-elephant", "code-goldfish", "plan-goldfish",
-             "requirements-analyst", "threat-modeler", "sre-reviewer"]
+             "prd-goldfish", "threat-modeler", "sre-reviewer"]
 WRITE_TOOLS = {"Write", "Edit", "MultiEdit", "NotebookEdit", "Bash"}
 SECTIONS = ["## Role", "## Inputs", "## Rubric", "## Output format", "## Restrictions"]
 

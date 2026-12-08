@@ -10,13 +10,13 @@ Placeholders in commands: `{root}` project root, `{docs}` `docs/eos`, `{profile}
 - **Caps.** Defaults come from [`policies/factory-thresholds.yaml`](../../policies/factory-thresholds.yaml): `review_max_rounds` 3, `loop_max_iterations` 5, `max_seconds` 3600, `max_cost_usd` 5. All values are proposals. Policy: [`policies/budget-and-cost-policy.md`](../../policies/budget-and-cost-policy.md) (BUDGET-R1, BUDGET-R2).
 - **Escalation.** A breached cap or repeated failure runs `escalate.py --stage N --reason R --detail T`; reasons are loop_cap, repeat_failure, no_progress, wall_clock, cost, oscillation, review_rounds, manual. An open escalation blocks `advance` and the ship check until a human runs `escalate.py resolve --id ESC-n`.
 - **Fix lane.** Stages 1 to 4 are skipped; stage 4 stays when `features.json` has a task with `needs_adr: true`. Stages 9, 11 and 12 are optional and recorded `skipped_by_lane` with a reason.
-- **Reviewer roles.** Goldfish reviewers (requirements-analyst, design-goldfish, code-goldfish, plan-goldfish) see one artifact and no author reasoning. The elephant (design-elephant) sees project context: PRD, ADRs, prior reviews. Verdicts are written by `gate/verdict.py write` and bound to the artifact hash. Run both where a stage lists both; the allocation is judgement from [R-A](../../docs/research/R-A-discovery-design.md) stage E.
+- **Reviewer roles.** Goldfish reviewers (prd-goldfish, design-goldfish, code-goldfish, plan-goldfish) see one artifact and no author reasoning. The elephant (design-elephant) sees project context: PRD, ADRs, prior reviews. Verdicts are written by `gate/verdict.py write` and bound to the artifact hash. Run both where a stage lists both; the allocation is judgement from [R-A](../../docs/research/R-A-discovery-design.md) stage E.
 - **Evidence as files.** Fabricated "tests pass" claims are a named failure mode ([R-C](../../docs/research/R-C-security-governance.md) section 5); every exit is a script exit code or a file, not a statement.
 
 ## Stage 1: requirements
 
 - **Purpose.** Turn the idea into a testable PRD with traceable requirement IDs and acceptance criteria.
-- **Runs.** Skill `eos-init`, agent `requirements-analyst` (goldfish).
+- **Runs.** Skill `eos-init`, agent `prd-goldfish` (goldfish).
 - **Entry.** Run initialised (`run.py init`).
 - **Exit.**
   ```

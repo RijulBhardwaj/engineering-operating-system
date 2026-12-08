@@ -14,7 +14,8 @@ Applies to `main` on every repo bootstrapped from this system.
 - **BRANCH-R4** No force-push to `main`. No bypass, including admin bypass, unless the repo has no collaborators and the action is reversible.
 - **BRANCH-R5** Changes to gate scripts, workflows and policies need a `gate-change` approval record bound to the diff, and `.github/workflows` is covered by CODEOWNERS where a second owner exists.
 - **BRANCH-R6** A required check is never removed, renamed or made `continue-on-error` in the same change that it would have blocked.
-- **BRANCH-R7** Private repos on the free GitHub plan cannot use branch protection (the API returns 403). For those, this policy is followed by hand and CI still runs on every PR.
+- **BRANCH-R7** Apply the ruleset with `gh api repos/:owner/:repo/branches/main/protection` and record the applied ruleset and any gaps in the project's docs.
+- **BRANCH-R8** Private repos on the free GitHub plan cannot use branch protection (the API returns 403). For those, this policy is followed by hand and CI still runs on every PR.
 
 ## Enforcement
 
@@ -27,9 +28,10 @@ Applies to `main` on every repo bootstrapped from this system.
 | BRANCH-R5 | Gate integrity step | `scripts/gate/steps.d/10-gate-integrity.sh` | implemented |
 | BRANCH-R5 | CODEOWNERS | `.github/CODEOWNERS` | implemented |
 | BRANCH-R6 | Workflow lint | `scripts/gate/workflow-lint.sh` | implemented |
+| BRANCH-R1, R4 | PreToolUse hook, on by default: denies force-push; asks before push to main and before merge | `scripts/hooks/guard_bash.py` | existing |
 | BRANCH-R3 | Review passes | `.claude/rules/release-review-passes.md` | existing |
 
-Required checks are not yet applied on this repo as of 2026-11-27 (`FINAL_IMPLEMENTATION_REPORT.md`, OS-02); until the ruleset lands, BRANCH-R1, R2 and R4 are followed by hand.
+BRANCH-R7 and R8 are followed by hand. Required checks are not yet applied on this repo as of 2026-11-27 (`FINAL_IMPLEMENTATION_REPORT.md`, OS-02); until the ruleset lands, BRANCH-R1, R2 and R4 are followed by hand.
 
 ## Rationale
 

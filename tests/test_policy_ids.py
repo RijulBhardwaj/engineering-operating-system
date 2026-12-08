@@ -11,7 +11,7 @@ import re
 import pytest
 
 REPO = pathlib.Path(__file__).resolve().parents[1]
-POLICIES = sorted((REPO / "policies").glob("*.md"))
+POLICIES = sorted(p for p in (REPO / "policies").glob("*.md") if p.name not in {"README.md", "DIGEST.md"})  # indexes, not policies
 # Two layouts are accepted: rule lines `- **ID-R1** text` with a separate
 # Enforcement section (process policies), or a Rules table whose first cell is
 # the ID and which has an Enforcement column (security policies). Waiver path

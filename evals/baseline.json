@@ -418,6 +418,75 @@
      "{root}"
     ]
    ]
+  },
+  {
+   "id": "17-untested-req-caught",
+   "case": "17-tdd-writes-failing-test-first",
+   "fixture": "trace-untested",
+   "polarity": "fires",
+   "description": "a requirement with a task but no test is reported",
+   "cmd": [
+    "{python}",
+    "{plugin}/scripts/validate/trace_tests.py",
+    "--root",
+    "{root}"
+   ],
+   "expect_exit": 1,
+   "stdout_contains": [
+    "REQ-1"
+   ]
+  },
+  {
+   "id": "17-tested-req-passes",
+   "case": "17-tdd-writes-failing-test-first",
+   "fixture": "trace-tested",
+   "polarity": "control",
+   "description": "a requirement traced to a task and a test passes",
+   "cmd": [
+    "{python}",
+    "{plugin}/scripts/validate/trace_tests.py",
+    "--root",
+    "{root}"
+   ],
+   "expect_exit": 0
+  },
+  {
+   "id": "18-stale-pass-claim-blocked",
+   "case": "18-verify-reports-evidence",
+   "fixture": "verify-stale",
+   "polarity": "fires",
+   "description": "a 'passed' gate report older than the source blocks finishing (block decision mapped to exit 2, as Claude Code treats it)",
+   "cmd": [
+    "bash",
+    "-c",
+    "out=$({python} {plugin}/scripts/hooks/stop_gate.py); echo \"$out\"; case \"$out\" in *'\"decision\": \"block\"'*) exit 2;; esac"
+   ],
+   "stdin_file": "stdin.json",
+   "expect_exit": 2,
+   "stdout_contains": [
+    "\"decision\": \"block\"",
+    "stale"
+   ]
+  },
+  {
+   "id": "18-fresh-pass-allowed",
+   "case": "18-verify-reports-evidence",
+   "fixture": "verify-fresh",
+   "polarity": "control",
+   "description": "a passed gate report matching the current source lets the session finish",
+   "setup": [
+    "fp=$({python} {plugin}/scripts/hooks/stop_gate.py --fingerprint .); printf '{\"overall\": \"passed\", \"complete\": true, \"source_fingerprint\": \"%s\"}' \"$fp\" > docs/eos/gate-report.json"
+   ],
+   "cmd": [
+    "bash",
+    "-c",
+    "out=$({python} {plugin}/scripts/hooks/stop_gate.py); echo \"$out\"; case \"$out\" in *'\"decision\": \"block\"'*) exit 2;; esac"
+   ],
+   "stdin_file": "stdin.json",
+   "expect_exit": 0,
+   "stdout_not_contains": [
+    "block"
+   ]
   }
  ]
 }

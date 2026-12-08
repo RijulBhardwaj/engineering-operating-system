@@ -47,6 +47,14 @@ Run `bash "${CLAUDE_PLUGIN_ROOT}/scripts/release/ship-check.sh" --root . --commi
 
 Exit 3 from any tool is a skipped check, which is a failure here, not a pass. Also confirm by reading, since the script does not: no CONFIRMED CRITICAL or HIGH finding is open in `docs/eos/review-findings.md` (verdict `SHIP` or `SHIP-WITH-CONDITIONS`, every condition closed or accepted by the user), an `Accepted` ADR exists, `docs/eos/validation.md` has the stage 9 results, the working tree is clean and the branch is not the default branch.
 
+Three more lines, checked here because `ship-check.sh` does not:
+
+| Line | Command | Fails on |
+|---|---|---|
+| gate freshness | `docs/eos/gate-report.json` `source_fingerprint` equals `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/hooks/stop_gate.py" --fingerprint .` (print both) | the code changed after the gate ran |
+| skipped checks | if the report has `"complete": false`, every name in `skipped` appears with a reason under `## Accepted skipped checks` in `ship-report.md`, accepted by the user | an unaccepted skipped check |
+| code trace | `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/validate/trace_tests.py" --root .` | a `REQ-n` with no task or no test file |
+
 Print the table with PASS or FAIL and the evidence. If any line fails: name the skill that fixes it and STOP. No PR is opened, and nothing is merged or deployed, while a line fails. The approval line fails until the human has approved (step 3); that is the expected first result.
 
 ## Step 3: human approval, then deploy
@@ -73,3 +81,8 @@ An open escalation (`docs/eos/escalations.jsonl`, last line per id not resolved)
 ## Stop conditions
 
 Any readiness failure or skipped check; no human ship approval; an open escalation; missing user confirmation for deploy; verify failure; a secret in the diff.
+
+## Agents and policies
+
+- Dispatch (plugin agents, as `engineering-os:<name>`): release-manager (readiness and PR), devops-engineer or cloud-engineer (deploy), sre-engineer (monitoring, rollback, postmortem), sre-reviewer (cold review of the rollout and rollback plan), technical-writer (SETUP_AND_RUN), retro-facilitator (retro). Only this main session dispatches.
+- Policies that apply, in `${CLAUDE_PLUGIN_ROOT}/policies/`: `human-approval-points`, `progressive-delivery`, `incident-policy`, `definition-of-done`, `documentation-policy`.

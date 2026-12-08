@@ -6,7 +6,7 @@ Index of the workflow pages. The factory pipeline is defined by [`scripts/factor
 
 | # | Stage | Runs | Exit check | Detail |
 |---|---|---|---|---|
-| 1 | requirements | eos-init, requirements-analyst | prd_lint.py, verdict.py check | [stage 1](factory-stages/README.md#stage-1-requirements) |
+| 1 | requirements | eos-init, prd-goldfish | prd_lint.py, verdict.py check | [stage 1](factory-stages/README.md#stage-1-requirements) |
 | 2 | design | eos-spec | design-gate.sh --no-verdict | [stage 2](factory-stages/README.md#stage-2-design) |
 | 3 | design review | spec-review-loop.sh, design-goldfish, design-elephant | design-gate.sh | [stage 3](factory-stages/README.md#stage-3-design-review) |
 | 4 | adr | eos-adr, design-goldfish, human accept | adr_lint.py, approvals-check.py per ADR | [stage 4](factory-stages/README.md#stage-4-adr) |

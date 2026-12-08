@@ -1,6 +1,5 @@
 import json
 
-import pytest
 
 from conftest import run, script
 from spec_helpers import GOOD, lint, fails, project

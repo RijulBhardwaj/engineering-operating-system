@@ -199,8 +199,14 @@ def types():
 
 
 def sast():
+    cfg = os.environ.get("EOS_SEMGREP_CONFIG") or next((c for c in (".semgrep.yml", ".semgrep") if (ROOT / c).exists()), "")
+    if cfg and have("semgrep"):
+        # Local rules only: no registry download, no metrics.
+        p = sh(["semgrep", "scan", "--config", cfg, "--metrics=off", "--error", "--quiet"])
+        print((p.stdout + p.stderr)[-2000:])
+        out("passed" if p.returncode == 0 else "failed", f"semgrep, config {cfg}")
     if not has_py_files():
-        out("skipped", "no python files; no other SAST tool supported")
+        out("skipped", "no local semgrep config with semgrep installed, and no python files for bandit")
     if not have("bandit"):
         out("skipped", "bandit not installed")
     p = sh(["bandit", "-r", ".", "-q", "-f", "json", "-x", "./.venv,./node_modules,./tests,./test"])
@@ -260,8 +266,20 @@ def sca():
                 out("failed", f"could not parse pip-audit output for {rq}: {msg.strip()[-120:]}")
             for dep in (d.get("dependencies", d) if isinstance(d, dict) else d):
                 vulns += [(dep["name"], v["id"]) for v in dep.get("vulns", [])]
+    if not ran and "package-lock.json" in locks and have("npm"):
+        ran = True
+        p = sh(["npm", "audit", "--json", "--audit-level=high"], timeout=300)
+        try:
+            for name, v in (json.loads(p.stdout).get("vulnerabilities") or {}).items():
+                if v.get("severity") in ("high", "critical"):
+                    vulns += [(name, f"npm-{v.get('severity')}")]
+        except ValueError:
+            msg = (p.stderr or p.stdout)[-300:]
+            if re.search(r"connection|resolve|network|timed? ?out|proxy|ssl|ENOTFOUND|EAI_AGAIN", msg, re.IGNORECASE):
+                out("skipped", "npm registry unreachable (offline); SCA not performed")
+            out("failed", f"could not parse npm audit output: {msg.strip()[-120:]}")
     if not ran:
-        out("skipped", "no SCA tool installed (osv-scanner, pip-audit) for the files present")
+        out("skipped", "no SCA tool installed (osv-scanner, pip-audit, npm) for the files present")
     waived = waived_ids()
     live = [(n, i) for n, i in vulns if i not in waived]
     for n, i in live[:10]:
