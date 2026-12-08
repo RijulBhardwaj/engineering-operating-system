@@ -144,3 +144,15 @@ def test_qa_gate_mutmut_windows_note_fixed():
     text = (REPO / ".claude/rules/ai-code-qa-gate.md").read_text(encoding="utf-8")
     assert "needs WSL" not in text and "won't run natively" not in text
     assert "mutmut" in text
+
+
+def test_no_planned_label_for_an_existing_enforcement_path():
+    """An Enforcement row marked planned must point at a path that does not exist yet."""
+    import re
+    stale = []
+    for f in sorted((REPO / "policies").glob("*.md")):
+        for ln in f.read_text(encoding="utf-8").splitlines():
+            m = re.match(r"^\|.*`([^`]+)`[^|]*\| (?:existing, edit )?planned \(", ln)
+            if m and (REPO / m.group(1)).exists():
+                stale.append(f"{f.name}: {m.group(1)}")
+    assert not stale, stale

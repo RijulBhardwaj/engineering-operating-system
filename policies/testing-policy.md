@@ -1,6 +1,6 @@
 # Testing policy
 
-Policy ID prefix: `TEST`. Status: active, partly planned. Version 2. Day-to-day guidance stays in `.claude/rules/testing.md`.
+Policy ID prefix: `TEST`. Status: active. Version 2. Day-to-day guidance stays in `.claude/rules/testing.md`.
 
 ## Scope
 
@@ -26,13 +26,13 @@ Applies to every change that adds or alters behaviour, human or agent authored. 
 
 | Rule | Mechanism | Path | Status |
 |---|---|---|---|
-| TEST-R1 | Requirement to test trace | `scripts/validate/trace.py` | planned (G-021) |
-| TEST-R2 | Red-green gate step | `scripts/gate/steps.d/40-red-green.sh` | planned (G-015) |
-| TEST-R3 | Guard tests | `scripts/gate/guard-tests.sh` | planned (G-013) |
-| TEST-R4 | Guard tests (skip and xfail scan) | `scripts/gate/guard-tests.sh` | planned (G-013) |
-| TEST-R5 | Mutation gate step | `scripts/gate/steps.d/50-mutation.sh` | planned (G-016) |
-| TEST-R6 | Flake gate step | `scripts/gate/steps.d/41-flake.sh` | planned (G-015) |
-| TEST-R1..R7 | Test design guidance | `skills/eos-test-design/SKILL.md` | planned (G-059) |
+| TEST-R1 | Requirement to test trace | `scripts/validate/trace.py` | implemented |
+| TEST-R2 | Red-green gate step | `scripts/gate/steps.d/40-red-green.sh` | implemented |
+| TEST-R3 | Guard tests | `scripts/gate/guard-tests.sh` | implemented |
+| TEST-R4 | Guard tests (skip and xfail scan) | `scripts/gate/guard-tests.sh` | implemented |
+| TEST-R5 | Mutation gate step | `scripts/gate/steps.d/50-mutation.sh` | implemented |
+| TEST-R6 | Flake gate step | `scripts/gate/steps.d/41-flake.sh` | implemented |
+| TEST-R1..R7 | Test design guidance | `skills/eos-test-design/SKILL.md` | implemented |
 | TEST-R10, R11, R13 | Gate runs lint, type check, tests, dependency audit, SAST and secret scan; the report records `complete` and `skipped` | `scripts/gate/run.sh` | existing |
 | TEST-R11 | Stop hook, on by default: blocks finishing when `docs/eos/gate-report.json` is missing, failing or stale | `scripts/hooks/stop_gate.py` | existing |
 | TEST-R3, R5 | QA gate rules | `.claude/rules/ai-code-qa-gate.md` | existing |

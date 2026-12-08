@@ -20,11 +20,11 @@ Applies to the NFR table in the PRD and to `docs/eos/slo.md` for any service wit
 
 | Rule | Mechanism | Path | Status |
 |---|---|---|---|
-| NFR-R1, R2, R3, R5, R6 | NFR and SLO lint | `scripts/validate/nfr_lint.py` | planned (G-024) |
-| NFR-R4 | Trace extended to NFR IDs | `scripts/validate/trace.py` | planned (G-021) |
-| NFR-R1, R5, R6, R7 | SLO template and PRD template | `templates/observability/slo-template.md` | planned (G-056) |
-| NFR-R1 | PRD NFR table | `templates/PRD/prd-template.md` | existing, edit planned (G-044) |
-| NFR-R1..R6 | Standard profile design gate | `scripts/gate/design-gate.sh` | planned (G-037) |
+| NFR-R1, R2, R3, R5, R6 | NFR and SLO lint | `scripts/validate/nfr_lint.py` | implemented |
+| NFR-R4 | Trace extended to NFR IDs | `scripts/validate/trace.py` | implemented |
+| NFR-R1, R5, R6, R7 | SLO template and PRD template | `templates/observability/slo-template.md` | implemented |
+| NFR-R1 | PRD NFR table | `templates/PRD/prd-template.md` | implemented |
+| NFR-R1..R6 | Standard profile design gate | `scripts/gate/design-gate.sh` | implemented |
 
 The `lite` profile skips the NFR lint (INTERFACES section 8 profiles); `standard` and `strict` run it.
 

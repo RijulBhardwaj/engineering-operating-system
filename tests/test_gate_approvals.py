@@ -135,3 +135,28 @@ def test_gate_integrity_sees_workflow_and_eos_changes(tmp_path):
     r = init_repo(tmp_path / "g", {"a.txt": "1\n"})
     write(r / ".github/workflows/ci.yml", "on: push\n")
     assert step("10-gate-integrity.sh", r, base="HEAD").returncode == 1
+
+
+def test_check_approved_survives_approvals_commit_but_not_code_change(repo):
+    from gate_helpers import git
+    approve(repo)
+    assert check(repo, "ship", "approved").returncode == 0  # approvals.jsonl still uncommitted
+    commit(repo, "approvals")  # commits approvals.jsonl; HEAD moves past the approved sha
+    assert git(repo, "rev-parse", "HEAD") != jsonl(repo / "docs/eos/security/approvals.jsonl")[0]["commit"]
+    assert check(repo, "ship", "approved").returncode == 0
+    write(repo / "docs/eos/retro.md", "later doc\n")
+    assert check(repo, "ship", "approved").returncode == 0  # later stage documents do not void it
+    write(repo / "app.py", "x = 2\n")
+    commit(repo, "code after approval")
+    p = check(repo, "ship", "approved")
+    assert p.returncode == 1 and "app.py" in p.out
+
+
+def test_check_approved_fails_closed(repo, tmp_path):
+    assert check(repo, "ship", "approved").returncode == 1  # no approvals file
+    approve(repo)
+    write(repo / "docs/eos/ship-report.md", "edited\n")
+    assert check(repo, "ship", "approved").returncode == 1  # STALE artifact
+    nogit = tmp_path / "nogit"
+    write(nogit / "docs/eos/security/approvals.jsonl", json.dumps({"scope": "ship", "commit": "a" * 40, "what": "x"}) + "\n")
+    assert check(nogit, "ship", "approved").returncode == 1

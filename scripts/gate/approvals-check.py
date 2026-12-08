@@ -7,9 +7,17 @@ Passes when docs/eos/security/approvals.jsonl holds a record with that scope who
 match either way) and whose artifact still hashes to artifact_sha256 (when the file exists). Scope `ship`
 also fails while any escalation in docs/eos/escalations.jsonl is open (the last line per id wins).
 Exit 0 pass, 1 fail, 2 usage.
+
+`--commit approved` (used by stages 4 and 10 of scripts/factory/stages.yaml) lets approvals.jsonl be committed
+after the approval was written, which moves HEAD. It takes the commit from the newest record for the scope and
+passes only when that commit is HEAD or an ancestor of HEAD and nothing other than files the runner or the
+approval flow write (approvals.jsonl, run-state.json, escalations.jsonl, gate-report.json, observability/**)
+or documents under the docs dir (the approved artifact itself stays hash-checked) differs between that commit and the working tree. The artifact hash check still applies. Fails closed when
+--root is not a git repository.
 """
 import json
 import pathlib
+import subprocess
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "validate"))
@@ -37,6 +45,33 @@ def open_escalations(docs):
     return sorted(i for i, s in last.items() if s != "resolved")
 
 
+def _git(root, *args):
+    p = subprocess.run(["git", "-C", str(root), *args], capture_output=True, text=True)
+    return p.returncode, p.stdout
+
+
+def approved_commit_problem(root, docs, sha):
+    """None when `sha` is HEAD or an ancestor of HEAD and only approval-flow files changed since; else a reason."""
+    if _git(root, "rev-parse", "--verify", "-q", "HEAD")[0] != 0:
+        return "no git commit in --root to compare with"
+    if _git(root, "rev-parse", "--verify", "-q", sha + "^{commit}")[0] != 0:
+        return f"approved commit {sha[:12]} is not in this repository"
+    if _git(root, "merge-base", "--is-ancestor", sha, "HEAD")[0] != 0:
+        return f"approved commit {sha[:12]} is not an ancestor of HEAD"
+    names = set(_git(root, "diff", "--name-only", "-z", sha)[1].split("\0"))
+    names |= set(_git(root, "ls-files", "-z", "-o", "--exclude-standard")[1].split("\0"))
+    allowed = {"run-state.json", "escalations.jsonl", "gate-report.json", "approvals.jsonl"}
+    try:
+        dd = pathlib.Path(docs).resolve().relative_to(pathlib.Path(root).resolve()).as_posix() + "/"
+    except ValueError:
+        dd = "\0"
+    extra = sorted(n for n in names if n and pathlib.PurePosixPath(n).name not in allowed
+                   and pathlib.PurePosixPath(n).parts[0] != "observability" and not n.startswith(dd))
+    if extra:
+        return f"files changed since approved commit {sha[:12]}: {', '.join(extra[:5])}"
+    return None
+
+
 def main():
     p = parser("Check an approval record.", project=True)
     p.add_argument("--scope", required=True)
@@ -53,9 +88,16 @@ def main():
     if not cands:
         rep.error(str(ap), f"no approval record for scope {a.scope}")
     else:
-        ok = [r for r in cands if r.get("commit") and (r["commit"].startswith(a.commit) or a.commit.startswith(r["commit"]))]
-        if not ok:
-            rep.error(str(ap), f"approval for scope {a.scope} is bound to {cands[-1].get('commit', '?')[:12]}, not {a.commit[:12]}")
+        want = a.commit
+        problem = None
+        if want == "approved":
+            want = cands[-1].get("commit") or "?"
+            problem = approved_commit_problem(root, docs, want) if want != "?" else "latest approval has no commit"
+        ok = [r for r in cands if r.get("commit") and (r["commit"].startswith(want) or want.startswith(r["commit"]))]
+        if problem:
+            rep.error(str(ap), f"approval for scope {a.scope}: {problem}")
+        elif not ok:
+            rep.error(str(ap), f"approval for scope {a.scope} is bound to {cands[-1].get('commit', '?')[:12]}, not {want[:12]}")
         else:
             r = ok[-1]
             f = root / r.get("what", "")

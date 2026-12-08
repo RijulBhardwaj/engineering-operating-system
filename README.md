@@ -133,6 +133,14 @@ flowchart TB
 
 Full stage tables, interfaces and loop-backs: [`workflows/end-to-end-development/`](workflows/end-to-end-development/README.md), [`docs/factory/INTERFACES.md`](docs/factory/INTERFACES.md) and [`docs/STAGES.md`](docs/STAGES.md) (comparison with Spec Kit, superpowers, Kiro, Trail of Bits and Anthropic's plugins). Only a typo, a one-line fix or a mechanical rename skips the pipeline.
 
+## Elephant and goldfish reviewers
+
+A goldfish gets one artifact and a rubric and nothing else: no history, no author summary. An elephant also sees the project record: the PRD, accepted ADRs and a memory file. The goldfish answers whether the artifact is correct on its face; the elephant answers whether it is consistent with what was already decided. Both are read-only agents, and the verdict is a file written by `verdict.py write`, which computes the hashes itself. Editing the artifact afterwards makes the verdict `STALE`. Details, what each reviewer catches and where the pattern stops working: [`docs/factory/ELEPHANT_GOLDFISH.md`](docs/factory/ELEPHANT_GOLDFISH.md).
+
+## Profiles
+
+The profile comes from `project.yaml`: `strict` if `risk_tier: high`; `lite` if `size: small` and `risk_tier: low`; otherwise `standard`. Profiles scale how deep the design gate and QA gate go and never remove a stage. Which projects should use which tier is a decision for the team. See [`docs/factory/FACTORY.md`](docs/factory/FACTORY.md) (Profiles) and `profiles:` in [`policies/factory-thresholds.yaml`](policies/factory-thresholds.yaml); the thresholds are proposals, not sourced standards.
+
 ## Enforcement
 
 Skills are prompts; hooks and scripts are what enforce things. Details and limits: [`hooks/README.md`](hooks/README.md). All hooks fail open.
@@ -165,6 +173,42 @@ Skills are prompts; hooks and scripts are what enforce things. Details and limit
 | `65-sbom` | CycloneDX SBOM via `syft` |
 
 Related scripts: `scripts/release/` (`bump-check.sh`, `flag-audit.sh`, `ship-check.sh`), `scripts/metrics/` (`dora.py`, `factory.py`), `scripts/loops/` (`spec-review-loop.sh`, `build-fix-loop.sh`), `scripts/validate/trace.py` and `trace_tests.py` (REQ -> task -> test).
+
+## Worked example
+
+[`examples/factory-demo/`](examples/factory-demo/README.md) walks the sample app through all 12 stages with `run.py walk --dry-run`. Reviewer replies and documents are recorded inputs, so no model is called; the checks, hashes, verdict files, approvals and gate are real script runs. The outputs below are copied from [`examples/factory-demo/recorded/outputs/`](examples/factory-demo/recorded/outputs/):
+
+```text
+$ python3 scripts/factory/run.py walk --walk examples/factory-demo/walk.json --dry-run --keep
+run-<id> initialised, stage 1
+stage 1 passed; stage 2 in progress
+...
+stage 11 passed; stage 12 in progress
+stage 12 passed; run complete
+walk passed at stage 12 (passed); result: <workdir>/walk-result.json
+
+$ bash scripts/release/ship-check.sh --root <workdir> --commit approved
+PASS ship-check: 11 item(s) checked
+(exit 0)
+
+$ verdict.py list --artifact docs/eos/design.md
+goldfish	1	APPROVED	docs/eos/verdicts/design.goldfish.1.json
+elephant	1	APPROVED	docs/eos/verdicts/design.elephant.1.json
+```
+
+`--commit approved` takes the commit from the newest approval record. It stays valid after `approvals.jsonl` is committed, and fails if source, test or config files changed since the approval or the approved artifact was edited.
+
+The build/fix loop on the sample app ([`docs/examples/loop-run.txt`](docs/examples/loop-run.txt), excerpt): the gate fails on the seeded bug, a scripted patch is applied, the gate passes on iteration 2. The full gate report is [`docs/examples/gate-report.json`](docs/examples/gate-report.json).
+
+```text
+== build-fix-loop: iteration 1/5: python3 -m pytest -q
+E       assert 3 == 2.5
+1 failed, 4 passed in 0.02s
+== applying fix-cmd
+== build-fix-loop: iteration 2/5: python3 -m pytest -q
+5 passed in 0.01s
+== PASS on iteration 2
+```
 
 ## Agents
 
@@ -232,13 +276,24 @@ Run the tests with `python3 -m pip install -r tests/requirements.txt` then `pyth
 | [`packaging/skill/`](packaging/skill/SKILL.md) | Entry point of the standalone skill zip |
 | [`workflows/`](workflows/), [`harness/`](harness/) | Stage docs; harness modules with honest status per module |
 
-## Limitations
+## Verified, not run, and limits
 
-- Skills are prompts. Claude can still skip a step; the hooks, scripts, validators and CI enforce things mechanically. Default hooks are a seatbelt, not a sandbox: they fail open.
-- Reviewers, goldfish and verifier are the same model family, so a shared blind spot can pass all of them. Human sign-off on consequential changes stays with you.
+Verified offline (bash, python3, git and fixtures; no network, no model): the behaviour of every factory script on constructed inputs, covered by `python3 -m pytest -q tests` and `bash scripts/validate/all.sh`; the eval fixtures (`python3 scripts/evals/offline.py`); the recorded 12-stage demo walk; skill, agent and policy files as files (frontmatter, references, read-only reviewer tools).
+
+Not run:
+
+- No live Claude Code session has driven the skills end to end, so whether a model follows them is unverified. Skills are prompts and can be skipped; the scripts, validators and CI are what enforce things.
+- `claude plugin eval` has not been run, so there are no eval pass rates. The eval cases are authored; only their mechanical fixtures run offline.
+- Reviewer judgement quality is unmeasured. Reviewers share a model family, so a shared blind spot can pass all of them. Human sign-off on consequential changes stays with you.
+- Hook behaviour inside Claude Code (payload field names, Stop and SubagentStop semantics) was not verified; verdict attestation falls back to `self-asserted` without the audit event.
+- Third-party tool steps (gitleaks, mutation testing, SBOM, OSV) are tested for skip behaviour and assumed output formats only. No real application has shipped through the pipeline; the sample app exercises the loop and gate.
+
 - Mutation testing, type checks, SBOM and other gate steps skip when their tool is absent, and the report then says it is incomplete. Performance budgets and live UI walkthroughs are procedures, not automated.
-- No real application has shipped through the pipeline yet, and an LLM-driven session using every skill and hook end to end has not been run. Hook behaviour inside Claude Code is partly unverified; see [`hooks/README.md`](hooks/README.md).
 - Declared gaps and unbuilt items: [`FINAL_IMPLEMENTATION_REPORT.md`](FINAL_IMPLEMENTATION_REPORT.md), [`docs/factory/GAP_REGISTER.md`](docs/factory/GAP_REGISTER.md) and [`ROADMAP.md`](ROADMAP.md).
+
+Full list: [`docs/factory/LIMITATIONS.md`](docs/factory/LIMITATIONS.md). Threats to the factory itself: [`docs/factory/THREAT_MODEL.md`](docs/factory/THREAT_MODEL.md).
+
+Further reading: [factory overview](docs/factory/FACTORY.md), [operating runbook](docs/factory/OPERATING.md), [elephant and goldfish](docs/factory/ELEPHANT_GOLDFISH.md), [stage contracts](workflows/factory-stages/README.md), [evals](evals/README.md), [ADRs](docs/architecture/decisions/README.md).
 
 ## Maintainer notes
 

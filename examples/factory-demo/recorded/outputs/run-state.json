@@ -1,0 +1,230 @@
+{
+  "caps": {
+    "max_cost_usd": 5,
+    "max_iterations": 5,
+    "max_rounds": 3,
+    "max_seconds": 3600
+  },
+  "commit": "7405b7f9dc54f5d54d6df73912e6c7538522e1b5",
+  "history": [
+    {
+      "at": "2026-12-08T04:29:33Z",
+      "from": null,
+      "reason": "init lane=feature profile=standard",
+      "to": 1
+    },
+    {
+      "at": "2026-12-08T04:29:34Z",
+      "from": 1,
+      "reason": "advance",
+      "to": 2
+    },
+    {
+      "at": "2026-12-08T04:29:34Z",
+      "from": 2,
+      "reason": "advance",
+      "to": 3
+    },
+    {
+      "at": "2026-12-08T04:29:34Z",
+      "from": 3,
+      "reason": "advance",
+      "to": 4
+    },
+    {
+      "at": "2026-12-08T04:29:34Z",
+      "from": 4,
+      "reason": "advance",
+      "to": 5
+    },
+    {
+      "at": "2026-12-08T04:29:35Z",
+      "from": 5,
+      "reason": "advance",
+      "to": 6
+    },
+    {
+      "at": "2026-12-08T04:29:36Z",
+      "from": 6,
+      "reason": "advance",
+      "to": 7
+    },
+    {
+      "at": "2026-12-08T04:29:40Z",
+      "from": 7,
+      "reason": "advance",
+      "to": 8
+    },
+    {
+      "at": "2026-12-08T04:29:41Z",
+      "from": 8,
+      "reason": "advance",
+      "to": 9
+    },
+    {
+      "at": "2026-12-08T04:29:41Z",
+      "from": 9,
+      "reason": "advance",
+      "to": 10
+    },
+    {
+      "at": "2026-12-08T04:29:42Z",
+      "from": 10,
+      "reason": "advance",
+      "to": 11
+    },
+    {
+      "at": "2026-12-08T04:29:42Z",
+      "from": 11,
+      "reason": "advance",
+      "to": 12
+    },
+    {
+      "at": "2026-12-08T04:29:42Z",
+      "from": 12,
+      "reason": "final stage passed",
+      "to": 12
+    }
+  ],
+  "iteration": 0,
+  "lane": "feature",
+  "open_escalations": 0,
+  "profile": "standard",
+  "run_id": "run-20261208T042933-a51841",
+  "schema_version": 1,
+  "stage": 12,
+  "stage_status": "passed",
+  "stages": {
+    "1": {
+      "entered_at": "2026-12-08T04:29:33Z",
+      "evidence": [
+        "gate/verdict.py",
+        "validate/prd_lint.py"
+      ],
+      "exited_at": "2026-12-08T04:29:34Z",
+      "last_exit": 0,
+      "rounds": 0,
+      "status": "passed"
+    },
+    "10": {
+      "entered_at": "2026-12-08T04:29:41Z",
+      "evidence": [
+        "release/ship-check.sh"
+      ],
+      "exited_at": "2026-12-08T04:29:42Z",
+      "last_exit": 0,
+      "rounds": 0,
+      "status": "passed"
+    },
+    "11": {
+      "entered_at": "2026-12-08T04:29:42Z",
+      "evidence": [
+        "contains:ship-report.md"
+      ],
+      "exited_at": "2026-12-08T04:29:42Z",
+      "last_exit": 0,
+      "rounds": 0,
+      "status": "passed"
+    },
+    "12": {
+      "entered_at": "2026-12-08T04:29:42Z",
+      "evidence": [
+        "exists:retro.md",
+        "metrics/dora.py"
+      ],
+      "exited_at": "2026-12-08T04:29:42Z",
+      "last_exit": 0,
+      "rounds": 0,
+      "status": "passed"
+    },
+    "2": {
+      "entered_at": "2026-12-08T04:29:34Z",
+      "evidence": [
+        "gate/design-gate.sh"
+      ],
+      "exited_at": "2026-12-08T04:29:34Z",
+      "last_exit": 0,
+      "rounds": 0,
+      "status": "passed"
+    },
+    "3": {
+      "entered_at": "2026-12-08T04:29:34Z",
+      "evidence": [
+        "gate/design-gate.sh"
+      ],
+      "exited_at": "2026-12-08T04:29:34Z",
+      "last_exit": 0,
+      "rounds": 0,
+      "status": "passed"
+    },
+    "4": {
+      "entered_at": "2026-12-08T04:29:34Z",
+      "evidence": [
+        "gate/approvals-check.py",
+        "validate/adr_lint.py"
+      ],
+      "exited_at": "2026-12-08T04:29:34Z",
+      "last_exit": 0,
+      "rounds": 0,
+      "status": "passed"
+    },
+    "5": {
+      "entered_at": "2026-12-08T04:29:34Z",
+      "evidence": [
+        "validate/tasks_lint.py",
+        "validate/trace.py"
+      ],
+      "exited_at": "2026-12-08T04:29:35Z",
+      "last_exit": 0,
+      "rounds": 0,
+      "status": "passed"
+    },
+    "6": {
+      "entered_at": "2026-12-08T04:29:35Z",
+      "evidence": [
+        "gate/guard-tests.sh",
+        "gate/run.sh"
+      ],
+      "exited_at": "2026-12-08T04:29:36Z",
+      "last_exit": 0,
+      "rounds": 0,
+      "status": "passed"
+    },
+    "7": {
+      "entered_at": "2026-12-08T04:29:36Z",
+      "evidence": [
+        "gate/run.sh",
+        "json:gate-report.json:overall"
+      ],
+      "exited_at": "2026-12-08T04:29:40Z",
+      "last_exit": 0,
+      "rounds": 0,
+      "status": "passed"
+    },
+    "8": {
+      "entered_at": "2026-12-08T04:29:40Z",
+      "evidence": [
+        "gate/verdict.py",
+        "validate/findings_lint.py"
+      ],
+      "exited_at": "2026-12-08T04:29:41Z",
+      "last_exit": 0,
+      "rounds": 0,
+      "status": "passed"
+    },
+    "9": {
+      "entered_at": "2026-12-08T04:29:41Z",
+      "evidence": [
+        "exists:validation.md",
+        "gate/waiver-check.py"
+      ],
+      "exited_at": "2026-12-08T04:29:41Z",
+      "last_exit": 0,
+      "rounds": 0,
+      "status": "passed"
+    }
+  },
+  "started_at": "2026-12-08T04:29:33Z",
+  "tree_sha256": "254eabed8dedc21e1e71475e80b52924beaa58162fb36db09fc970de10687b60",
+  "updated_at": "2026-12-08T04:29:42Z"
+}

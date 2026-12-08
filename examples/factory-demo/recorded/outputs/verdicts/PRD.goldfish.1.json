@@ -1,0 +1,32 @@
+{
+  "artifact": "docs/eos/PRD.md",
+  "artifact_sha256": "cb15474b673be8cdaaf38c1c3317c3873acc66078242479df09e3c0c5949c21f",
+  "attestation": "audit",
+  "audit_ref": "af59cdc3e35c586efc7a8c5cfb9419d4a7d1c3e1cde330cc1e123195428517a8",
+  "author": "author-session-demo",
+  "created_at": "2026-12-08T04:29:33Z",
+  "findings": [
+    {
+      "check_id": "REQ-R3",
+      "evidence": "REQ-1 to REQ-3 each have an observable acceptance condition with a concrete input and output",
+      "id": "F1",
+      "severity": "low",
+      "status": "fixed"
+    },
+    {
+      "check_id": "REQ-R5",
+      "evidence": "the only open question (generators) is marked non-blocking and listed as a non-goal",
+      "id": "F2",
+      "severity": "low",
+      "status": "fixed"
+    }
+  ],
+  "inputs": [],
+  "reply_sha256": "5a57bb17685ee2b3c82de62ef71e93b4aaa832e9d30f79e2b11d95581da57f3c",
+  "reviewer_agent": "prd-goldfish",
+  "reviewer_id": "agent-req-01",
+  "reviewer_role": "goldfish",
+  "round": 1,
+  "rubric_sha256": "9c323da2ad43fee12fbefef8f02225b684be602eaa054cd93fb15240acf6bb54",
+  "verdict": "APPROVED"
+}

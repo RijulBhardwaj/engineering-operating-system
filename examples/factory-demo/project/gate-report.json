@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "project_dir": "workdir",
+  "stacks": [
+    "python"
+  ],
+  "started_at": "2026-12-08T04:29:35Z",
+  "overall": "passed",
+  "base_ref": "HEAD~1",
+  "config_hash": "8c208d3ae3d3692fdf1c2660a60dec59322b9a0eb0cf1a1c3936f3d173ea046b",
+  "required_layers": [],
+  "profile": "standard",
+  "steps": [
+    {
+      "name": "python lint (ruff)",
+      "layer": "lint",
+      "status": "passed",
+      "exit_code": 0,
+      "reason": null,
+      "output_tail": [
+        "All checks passed!"
+      ]
+    },
+    {
+      "name": "python tests (pytest)",
+      "layer": "tests",
+      "status": "passed",
+      "exit_code": 0,
+      "reason": null,
+      "output_tail": [
+        "........                                                                 [100%]",
+        "8 passed in 0.01s"
+      ]
+    },
+    {
+      "name": "20-guard",
+      "layer": "guard",
+      "status": "passed",
+      "exit_code": 0,
+      "reason": "PASS guard-tests: 10 item(s) checked",
+      "output_tail": [
+        "PASS guard-tests: 10 item(s) checked"
+      ]
+    }
+  ],
+  "complete": true,
+  "skipped": [],
+  "source_fingerprint": "fdb808c3d3e332406806d8be143a7a08ccbcd4652b4467f6dab5bb5d9e9d01e6"
+}

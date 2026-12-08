@@ -1,6 +1,6 @@
 # Branch protection policy
 
-Policy ID prefix: `BRANCH`. Status: active as process; ruleset-as-code is planned. Version 2.
+Policy ID prefix: `BRANCH`. Status: active as process; ruleset-as-code is in `.github/rulesets/main.json`. Version 2.
 
 ## Scope
 
@@ -21,13 +21,13 @@ Applies to `main` on every repo bootstrapped from this system.
 
 | Rule | Mechanism | Path | Status |
 |---|---|---|---|
-| BRANCH-R1, R2, R4 | Ruleset as code | `.github/rulesets/main.json` | planned (G-019) |
-| BRANCH-R1, R2, R4 | Offline check, live diff via `gh api` | `scripts/validate/rulesets.py` | planned (G-019) |
+| BRANCH-R1, R2, R4 | Ruleset as code | `.github/rulesets/main.json` | implemented |
+| BRANCH-R1, R2, R4 | Offline check, live diff via `gh api` | `scripts/validate/rulesets.py` | implemented |
 | BRANCH-R2 | Required check workflows | `.github/workflows/validate.yml` | existing |
 | BRANCH-R2 | Secret scan workflow | `.github/workflows/security.yml` | existing |
-| BRANCH-R5 | Gate integrity step | `scripts/gate/steps.d/10-gate-integrity.sh` | planned (G-018) |
-| BRANCH-R5 | CODEOWNERS | `.github/CODEOWNERS` | planned (INTERFACES section 4) |
-| BRANCH-R6 | Workflow lint | `scripts/gate/workflow-lint.sh` | planned (G-018) |
+| BRANCH-R5 | Gate integrity step | `scripts/gate/steps.d/10-gate-integrity.sh` | implemented |
+| BRANCH-R5 | CODEOWNERS | `.github/CODEOWNERS` | implemented |
+| BRANCH-R6 | Workflow lint | `scripts/gate/workflow-lint.sh` | implemented |
 | BRANCH-R1, R4 | PreToolUse hook, on by default: denies force-push; asks before push to main and before merge | `scripts/hooks/guard_bash.py` | existing |
 | BRANCH-R3 | Review passes | `.claude/rules/release-review-passes.md` | existing |
 

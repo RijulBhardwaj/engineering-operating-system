@@ -165,6 +165,13 @@ def test_resume_ignores_run_state_and_gate_report(env):
     assert env.call("resume") == 0
 
 
+def test_resume_after_escalate_is_not_tree_changed(env):
+    env.call("init")
+    assert env.call("escalate", "--reason", "manual", "--detail", "needs a human") == 0
+    assert env.esc.is_file()
+    assert env.call("resume") == 0
+
+
 def test_resume_wrapper_script(env):
     env.call("init")
     p = run(["bash", REPO / "scripts" / "eos-resume.sh", env.root])

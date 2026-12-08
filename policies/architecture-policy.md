@@ -22,12 +22,12 @@ Applies to `design.md`, ADRs (`adr/ADR-NNNN-*.md`), diagrams, API contracts and 
 
 | Rule | Mechanism | Path | Status |
 |---|---|---|---|
-| ARCH-R2, R3 | ADR lint | `scripts/validate/adr_lint.py` | planned (G-022) |
-| ARCH-R5, R7 | Design lint | `scripts/validate/design_lint.py` | planned (G-023) |
-| ARCH-R4 | Hash-bound verdict check | `scripts/gate/verdict.py` | planned (G-003) |
-| ARCH-R1, R9 | ADR skill | `skills/eos-adr/SKILL.md` | existing, edit planned (G-045) |
-| ARCH-R2 | ADR template drivers and Confirmation | `templates/architecture-decision-record/adr-template.md` | existing, edit planned (G-044) |
-| ARCH-R6 | Contract lint at design gate | `scripts/gate/design-gate.sh` | planned (G-037) |
+| ARCH-R2, R3 | ADR lint | `scripts/validate/adr_lint.py` | implemented |
+| ARCH-R5, R7 | Design lint | `scripts/validate/design_lint.py` | implemented |
+| ARCH-R4 | Hash-bound verdict check | `scripts/gate/verdict.py` | implemented |
+| ARCH-R1, R9 | ADR skill | `skills/eos-adr/SKILL.md` | implemented |
+| ARCH-R2 | ADR template drivers and Confirmation | `templates/architecture-decision-record/adr-template.md` | implemented |
+| ARCH-R6 | Contract lint at design gate | `scripts/gate/design-gate.sh` | implemented |
 | ARCH-R8 | Architect persona | `.claude/agents/software-architect.md` | existing |
 
 ## Rationale

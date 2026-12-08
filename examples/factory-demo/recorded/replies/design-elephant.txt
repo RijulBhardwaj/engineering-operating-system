@@ -1,0 +1,14 @@
+Cross-document consistency pass on design.md with PRD.md as context (hand-authored stand-in for a design-elephant reply; no model was run).
+
+{
+  "verdict": "APPROVED",
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "low",
+      "check_id": "DE-1",
+      "evidence": "design.md cites ADR-0001, which is still to be accepted at stage 4; the ADR is the next stage and not a blocker",
+      "status": "accepted"
+    }
+  ]
+}

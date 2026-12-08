@@ -1,6 +1,6 @@
 # Documentation policy
 
-Policy ID prefix: `DOC`. Status: active, partly planned. Version 2.
+Policy ID prefix: `DOC`. Status: active. Version 2.
 
 ## Scope
 
@@ -28,7 +28,7 @@ Applies to README, CLAUDE.md, setup and run guides, runbooks, ADRs, reference do
 | DOC-R4 | Link check | `scripts/validate/links.py` | existing |
 | DOC-R4 | Counts check | `scripts/validate/counts.py` | existing |
 | DOC-R1, R2, R3, R5 | Technical writer persona | `.claude/agents/technical-writer.md` | existing |
-| DOC-R3, R5 | Runbook template | `templates/runbook/runbook-template.md` | planned (G-062) |
+| DOC-R3, R5 | Runbook template | `templates/runbook/runbook-template.md` | implemented |
 | DOC-R6, R7 | Setup and run template | `templates/setup-and-run` | existing |
 | DOC-R7 | Stop gate and definition of done require the setup-and-run file (see `policies/definition-of-done.md`) | `scripts/hooks/stop_gate.py`, `templates/setup-and-run/setup-and-run-template.md` | existing |
 

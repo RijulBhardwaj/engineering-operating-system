@@ -1,0 +1,2 @@
+{"artifact_sha256": "5eb65cf6eb5f24c58c238fddd06fe96220ef93d2e9ac624ecc81648aac588a1e", "at": "2026-12-08T04:29:34Z", "commit": "12dcd6052a6a5b9c49f12675e5bb3ee5304caee2", "scope": "adr:1", "what": "docs/eos/adr/ADR-0001-keep-sorted-copy-approach.md", "who": "maintainer"}
+{"artifact_sha256": "15ac46435db220acd645aaacdf24f7d461a20044b937e5b7a528c29e98bceb86", "at": "2026-12-08T04:29:41Z", "commit": "7405b7f9dc54f5d54d6df73912e6c7538522e1b5", "scope": "ship", "what": "docs/eos/ship-report.md", "who": "maintainer"}

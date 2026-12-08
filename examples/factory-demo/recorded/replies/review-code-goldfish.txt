@@ -1,0 +1,14 @@
+Code review of review-findings.md for the median fix (hand-authored stand-in for a code-goldfish reply; no model was run).
+
+{
+  "verdict": "APPROVED",
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "low",
+      "check_id": "CG-1",
+      "evidence": "sample_app/stats.py branches on len parity and does not mutate the input; tests cover odd, even and empty input",
+      "status": "fixed"
+    }
+  ]
+}

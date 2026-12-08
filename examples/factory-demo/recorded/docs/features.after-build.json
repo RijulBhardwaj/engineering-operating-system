@@ -1,0 +1,4 @@
+{"schema_version": 1, "tasks": [
+ {"id": "T1", "reqs": ["REQ-1", "REQ-2", "REQ-3", "NFR-2"], "files": ["sample_app/stats.py", "tests/test_stats.py"], "acceptance_cmd": "python3 -m pytest -q tests/test_stats.py", "depends_on": [], "max_iterations": 5, "passes": true, "touches_tests": true},
+ {"id": "T2", "reqs": ["NFR-1", "NFR-3"], "files": ["tests/test_stats.py"], "acceptance_cmd": "python3 -m pytest -q", "depends_on": ["T1"], "max_iterations": 5, "passes": true, "touches_tests": true}
+]}

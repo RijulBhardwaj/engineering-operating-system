@@ -1,0 +1,21 @@
+Design review of design.md against the design review policy (hand-authored stand-in for a design-goldfish reply; no model was run).
+
+{
+  "verdict": "APPROVED",
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "low",
+      "check_id": "DG-1",
+      "evidence": "every component in the diagram appears under Components with the same name",
+      "status": "fixed"
+    },
+    {
+      "id": "F2",
+      "severity": "low",
+      "check_id": "DG-2",
+      "evidence": "REQ-1, REQ-2, REQ-3 and NFR-1 to NFR-3 are each cited by a component",
+      "status": "fixed"
+    }
+  ]
+}

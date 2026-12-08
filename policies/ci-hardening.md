@@ -25,7 +25,7 @@ Keep the pipeline that runs the gate from being weakened, bypassed or used to le
 
 ## Rationale
 
-See [R-C security and governance](../docs/research/R-C-security-governance.md) section 2 (cloud-session pattern: credentials behind a proxy, push restrictions through branch protection, SLSA build levels) and section 4 gates 1 and 7. CI-R1 to R3 are proposals added by this policy; `workflow-lint.sh` is a planned gate script and its checks are defined by its own tests.
+See [R-C security and governance](../docs/research/R-C-security-governance.md) section 2 (cloud-session pattern: credentials behind a proxy, push restrictions through branch protection, SLSA build levels) and section 4 gates 1 and 7. CI-R1 to R3 are proposals added by this policy; `scripts/gate/workflow-lint.sh` implements the checks and its tests define them.
 
 ## Exceptions
 

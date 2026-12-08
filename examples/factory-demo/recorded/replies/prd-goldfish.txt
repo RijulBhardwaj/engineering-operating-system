@@ -1,0 +1,21 @@
+Requirements review of PRD.md (hand-authored stand-in for a prd-goldfish reply; no model was run).
+
+{
+  "verdict": "APPROVED",
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "low",
+      "check_id": "REQ-R3",
+      "evidence": "REQ-1 to REQ-3 each have an observable acceptance condition with a concrete input and output",
+      "status": "fixed"
+    },
+    {
+      "id": "F2",
+      "severity": "low",
+      "check_id": "REQ-R5",
+      "evidence": "the only open question (generators) is marked non-blocking and listed as a non-goal",
+      "status": "fixed"
+    }
+  ]
+}

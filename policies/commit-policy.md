@@ -24,11 +24,11 @@ Applies to every commit on a branch destined for `main`, human or agent authored
 
 | Rule | Mechanism | Path | Status |
 |---|---|---|---|
-| COMMIT-R1, R6 | Bump check reads commit types | `scripts/release/bump-check.sh` | planned (G-052) |
-| COMMIT-R8 | Secret scan layer | `scripts/gate/run.sh` | existing |
-| COMMIT-R9 | PreToolUse hook, on by default: denies `--no-verify` and force-push; asks before push to main | `scripts/hooks/guard_bash.py` | existing |
+| COMMIT-R1, R6 | Bump check reads commit types | `scripts/release/bump-check.sh` | implemented |
 | COMMIT-R1, R2, R3, R4, R7, R10, R11 | Git workflow rules | `.claude/rules/git-workflow.md` | existing |
 | COMMIT-R5 | QA gate checklist; trailer rules in `policies/ai-code-tagging.md` (TAG-R1) | `.claude/rules/ai-code-qa-gate.md` | existing |
+| COMMIT-R8 | Secret scan layer | `scripts/gate/run.sh` | existing |
+| COMMIT-R9 | PreToolUse hook, on by default: denies `--no-verify` and force-push; asks before push to main | `scripts/hooks/guard_bash.py` | existing |
 
 COMMIT-R2, R3, R4, R7, R10 and R11 are judged in review; no mechanical check exists.
 

@@ -117,8 +117,9 @@ def base_ref(ctx):
 
 
 def tree_sha256(ctx):
-    """Hash of project files (tracked plus untracked-not-ignored) excluding run-state.json,
-    observability/** and gate-report.json."""
+    """Hash of project files (tracked plus untracked-not-ignored) excluding files the runner and
+    escalate.py write themselves: run-state.json, <docs>/escalations.jsonl, observability/** and
+    gate-report.json."""
     rc, o = git(ctx, "ls-files", "-z", "-c", "-o", "--exclude-standard")
     if rc == 0 and o:
         rels = sorted(set(x for x in o.decode().split("\0") if x))
@@ -128,11 +129,11 @@ def tree_sha256(ctx):
             dn[:] = [d for d in dn if d != ".git"]
             rels += [os.path.relpath(os.path.join(dp, f), ctx.root) for f in fn]
         rels.sort()
-    skip = ctx.state_path
+    skip = {ctx.state_path, (ctx.docs / "escalations.jsonl").resolve()}
     h = hashlib.sha256()
     for rel in rels:
         p = ctx.root / rel
-        if (p.resolve() == skip or rel.split(os.sep)[0] == "observability"
+        if (p.resolve() in skip or rel.split(os.sep)[0] == "observability"
                 or os.path.basename(rel) == "gate-report.json" or not p.is_file()):
             continue
         h.update(rel.encode() + b"\0" + hashlib.sha256(p.read_bytes().replace(b"\r\n", b"\n")).digest())
