@@ -11,3 +11,5 @@ Plugin skill: `/engineering-os:eos-spec`. Pipeline position: stages 1 (requireme
 | Exit criteria | A goldfish approval is recorded. Without it, do not start `eos-adr` or `eos-build-loop`. |
 | Exemption | Typo, one-line fix, mechanical rename (the trivial-change rule in `architecture.md`). |
 | Limits | The goldfish is the same model family as the author. It catches framing blind spots, not model-wide ones. Final sign-off on consequential decisions stays human. |
+
+Factory stage detail (entry, exit commands, caps, escalation): [factory-stages](../factory-stages/README.md#stage-3-design-review). Index: [workflows](../README.md).

@@ -11,3 +11,5 @@ Plugin skill: `/engineering-os:eos-build-loop`. Script: `scripts/loops/build-fix
 | Loop edges | Plan itself wrong: back to stage 2 with a new goldfish. Gate failure: stay in stage 6. |
 | Exit criteria | Gate passes. Tests are never skipped, disabled or weakened to get there. |
 | Limits | One orchestrating session; agents do not spawn agents (platform rule, see the end-to-end README). |
+
+Factory stage detail (entry, exit commands, caps, escalation): [factory-stages](../factory-stages/README.md#stage-6-build). Index: [workflows](../README.md).

@@ -10,3 +10,5 @@ Plugin skills: `/engineering-os:eos-build-loop` (runs the gate in a loop) and `/
 | Loop edges | Gate fails: back to stage 6, same task, evidence attached. Never loosen the gate or skip tests to get green. |
 | Exit criteria | Gate exit code 0, then stage 8. No PR before this passes. |
 | Limits | The scripted gate covers lint, tests and a basic secret scan for Python, Node and shell. Mutation testing and the live UI walkthrough are procedures in the rule file, not automated here. |
+
+Factory stage detail (entry, exit commands, caps, escalation): [factory-stages](../factory-stages/README.md#stage-7-qa-gate). Index: [workflows](../README.md).

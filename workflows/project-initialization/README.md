@@ -36,3 +36,5 @@ Adapt to the chosen architecture/language -- this is the starting skeleton, not 
 2. Open the project folder in VS Code; recommended extensions/devcontainer config goes in `.vscode/` if the stack benefits from it -- don't add speculative devcontainer config for a project that doesn't need it.
 3. Verify with the one check named in `SETUP_AND_RUN.md`'s "Verify it's actually running" section before calling the build done.
 
+
+Factory stage detail (entry, exit commands, caps, escalation): [factory-stages](../factory-stages/README.md#stage-1-requirements). Index: [workflows](../README.md).
