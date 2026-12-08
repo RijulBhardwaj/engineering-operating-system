@@ -1,5 +1,7 @@
 # Final Implementation Report -- Engineering Operating System
 
+> **Update 2026-12-07 (plugin v1.2, PRs #59/#60):** 30 agents with frontmatter (was 15 personas without it), 19 generic policies, 11 skills, guard and Stop hooks, 8 validation layers, 229 tests. Current state: [README](README.md) and [CHANGELOG](CHANGELOG.md). Counts below are the original build's.
+
 **Date:** 2026-10-31
 **Repo:** https://github.com/RijulBhardwaj/engineering-operating-system (public, protected main)
 

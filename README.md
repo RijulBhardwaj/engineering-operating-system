@@ -70,10 +70,44 @@ Hooks (all fail open, details in [`hooks/README.md`](hooks/README.md)): `Session
 
 ## The 12-stage flow
 
-```text
-1 requirements -> 2 plan -> 3 goldfish review -> 4 ADR -> 5 tasks -> 6 build
-   -> 7 QA gate -> 8 review council -> 9 infra/compliance/perf -> 10 ship
-   -> 11 monitor -> 12 retrospective
+```mermaid
+flowchart LR
+  S1["1 Requirements<br/>eos-init<br/>requirements-analyst"] --> S2["2 Plan<br/>eos-spec<br/>spec-writer"]
+  S2 --> S3{"3 Goldfish review<br/>fresh claude -p or plan-reviewer<br/>cap 3 rounds"}
+  S3 -- REVISE / REJECT --> S2
+  S3 -- APPROVED --> S4["4 ADR<br/>eos-adr<br/>software-architect"]
+  S4 --> S5["5 Tasks + trace<br/>task-planner"]
+  S5 --> S6["6 Build, test first<br/>eos-tdd · implementer"]
+  S6 --> S7{"7 QA gate<br/>lint · tests · audit · SAST · secrets<br/>fix loop cap 5"}
+  S7 -- fails --> S6
+  S7 -- passes --> S8{"8 Review council<br/>reviewers + adversarial-verifier<br/>cap 3 rounds"}
+  S8 -- bug --> S6
+  S8 -- design wrong --> S2
+  S8 -- SHIP --> S9["9 Infra, perf, supply chain<br/>dependency-auditor"]
+  S9 --> S10["10 Ship<br/>human approves merge and deploy<br/>release-manager"]
+  S10 --> S11["11 Monitor<br/>sre-engineer"]
+  S11 -- incident --> S6
+  S11 --> S12["12 Retro<br/>retro-facilitator"]
+```
+
+Every stage writes its artifact under the project's `docs/eos/`; `scripts/eos-status.sh` reads them to tell you where you are.
+
+How the plugin enforces it:
+
+```mermaid
+flowchart TB
+  subgraph Session["Claude Code session (the only orchestrator)"]
+    SK["11 skills<br/>/engineering-os:eos ..."] -->|dispatch| AG["30 agents<br/>least-privilege tools, model tier"]
+  end
+  H1["SessionStart hook<br/>stage status + policy digest"] --> Session
+  Session -->|every Bash call| H2{"PreToolUse guard<br/>deny: force-push, --no-verify, rm -rf /<br/>ask: merge, push to main, deploy, publish"}
+  Session -->|before finishing| H3{"Stop hook<br/>gate report missing, failing or stale? block"}
+  SK --> SC["scripts: gate/run.sh, trace.py,<br/>build-fix-loop, round-counter, fresh-review"]
+  SC --> ART[("docs/eos/<br/>PRD, design, ADR, tasks,<br/>gate-report.json, review, ship")]
+  H3 --> ART
+  POL["policies/ (19)"] -.-> SK
+  POL -.-> AG
+  CAT["docs/CATALOG.md<br/>companion skills and agents"] -.-> SK
 ```
 
 A defect returns to the stage that owns it (for example a failing gate goes back to stage 6, a rejected plan back to stage 2), never patched at the wrong layer. Full stage table, artifacts and loop-back table: [`workflows/end-to-end-development/`](workflows/end-to-end-development/README.md). Per-stage pages: [specification](workflows/specification-driven-development/README.md), [autonomous build](workflows/autonomous-development/README.md), [testing](workflows/testing/README.md), [code review](workflows/code-review/README.md), [deployment](workflows/deployment/README.md).
@@ -110,7 +144,7 @@ Run everything with `bash scripts/validate/all.sh` (`--json` for machine output)
 | vendored | Every vendored skill folder has a licence or a notice entry |
 | shell | `bash -n` on scripts, ShellCheck if installed |
 
-Other scripts: `scripts/gate/run.sh` (detect stack, lint, tests, secret scan, writes `gate-report.json`), `scripts/loops/build-fix-loop.sh` (capped fix loop), `scripts/eos-status.sh`, `scripts/hooks/audit-event.sh`, `bootstrap/doctor.sh` (`--json`, `--plugin-mode`).
+Other scripts: `scripts/gate/run.sh` (detect stack; lint, tests, dependency audit, SAST, secret scan; writes `gate-report.json` with `complete`, `skipped` and a source fingerprint), `scripts/loops/build-fix-loop.sh` (capped fix loop), `scripts/loops/round-counter.sh` (goldfish and review round caps), `scripts/validate/trace.py` (REQ -> task -> test), `scripts/goldfish/fresh-review.sh` (plan review in a separate `claude -p` process), `scripts/hooks/guard_bash.py` and `stop_gate.py` (the hooks), `scripts/eos-status.sh`, `scripts/hooks/audit-event.sh`, `bootstrap/doctor.sh` (`--json`, `--plugin-mode`).
 
 ## Example results
 
@@ -151,7 +185,7 @@ E       assert 3 == 2.5
 exit code: 0
 ```
 
-Not shown here and not run: an LLM-driven session using the skills, and `claude plugin eval` (it needs an API key). The eval cases in `evals/` are authored but were not run as a suite; see [`evals/README.md`](evals/README.md) for exactly what was tried.
+`tests/test_e2e_pipeline.py` walks the sample app through all 12 stages with these scripts and hooks. A Claude Code session with this repo checked out listed all 30 agents with their descriptions and tool limits, so the agent frontmatter loads. Not run yet: an LLM-driven session using the skills and hooks end to end, and `claude plugin eval` (it needs an API key). The eval cases in `evals/` are authored but were not run as a suite; see [`evals/README.md`](evals/README.md) for exactly what was tried.
 
 ## Use it in your own setup
 
@@ -171,9 +205,12 @@ The owner's own projects and profile (`projects/project-registry.yaml`, `knowled
 | Path | Purpose |
 |---|---|
 | [`skills/`](skills/), [`hooks/`](hooks/), [`.claude-plugin/`](.claude-plugin/) | The plugin |
-| [`.claude/`](.claude/) | Rules and agent personas (the plugin points at the agents) |
+| [`.claude/agents/`](.claude/agents/) | The 30 plugin agents (frontmatter: tools, model tier) |
+| [`.claude/rules/`](.claude/rules/) | The owner's own rules (not loaded by the plugin; `policies/` is the generic version) |
+| [`docs/`](docs/) | [STAGES](docs/STAGES.md), [CATALOG](docs/CATALOG.md), ADRs, examples, research notes with review records |
 | [`scripts/`](scripts/), [`tests/`](tests/), [`examples/`](examples/) | Validators, loop, gate, tests, sample app |
-| [`templates/`](templates/), [`policies/`](policies/), [`schemas/`](schemas/), [`registry/`](registry/) | Templates, policies, JSON schemas, tool and skill registries |
+| [`policies/`](policies/README.md) | 19 generic policies and the one-page DIGEST |
+| [`templates/`](templates/), [`schemas/`](schemas/), [`registry/`](registry/) | Templates, JSON schemas, tool/skill registries and `factory-catalog.yaml` |
 | [`workflows/`](workflows/), [`harness/`](harness/) | Stage docs; harness modules with honest status per module |
 | [`bootstrap/`](bootstrap/) | Install, sync, doctor for the owner's machines |
 | [`knowledge/`](knowledge/), [`observability/`](observability/), [`engineering/`](engineering/) | Owner's notes and records |
@@ -182,8 +219,8 @@ The owner's own projects and profile (`projects/project-registry.yaml`, `knowled
 
 - Skills are prompts. Claude can still skip a step; the hooks, scripts, validators and CI are what enforce things mechanically. The hooks are a seatbelt, not a sandbox: they fail open and an agent could edit `enforce_gate`.
 - Reviewers, goldfish and verifier are all the same model family, so a shared blind spot can pass all of them. Human sign-off on consequential changes stays with you.
-- The QA gate script covers lint, tests and a basic secret scan for Python, Node and shell. Mutation testing and live UI walkthroughs are procedures in `.claude/rules/ai-code-qa-gate.md`, not automated.
-- No real application has shipped through the pipeline yet; the sample app exercises the loop and gate only.
+- The QA gate script covers lint, tests, dependency audit, SAST (local semgrep config or bandit) and a secret scan for Python, Node and shell; a missing tool is reported as skipped and the report is marked incomplete. Mutation testing, performance budgets and live UI walkthroughs are procedures (`policies/testing-policy.md`, the performance-engineer agent), not automated.
+- No real application has shipped through the pipeline yet; the sample app and the end-to-end test exercise the scripts and hooks, not an LLM session.
 - Declared gaps and unbuilt items: [`FINAL_IMPLEMENTATION_REPORT.md`](FINAL_IMPLEMENTATION_REPORT.md) and [`ROADMAP.md`](ROADMAP.md).
 
 ## Contributing and licence

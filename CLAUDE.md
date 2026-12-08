@@ -41,7 +41,7 @@ Don't load the whole knowledge base every session — pull only what the task ne
 
 ## Agents
 
-Personas in [`.claude/agents/`](.claude/agents/). Invoke the minimum set the task needs — see `agent-coordination.md`. Don't spin up a specialist for a one-line fix.
+Personas in [`.claude/agents/`](.claude/agents/) (30, with frontmatter; per-stage map in [`docs/CATALOG.md`](docs/CATALOG.md)). Generic policies for anyone using the plugin: [`policies/`](policies/README.md). Invoke the minimum set the task needs — see `agent-coordination.md`. Don't spin up a specialist for a one-line fix.
 
 ## Skills / MCP / tools
 

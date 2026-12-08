@@ -1,18 +1,26 @@
 {
   "schema_version": 1,
-  "project_dir": "demo2",
+  "project_dir": "s",
   "stacks": [
     "python"
   ],
-  "started_at": "2026-12-07T16:41:30Z",
+  "started_at": "2026-12-08T02:38:10Z",
   "overall": "passed",
+  "complete": false,
+  "skipped": [
+    "python dependency audit (pip-audit)",
+    "SAST"
+  ],
+  "source_fingerprint": null,
   "steps": [
     {
-      "name": "python lint (compileall: syntax only; ruff not installed)",
+      "name": "python lint (ruff)",
       "status": "passed",
       "exit_code": 0,
       "reason": null,
-      "output_tail": []
+      "output_tail": [
+        "All checks passed!"
+      ]
     },
     {
       "name": "python tests (pytest)",
@@ -23,6 +31,20 @@
         ".....                                                                    [100%]",
         "5 passed in 0.01s"
       ]
+    },
+    {
+      "name": "python dependency audit (pip-audit)",
+      "status": "skipped",
+      "exit_code": null,
+      "reason": "pip-audit not installed",
+      "output_tail": []
+    },
+    {
+      "name": "SAST",
+      "status": "skipped",
+      "exit_code": null,
+      "reason": "no local semgrep config with semgrep installed, and bandit not installed for Python",
+      "output_tail": []
     },
     {
       "name": "secret scan (regex fallback; gitleaks not installed)",
