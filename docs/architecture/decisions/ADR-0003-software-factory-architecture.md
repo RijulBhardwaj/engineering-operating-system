@@ -1,7 +1,7 @@
 # ADR-0003: Software factory architecture
 
 **Date:** 2026-12-08
-**Status:** Proposed
+**Status:** Accepted (2026-12-08: shipped in 1.2.0 via merged PRs #59 and #60)
 
 ## Context
 ADR-0002 packaged the lifecycle as a plugin whose skills are prompts. A prompt can be skipped, and a model's statement that a stage is done is not evidence. The research under `docs/research/` (R-B section 6 and failure mode F12 on unreliable self-assessment; R-C section 5 on fabricated evidence) points to checks that do not depend on the author. The factory adds scripts, a stage runner and reviewer personas around the existing skills (`docs/factory/FACTORY.md`).

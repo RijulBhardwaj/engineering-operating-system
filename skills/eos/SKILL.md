@@ -24,7 +24,7 @@ Detect which of the 12 lifecycle stages a project is in, show it, and name the n
 |---|---|---|
 | 1 Requirements | `PRD.md`, `project.yaml` | `/engineering-os:eos-init` |
 | 2 Plan | `design.md` | `/engineering-os:eos-spec` |
-| 3 Goldfish review | `goldfish-review.md` with verdict `APPROVED` | `/engineering-os:eos-spec` |
+| 3 Design review | goldfish and elephant verdicts in `verdicts/` for `design.md`, `APPROVED` and current (`design-gate.sh` passes; `goldfish-review.md` is a generated view) | `/engineering-os:eos-spec` |
 | 4 Architecture + ADR | `adr/ADR-*.md` with `Status: Accepted` | `/engineering-os:eos-adr` |
 | 5 Task decomposition | `features.json`, `tasks.md` | `/engineering-os:eos-build-loop` |
 | 6-7 Implement + QA gate | `build-log.md`, `progress.md`, `gate-report.json` with pass | `/engineering-os:eos-build-loop` (test design: `/engineering-os:eos-test-design`; behaviour-preserving restructuring: `/engineering-os:eos-refactor`) |
