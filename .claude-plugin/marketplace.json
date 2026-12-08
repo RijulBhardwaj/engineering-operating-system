@@ -10,6 +10,7 @@
     {
       "name": "engineering-os",
       "source": "./",
+      "version": "1.1.0",
       "description": "Staged AI software lifecycle with skills, agent personas, templates and validation scripts."
     }
   ]
