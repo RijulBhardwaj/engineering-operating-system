@@ -1,5 +1,6 @@
 """v1.2: agents-lint (REQ-1), round counter (REQ-3), gate completeness (REQ-4), policies-lint (REQ-7)."""
 import json
+import pathlib
 import shutil
 
 from conftest import PY, REPO, jsonl, run, script, write
@@ -86,7 +87,15 @@ def test_round_counter_caps_and_logs(tmp_path):
 
 def test_gate_reports_skipped_and_incomplete(sample, tmp_path):
     rep = tmp_path / "rep.json"
-    env = {"PATH": "/usr/bin:/bin"}  # no semgrep/bandit/pip-audit on this PATH
+    # A PATH without the optional scanners, whatever is installed on this machine.
+    hide = {"semgrep", "bandit", "pip-audit", "gitleaks", "npm"}
+    shadow = tmp_path / "bin"
+    shadow.mkdir()
+    for d in ("/usr/local/bin", "/usr/bin", "/bin"):
+        for f in sorted(pathlib.Path(d).iterdir()) if pathlib.Path(d).is_dir() else []:
+            if f.name not in hide and not (shadow / f.name).exists():
+                (shadow / f.name).symlink_to(f)
+    env = {"PATH": str(shadow)}
     run(["bash", script("gate/run.sh"), sample, "--report", rep], env=env)
     data = json.loads(rep.read_text())
     assert data["complete"] is False and data["skipped"], data

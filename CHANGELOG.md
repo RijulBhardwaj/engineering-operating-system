@@ -12,7 +12,7 @@ All notable changes to the engineering operating system itself (not individual p
 
 ### Added (v1.2, 2026-12-07)
 - 30 plugin agents with frontmatter (name, trigger, least-privilege tools, model tier), 15 new: requirements-analyst, spec-writer, plan-reviewer, task-planner, implementer, test-engineer, debugger, performance-engineer, dependency-auditor, adversarial-verifier, release-manager, sre-engineer, retro-facilitator, codebase-explorer, test-runner. Before this, agent files had no frontmatter and did not load as subagents.
-- 19 generic policies (8 new: model-routing, context-budget, delivery-loops, definition-of-done, human-approval-points, ai-code-tagging, data-handling, agent-orchestration; 6 stubs expanded) and `policies/DIGEST.md`, printed at session start in EOS projects.
+- 17 generic policies (8 new: model-routing, context-budget, delivery-loops, definition-of-done, human-approval-points, ai-code-tagging, data-handling, agent-orchestration; 6 stubs expanded) and `policies/DIGEST.md`, printed at session start in EOS projects.
 - `registry/factory-catalog.yaml` and `docs/CATALOG.md`: best public skills and agents per stage, with licences.
 - Validation layers `agents-lint` and `policies-lint` (8 layers in total).
 - Guard asks for human confirmation before merges, pushes to main, deploys and publishes.

@@ -152,7 +152,7 @@ Only a typo, a one-line fix or a mechanical rename skips the pipeline. Project s
 |---|---|
 | Rules (`.claude/rules/`) | 13 |
 | Agent personas (`.claude/agents/`) | 30 |
-| Policies (`policies/`) | 19 |
+| Policies (`policies/`) | 17 |
 | Templates (`templates/`, files) | 11 |
 | Schemas (`schemas/`) | 5 |
 | Skills (`skills/`) | 11 |

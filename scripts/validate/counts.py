@@ -28,7 +28,7 @@ def compute(root):
     return [
         ("Rules (`.claude/rules/`)", len(files(root, ".claude/rules/*.md"))),
         ("Agent personas (`.claude/agents/`)", len(files(root, ".claude/agents/*.md"))),
-        ("Policies (`policies/`)", len(files(root, "policies/*.md"))),
+        ("Policies (`policies/`)", len([f for f in files(root, "policies/*.md") if f.name not in ("README.md", "DIGEST.md")])),
         ("Templates (`templates/`, files)", len([p for p in files(root, "templates/**/*") if p.suffix == ".md"])),
         ("Schemas (`schemas/`)", len(files(root, "schemas/*.json"))),
         ("Skills (`skills/`)", len(skills)),
