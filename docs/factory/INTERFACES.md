@@ -147,3 +147,35 @@ recorded/patches/fix.patch     copy of the sample-app fix
 project/               post-ship state: sample app + full docs/eos (PRD, design, ADR, features.json, verdicts, build-log, gate-report.json, review-findings, validation, ship-report, retro, run-state.json, escalations.jsonl with one resolved escalation)
 ```
 `run.py walk --walk examples/factory-demo/walk.json --dry-run` copies `examples/sample-app` to a temp dir, then for each stage places recorded artifacts, runs the real stage exit commands (lints, `verdict.py write` from recorded replies, `run.sh`, `ship-check.sh`) and `advance`, writes `walk-result.json` (per stage exit codes), and exits 0 only if every stage passes. `tests/test_factory_demo.py` (4B) asserts: (1) every lint, `approvals-check.py --scope ship`, `ship-check.sh` exit 0 on `project/`; (2) the walk exits 0 and ends at stage 12 passed; (3) the register G-065 mutations. This tree doubles as the e2e fixture, so `tests/fixtures/factory/**` holds only negative variants copied from it.
+
+## Wave 2 as built (appendix)
+
+Where this appendix and the sections above differ, the scripts follow this appendix. Authoritative per-script usage is each script's header comment or `--help`.
+
+Scripts and flags
+- All project-facing tools take `--root` (default: current directory), `--docs` (default `<root>/docs/eos`) and `--json` (lint-result on stdout). Exit 0 pass, 1 findings, 2 usage; exit 3 means skipped and is never a pass anywhere.
+- `prd_lint.py` takes `--prd`; `adr_lint.py`, `design_lint.py`, `threat_lint.py` take `--file`; `nfr_lint.py` takes `--file` (PRD) and `--slo` (default `<docs>/slo.md` when present). `trace.py` takes `--prd --design --test-plan --tasks`. `tasks_lint.py` takes `--features --prd --frozen-from`.
+- `design-gate.sh [--profile P] [--no-verdict] [--root] [--docs]`: lint-only with `--no-verdict` (stage 2), exit 10 when verdict rounds are exceeded. A missing lint script is a failure, not a pass.
+- `guard-tests.sh --base REF [--root] [--features FILE --task ID] [--task-files GLOB]`: exit 3 without a resolvable base. `run.py` supplies `{base}` (origin/HEAD, else HEAD~1, else the unresolvable word NONE, which fails closed).
+- `gate/run.sh DIR [--report F] [--base REF] [--quick]`: the report gained `base_ref`, `config_hash`, `required_layers`, `profile` and a `layer` per step; the earlier fields are unchanged, so older consumers keep working. Plug-in steps live in `scripts/gate/steps.d/NN-<layer>.sh`; a skipped step exits 3 and is recorded `skipped` with a reason.
+- `approve.py write --who --what --scope --commit` refuses a commit that is not HEAD. `approvals-check.py --scope S --commit SHA` accepts a prefix match either way; scope `ship` also fails on an open escalation.
+- `verdict.py write` reads the reviewer reply on stdin and takes no author, reviewer or hash flags; identity comes from the audit log (`subagent_stop` event with matching `reply_sha256`) or, self-asserted, from `EOS_REVIEWER_AGENT`, `EOS_REVIEWER_ID`, `EOS_SESSION_ID`. Also `check --max-rounds`, `render`, `list`.
+- `escalate.py --stage N --reason R --detail T [--run-id]` and `escalate.py resolve --id ESC-n`; reasons: loop_cap, repeat_failure, no_progress, wall_clock, cost, oscillation, review_rounds, manual.
+- `run.py` subcommands: init, status, enter, check, advance, resume, caps, escalate, resolve, walk (`--walk FILE --dry-run [--workdir] [--keep]`). `scripts/factory/stages.yaml` is the stage table; its exit entries are cmd, exists, contains, json_prefix, for_each_adr, branch.
+- `build-fix-loop.sh` gained exits 11 to 15 (same fingerprint, no tree change, wall clock, cost, oscillation) and flags `--state-file --reset --max-seconds --max-cost --run-id`. `spec-review-loop.sh` keeps `<docs>/.spec-loop.state`.
+- `release/`: `bump-check.sh`, `flag-audit.sh`, `ship-check.sh [--root --commit --today --json]`. `metrics/dora.py` and `metrics/factory.py` print JSON. `validate/`: `migrations.py`, `postmortem.py`, `alerts.py`, `changelog.py`, `findings_lint.py`, `rulesets.py`, `agents_lint.py`, `policies_lint.py`, `permissions_lint.py`.
+- `all.sh` layers: schemas, skills-lint, links, counts, vendored, shell, agents-lint, policies-lint, permissions-lint, rulesets, project-docs; `--skip LAYER[,LAYER]`. `project-docs` runs each spec lint only when its input exists under `docs/eos` (prd_lint, tasks_lint, design_lint, nfr_lint, threat_lint, adr_lint, trace) and reports SKIP when none can run.
+
+Environment variables
+- `EOS_PYTHON` interpreter; `EOS_RUN_ID` run id for audit events and the loop cost sum; `EOS_AUDIT_DIR` audit directory.
+- `EOS_GATE_DIR` (ship-check: where approvals-check, verdict and waiver-check are found), `EOS_LINT_DIR` (design-gate: lint directory), `EOS_ESCALATE` (loops: escalation command). All three exist so tests can substitute stubs; the defaults are the real scripts.
+- `EOS_REVIEWER_AGENT`, `EOS_REVIEWER_ID`, `EOS_SESSION_ID` (verdict identity, above). Plug-in gate steps receive `EOS_PROJECT_DIR`, `EOS_BASE_REF`, `EOS_STEP_OUT`, `EOS_PLUGIN_DIR`.
+
+File formats invented in Wave 2 (all proposals)
+- `docs/eos/flags.json`: JSON list of `{name, owner, expires, removal_task, default (off), created}`; read by `flag-audit.sh` (default must be off; expiry window from threshold `flag_expiry_days`).
+- Migration header comments in `*.sql`: `-- phase: expand|migrate|contract`, `-- rollback:` or `-- forward-fix:`, `-- contract-by: YYYY-MM-DD`, `-- expands: <file>`, `-- verify: <query>`. Checked by `migrations.py`.
+- Postmortem field lines (`**Key:** v`, `- Key: v` or `Key: v`): Detected, Mitigated, Resolved, Trigger, Author, Reviewer, optional Release; sections Summary, Timeline, Root cause, Impact, Action items. Checked by `postmortem.py`; `dora.py` reads Release, Detected and Resolved.
+- `docs/eos/slo.md`: SLI table plus an "Error budget" section with Owner, Authors, Reviewers, Approvers lines. Checked by `nfr_lint.py`.
+- `ui:` field in `project.yaml`: accessibility and usability NFR coverage is required only when it is set and not `none`.
+- `docs/eos/.spec-loop.state` (round counter and last artifact hash) and `docs/eos/run-state.json` (written only by `run.py`).
+- `docs/eos/ship-report.md` needs a "Rollback plan" section with command, trigger and owner lines (`ship-check.sh`).
