@@ -5,82 +5,82 @@
     "max_rounds": 3,
     "max_seconds": 3600
   },
-  "commit": "c8d47c0e60bdf04824844acb0eefae15abe770fa",
+  "commit": "d34d03f3596332820e8da5d4587595dc5a797f5c",
   "history": [
     {
-      "at": "2026-12-08T03:45:41Z",
+      "at": "2026-12-08T03:52:17Z",
       "from": null,
       "reason": "init lane=feature profile=standard",
       "to": 1
     },
     {
-      "at": "2026-12-08T03:45:42Z",
+      "at": "2026-12-08T03:52:18Z",
       "from": 1,
       "reason": "advance",
       "to": 2
     },
     {
-      "at": "2026-12-08T03:45:42Z",
+      "at": "2026-12-08T03:52:18Z",
       "from": 2,
       "reason": "advance",
       "to": 3
     },
     {
-      "at": "2026-12-08T03:45:43Z",
+      "at": "2026-12-08T03:52:18Z",
       "from": 3,
       "reason": "advance",
       "to": 4
     },
     {
-      "at": "2026-12-08T03:45:43Z",
+      "at": "2026-12-08T03:52:19Z",
       "from": 4,
       "reason": "advance",
       "to": 5
     },
     {
-      "at": "2026-12-08T03:45:43Z",
+      "at": "2026-12-08T03:52:19Z",
       "from": 5,
       "reason": "advance",
       "to": 6
     },
     {
-      "at": "2026-12-08T03:45:44Z",
+      "at": "2026-12-08T03:52:20Z",
       "from": 6,
       "reason": "advance",
       "to": 7
     },
     {
-      "at": "2026-12-08T03:45:50Z",
+      "at": "2026-12-08T03:52:26Z",
       "from": 7,
       "reason": "advance",
       "to": 8
     },
     {
-      "at": "2026-12-08T03:45:50Z",
+      "at": "2026-12-08T03:52:27Z",
       "from": 8,
       "reason": "advance",
       "to": 9
     },
     {
-      "at": "2026-12-08T03:45:51Z",
+      "at": "2026-12-08T03:52:27Z",
       "from": 9,
       "reason": "advance",
       "to": 10
     },
     {
-      "at": "2026-12-08T03:45:51Z",
+      "at": "2026-12-08T03:52:28Z",
       "from": 10,
       "reason": "advance",
       "to": 11
     },
     {
-      "at": "2026-12-08T03:45:51Z",
+      "at": "2026-12-08T03:52:28Z",
       "from": 11,
       "reason": "advance",
       "to": 12
     },
     {
-      "at": "2026-12-08T03:45:51Z",
+      "at": "2026-12-08T03:52:28Z",
       "from": 12,
       "reason": "final stage passed",
       "to": 12
@@ -90,141 +90,141 @@
   "lane": "feature",
   "open_escalations": 0,
   "profile": "standard",
-  "run_id": "run-20261208T034541-21c4cc",
+  "run_id": "run-20261208T035217-df620c",
   "schema_version": 1,
   "stage": 12,
   "stage_status": "passed",
   "stages": {
     "1": {
-      "entered_at": "2026-12-08T03:45:41Z",
+      "entered_at": "2026-12-08T03:52:17Z",
       "evidence": [
         "gate/verdict.py",
         "validate/prd_lint.py"
       ],
-      "exited_at": "2026-12-08T03:45:42Z",
+      "exited_at": "2026-12-08T03:52:18Z",
       "last_exit": 0,
       "rounds": 0,
       "status": "passed"
     },
     "10": {
-      "entered_at": "2026-12-08T03:45:51Z",
+      "entered_at": "2026-12-08T03:52:27Z",
       "evidence": [
         "release/ship-check.sh"
       ],
-      "exited_at": "2026-12-08T03:45:51Z",
+      "exited_at": "2026-12-08T03:52:28Z",
       "last_exit": 0,
       "rounds": 0,
       "status": "passed"
     },
     "11": {
-      "entered_at": "2026-12-08T03:45:51Z",
+      "entered_at": "2026-12-08T03:52:28Z",
       "evidence": [
         "contains:ship-report.md"
       ],
-      "exited_at": "2026-12-08T03:45:51Z",
+      "exited_at": "2026-12-08T03:52:28Z",
       "last_exit": 0,
       "rounds": 0,
       "status": "passed"
     },
     "12": {
-      "entered_at": "2026-12-08T03:45:51Z",
+      "entered_at": "2026-12-08T03:52:28Z",
       "evidence": [
         "exists:retro.md",
         "metrics/dora.py"
       ],
-      "exited_at": "2026-12-08T03:45:51Z",
+      "exited_at": "2026-12-08T03:52:28Z",
       "last_exit": 0,
       "rounds": 0,
       "status": "passed"
     },
     "2": {
-      "entered_at": "2026-12-08T03:45:42Z",
+      "entered_at": "2026-12-08T03:52:18Z",
       "evidence": [
         "gate/design-gate.sh"
       ],
-      "exited_at": "2026-12-08T03:45:42Z",
+      "exited_at": "2026-12-08T03:52:18Z",
       "last_exit": 0,
       "rounds": 0,
       "status": "passed"
     },
     "3": {
-      "entered_at": "2026-12-08T03:45:42Z",
+      "entered_at": "2026-12-08T03:52:18Z",
       "evidence": [
         "gate/design-gate.sh"
       ],
-      "exited_at": "2026-12-08T03:45:43Z",
+      "exited_at": "2026-12-08T03:52:18Z",
       "last_exit": 0,
       "rounds": 0,
       "status": "passed"
     },
     "4": {
-      "entered_at": "2026-12-08T03:45:43Z",
+      "entered_at": "2026-12-08T03:52:18Z",
       "evidence": [
         "gate/approvals-check.py",
         "validate/adr_lint.py"
       ],
-      "exited_at": "2026-12-08T03:45:43Z",
+      "exited_at": "2026-12-08T03:52:19Z",
       "last_exit": 0,
       "rounds": 0,
       "status": "passed"
     },
     "5": {
-      "entered_at": "2026-12-08T03:45:43Z",
+      "entered_at": "2026-12-08T03:52:19Z",
       "evidence": [
         "validate/tasks_lint.py",
         "validate/trace.py"
       ],
-      "exited_at": "2026-12-08T03:45:43Z",
+      "exited_at": "2026-12-08T03:52:19Z",
       "last_exit": 0,
       "rounds": 0,
       "status": "passed"
     },
     "6": {
-      "entered_at": "2026-12-08T03:45:43Z",
+      "entered_at": "2026-12-08T03:52:19Z",
       "evidence": [
         "gate/guard-tests.sh",
         "gate/run.sh"
       ],
-      "exited_at": "2026-12-08T03:45:44Z",
+      "exited_at": "2026-12-08T03:52:20Z",
       "last_exit": 0,
       "rounds": 0,
       "status": "passed"
     },
     "7": {
-      "entered_at": "2026-12-08T03:45:44Z",
+      "entered_at": "2026-12-08T03:52:20Z",
       "evidence": [
         "gate/run.sh",
         "json:gate-report.json:overall"
       ],
-      "exited_at": "2026-12-08T03:45:50Z",
+      "exited_at": "2026-12-08T03:52:26Z",
       "last_exit": 0,
       "rounds": 0,
       "status": "passed"
     },
     "8": {
-      "entered_at": "2026-12-08T03:45:50Z",
+      "entered_at": "2026-12-08T03:52:26Z",
       "evidence": [
         "gate/verdict.py",
         "validate/findings_lint.py"
       ],
-      "exited_at": "2026-12-08T03:45:50Z",
+      "exited_at": "2026-12-08T03:52:27Z",
       "last_exit": 0,
       "rounds": 0,
       "status": "passed"
     },
     "9": {
-      "entered_at": "2026-12-08T03:45:50Z",
+      "entered_at": "2026-12-08T03:52:27Z",
       "evidence": [
         "exists:validation.md",
         "gate/waiver-check.py"
       ],
-      "exited_at": "2026-12-08T03:45:51Z",
+      "exited_at": "2026-12-08T03:52:27Z",
       "last_exit": 0,
       "rounds": 0,
       "status": "passed"
     }
   },
-  "started_at": "2026-12-08T03:45:41Z",
-  "tree_sha256": "1ae351e45b9eb49082bf434620d0b6cadd07f1102fe261285ae12861acdaa7a5",
-  "updated_at": "2026-12-08T03:45:51Z"
+  "started_at": "2026-12-08T03:52:17Z",
+  "tree_sha256": "7ca2b6065e97a2be8cf5e93793428850225872000515012f0bc867ad734575ae",
+  "updated_at": "2026-12-08T03:52:28Z"
 }

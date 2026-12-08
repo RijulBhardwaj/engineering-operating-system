@@ -1,6 +1,6 @@
 # Requirements policy
 
-Policy ID prefix: `REQ`. Status: proposal, enforced by the planned design gate. Version 1.
+Policy ID prefix: `REQ`. Status: proposal, enforced by the design gate. Version 1.
 
 ## Scope
 
@@ -20,11 +20,11 @@ Applies to every PRD (`docs/eos/PRD.md`) and to every requirement an agent deriv
 
 | Rule | Mechanism | Path | Status |
 |---|---|---|---|
-| REQ-R1, R2, R3, R4, R5 | PRD lint | `scripts/validate/prd_lint.py` | planned (G-020) |
-| REQ-R1 | Requirement to test trace | `scripts/validate/trace.py` | planned (G-021) |
-| REQ-R4, R5 | Design gate runs the lint under `lite` | `scripts/gate/design-gate.sh` | planned (G-037) |
-| REQ-R6 | Elicitation step in skill | `skills/eos-init/SKILL.md` | existing, edit planned (G-045) |
-| REQ-R7 | Threat model lint | `scripts/validate/threat_lint.py` | planned (G-025) |
+| REQ-R1, R2, R3, R4, R5 | PRD lint | `scripts/validate/prd_lint.py` | implemented |
+| REQ-R1 | Requirement to test trace | `scripts/validate/trace.py` | implemented |
+| REQ-R4, R5 | Design gate runs the lint under `lite` | `scripts/gate/design-gate.sh` | implemented |
+| REQ-R6 | Elicitation step in skill | `skills/eos-init/SKILL.md` | implemented |
+| REQ-R7 | Threat model lint | `scripts/validate/threat_lint.py` | implemented |
 
 ## Rationale
 

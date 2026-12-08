@@ -21,14 +21,14 @@ Applies to review of the PRD, design, ADRs, threat model and plans before code i
 
 | Rule | Mechanism | Path | Status |
 |---|---|---|---|
-| DREV-R1 | Design gate runs lints, then verdict check | `scripts/gate/design-gate.sh` | planned (G-037) |
-| DREV-R2 | Read-only reviewer agents | `.claude/agents/design-goldfish.md` | planned (G-047) |
-| DREV-R2, R3 | Hash binding and identity checks | `scripts/gate/verdict.py` | planned (G-003) |
-| DREV-R4 | Elephant reviewer | `.claude/agents/design-elephant.md` | planned (G-047) |
+| DREV-R1 | Design gate runs lints, then verdict check | `scripts/gate/design-gate.sh` | implemented |
+| DREV-R2 | Read-only reviewer agents | `.claude/agents/design-goldfish.md` | implemented |
+| DREV-R2, R3 | Hash binding and identity checks | `scripts/gate/verdict.py` | implemented |
+| DREV-R4 | Elephant reviewer | `.claude/agents/design-elephant.md` | implemented |
 | DREV-R5 | Rubric and findings schema | `schemas/verdict.schema.json` | existing |
-| DREV-R6 | Three-round cap | `scripts/loops/spec-review-loop.sh` | planned (G-037) |
-| DREV-R7 | Threat lint | `scripts/validate/threat_lint.py` | planned (G-025) |
-| DREV-R8 | Approval records | `scripts/gate/approvals-check.py` | planned (G-007) |
+| DREV-R6 | Three-round cap | `scripts/loops/spec-review-loop.sh` | implemented |
+| DREV-R7 | Threat lint | `scripts/validate/threat_lint.py` | implemented |
+| DREV-R8 | Approval records | `scripts/gate/approvals-check.py` | implemented |
 
 ## Rationale
 
