@@ -1,12 +1,15 @@
 #!/usr/bin/env bash
 # Run every validation layer and print PASS/FAIL per layer.
 #
-# Usage: all.sh [--json] [--root DIR]
+# Usage: all.sh [--json] [--root DIR] [--skip LAYER[,LAYER]]
 #   --json      machine-readable result on stdout (layer output is included per layer)
 #   --root DIR  validate another checkout/project root (default: this repo)
+#   --skip L    do not run layer L (repeatable, comma separated); unknown name exits 2
 #
 # Layers: schemas, skills-lint, links, counts (--check), vendored, shell (bash -n, plus shellcheck
-# if installed). Needs PyYAML + jsonschema: python3 -m pip install -r tests/requirements.txt
+# if installed), agents-lint, policies-lint, permissions-lint, rulesets, project-docs. The last
+# five report SKIP (not a failure) when their input is absent: .claude/agents, policies/,
+# .claude/settings*.json or hooks/*.json, .github/rulesets/main.json, <root>/docs/eos. Needs PyYAML + jsonschema: python3 -m pip install -r tests/requirements.txt
 # (set EOS_PYTHON to use a venv interpreter). Exit 0 all layers pass, 1 any layer fails.
 set -uo pipefail
 
@@ -14,17 +17,25 @@ HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(cd "$HERE/../.." && pwd)"
 PY="${EOS_PYTHON:-python3}"
 JSON=0
+SKIP=" "
+ALL_LAYERS=(schemas skills-lint links counts vendored shell agents-lint policies-lint permissions-lint rulesets project-docs)
 while [ $# -gt 0 ]; do
   case "$1" in
     --json) JSON=1; shift;;
     --root) ROOT="$(cd "${2:?--root needs a value}" && pwd)"; shift 2;;
-    -h|--help) sed -n '2,10p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit 0;;
+    --skip)
+      for x in $(echo "${2:?--skip needs a value}" | tr ',' ' '); do
+        case " ${ALL_LAYERS[*]} " in *" $x "*) SKIP="$SKIP$x ";; *) echo "unknown layer: $x" >&2; exit 2;; esac
+      done
+      shift 2;;
+    -h|--help) sed -n '2,14p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit 0;;
     *) echo "unknown argument: $1" >&2; exit 2;;
   esac
 done
 
 TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
-LAYERS=(schemas skills-lint links counts vendored shell)
+LAYERS=()
+for l in "${ALL_LAYERS[@]}"; do case "$SKIP" in *" $l "*) ;; *) LAYERS+=("$l");; esac; done
 
 shell_layer() {
   local files rc=0 f
@@ -41,6 +52,28 @@ shell_layer() {
   return $rc
 }
 
+# project-docs: run the spec/task lints whose script and input both exist (exit 3 = n/a).
+# TODO(W2I): trace.py, adr_lint.py, design_lint.py, nfr_lint.py, threat_lint.py are wired by
+# existence below; confirm each landed after the W2A merge.
+project_docs_layer() {
+  local D="$ROOT/docs/eos" rc=0 ran=0
+  [ -d "$D" ] || { echo "no docs/eos in $ROOT"; return 3; }
+  try() { # try NAME INPUT-FILE ARGS...
+    local n="$1" in="$2"; shift 2
+    [ -f "$HERE/$n" ] && [ -e "$in" ] || return 0
+    ran=$((ran + 1)); "$PY" "$HERE/$n" --root "$ROOT" "$@" || rc=1
+  }
+  try tasks_lint.py "$D/features.json"
+  try prd_lint.py "$D/PRD.md"
+  try design_lint.py "$D/design.md"
+  try nfr_lint.py "$D/PRD.md"
+  try threat_lint.py "$D/threat-model.md"
+  [ "$ran" -gt 0 ] || { echo "no project docs to lint"; return 3; }
+  return $rc
+}
+
+na() { [ -e "$1" ] || { echo "n/a: $1 not present"; return 3; }; }
+
 run_layer() {
   case "$1" in
     schemas) "$PY" "$HERE/schemas.py" --root "$ROOT";;
@@ -49,17 +82,26 @@ run_layer() {
     counts) "$PY" "$HERE/counts.py" --root "$ROOT" --check;;
     vendored) "$PY" "$HERE/vendored.py" --root "$ROOT";;
     shell) shell_layer;;
+    agents-lint) na "$ROOT/.claude/agents" && "$PY" "$HERE/agents_lint.py" --root "$ROOT";;
+    policies-lint) na "$ROOT/policies" && "$PY" "$HERE/policies_lint.py" --root "$ROOT";;
+    permissions-lint)
+      if compgen -G "$ROOT/.claude/settings*.json" >/dev/null || compgen -G "$ROOT/hooks/*.json" >/dev/null; then
+        "$PY" "$HERE/permissions_lint.py" --root "$ROOT"; else echo "n/a: no permission configs"; return 3; fi;;
+    rulesets) na "$ROOT/.github/rulesets/main.json" && "$PY" "$HERE/rulesets.py" --root "$ROOT";;
+    project-docs) project_docs_layer;;
   esac
 }
 
-FAILS=0
+FAILS=0; SKIPS=0
 for l in "${LAYERS[@]}"; do
   run_layer "$l" >"$TMP/$l.out" 2>&1; rc=$?
   echo "$rc" >"$TMP/$l.rc"
-  if [ "$rc" -eq 0 ]; then st=PASS; else st=FAIL; FAILS=$((FAILS + 1)); fi
+  if [ "$rc" -eq 0 ]; then st=PASS
+  elif [ "$rc" -eq 3 ]; then st=SKIP; SKIPS=$((SKIPS + 1))
+  else st=FAIL; FAILS=$((FAILS + 1)); fi
   if [ "$JSON" = 0 ]; then
-    printf '%-12s %s\n' "$l" "$st"
-    [ "$rc" -ne 0 ] && sed 's/^/    /' "$TMP/$l.out"
+    printf '%-17s %s\n' "$l" "$st"
+    [ "$st" = FAIL ] && sed 's/^/    /' "$TMP/$l.out"
   fi
 done
 
@@ -69,11 +111,11 @@ import json, os
 t = os.environ["EOS_TMP"]; layers = []
 for l in os.environ["EOS_LAYERS"].split():
     rc = int(open(f"{t}/{l}.rc").read())
-    layers.append({"layer": l, "status": "PASS" if rc == 0 else "FAIL", "exit_code": rc,
+    layers.append({"layer": l, "status": {0: "PASS", 3: "SKIP"}.get(rc, "FAIL"), "exit_code": rc,
                    "output": open(f"{t}/{l}.out").read().splitlines()})
-print(json.dumps({"root": os.environ["EOS_ROOT"], "ok": all(x["exit_code"] == 0 for x in layers), "layers": layers}, indent=2))'
+print(json.dumps({"root": os.environ["EOS_ROOT"], "ok": all(x["exit_code"] in (0, 3) for x in layers), "layers": layers}, indent=2))'
 else
   echo "---"
-  echo "validate-all: $((${#LAYERS[@]} - FAILS))/${#LAYERS[@]} layers passed"
+  echo "validate-all: $((${#LAYERS[@]} - FAILS - SKIPS))/${#LAYERS[@]} layers passed ($SKIPS skipped as n/a)"
 fi
 [ "$FAILS" -eq 0 ]
