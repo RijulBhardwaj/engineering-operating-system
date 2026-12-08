@@ -7,6 +7,7 @@
 <p>
 <a href="https://github.com/RijulBhardwaj/engineering-operating-system/actions/workflows/validate.yml"><img src="https://github.com/RijulBhardwaj/engineering-operating-system/actions/workflows/validate.yml/badge.svg" alt="validate workflow status"></a>
 <a href="https://github.com/RijulBhardwaj/engineering-operating-system/actions/workflows/security.yml"><img src="https://github.com/RijulBhardwaj/engineering-operating-system/actions/workflows/security.yml/badge.svg" alt="security workflow status"></a>
+<a href="https://github.com/RijulBhardwaj/engineering-operating-system/releases/latest"><img src="https://img.shields.io/github/v/release/RijulBhardwaj/engineering-operating-system" alt="latest release"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
 </p>
 
@@ -42,11 +43,11 @@ Pick one. The plugin is the full version; the skill zip is for places that take 
 | You use | Get it | What you get |
 |---|---|---|
 | **Claude Code** (recommended) | `/plugin marketplace add RijulBhardwaj/engineering-operating-system`<br>`/plugin install engineering-os@eos` | 16 skills, 36 agents, default hooks, policies, scripts |
-| **Claude Code, offline** | `engineering-os-plugin-<version>.zip` from [Releases](https://github.com/RijulBhardwaj/engineering-operating-system/releases), unzip, then `claude --plugin-dir ./engineering-os` | Same as above, from a file |
-| **Claude apps** (claude.ai, desktop) | `engineering-os-skill-<version>.zip` from [Releases](https://github.com/RijulBhardwaj/engineering-operating-system/releases), then upload it under Settings > Capabilities > Skills | One `engineering-os` skill: stage guides covering the 12 stages, policies, agent briefs as reference files, and the gate and loop scripts. No hooks |
+| **Claude Code, offline** | [`engineering-os-plugin-1.2.0.zip`](https://github.com/RijulBhardwaj/engineering-operating-system/releases/download/v1.2.0/engineering-os-plugin-1.2.0.zip) ([all releases](https://github.com/RijulBhardwaj/engineering-operating-system/releases)), unzip, then `claude --plugin-dir ./engineering-os` | Same as above, from a file |
+| **Claude apps** (claude.ai, desktop) | [`engineering-os-skill-1.2.0.zip`](https://github.com/RijulBhardwaj/engineering-operating-system/releases/download/v1.2.0/engineering-os-skill-1.2.0.zip) ([all releases](https://github.com/RijulBhardwaj/engineering-operating-system/releases)), then upload it under Settings > Capabilities > Skills | One `engineering-os` skill: stage guides covering the 12 stages, policies, agent briefs as reference files, and the gate and loop scripts. No hooks |
 | **Claude Code, skill only** | Unzip the skill zip into `~/.claude/skills/` (or a project's `.claude/skills/`) | Same single skill |
 
-Release zips are attached when a version tag (for example `v1.2.0`) is pushed. Until then, or to build from a checkout:
+The current release is [v1.2.0](https://github.com/RijulBhardwaj/engineering-operating-system/releases/tag/v1.2.0). Each version tag runs the tests, then builds and attaches both zips. To build them from a checkout instead:
 
 ```bash
 # writes dist/engineering-os-skill-<version>.zip and dist/engineering-os-plugin-<version>.zip
