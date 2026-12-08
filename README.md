@@ -12,7 +12,7 @@
 
 </div>
 
-`engineering-os` gives Claude eleven skills, 30 layer agents, three guard hooks, 19 generic policies, templates and runnable validation scripts. Every loop has a cap and every stage writes a file you can inspect. The repository is also the owner's personal engineering setup, but nothing the plugin does depends on the owner's paths, accounts or global `CLAUDE.md`.
+`engineering-os` gives Claude eleven skills, 30 layer agents, three guard hooks, 19 generic policies, templates and runnable validation scripts. Every loop has a cap and every stage writes a file you can inspect. Nothing it does depends on a particular machine, account or global `CLAUDE.md`.
 
 ## Download and install
 
@@ -22,7 +22,7 @@ Pick one. The plugin is the full version; the skill zip is for places that take 
 |---|---|---|
 | **Claude Code** (recommended) | `/plugin marketplace add RijulBhardwaj/engineering-operating-system`<br>`/plugin install engineering-os@eos` | 11 skills, 30 agents, guard and gate hooks, policies, scripts |
 | **Claude Code, offline** | `engineering-os-plugin-<version>.zip` from [Releases](https://github.com/RijulBhardwaj/engineering-operating-system/releases), unzip, then `claude --plugin-dir ./engineering-os` | Same as above, from a file |
-| **Claude apps** (claude.ai, desktop) | `engineering-os-skill-<version>.zip` from [Releases](https://github.com/RijulBhardwaj/engineering-operating-system/releases), then upload it under Settings > Capabilities > Skills | One `engineering-os` skill: the 12 stage guides, policies, agent briefs as reference files, and the gate and loop scripts. No hooks |
+| **Claude apps** (claude.ai, desktop) | `engineering-os-skill-<version>.zip` from [Releases](https://github.com/RijulBhardwaj/engineering-operating-system/releases), then upload it under Settings > Capabilities > Skills | One `engineering-os` skill: 11 stage guides covering the 12 stages, policies, agent briefs as reference files, and the gate and loop scripts. No hooks |
 | **Claude Code, skill only** | Unzip the skill zip into `~/.claude/skills/` (or a project's `.claude/skills/`) | Same single skill |
 
 Release zips are attached when a version tag (for example `v1.2.0`) is pushed. Until then, or to build from a checkout:
@@ -197,7 +197,33 @@ exit code: 0
 
 `tests/test_e2e_pipeline.py` walks the sample app through all 12 stages with these scripts and hooks. A Claude Code session with this repo checked out listed all 30 agents with their descriptions and tool limits, so the agent frontmatter loads. Not run yet: an LLM-driven session using the skills and hooks end to end, and `claude plugin eval` (it needs an API key). The eval cases in `evals/` are authored but were not run as a suite; see [`evals/README.md`](evals/README.md) for exactly what was tried.
 
-## Use it in your own setup
+## Repository layout
+
+| Path | Purpose |
+|---|---|
+| [`skills/`](skills/), [`hooks/`](hooks/), [`.claude-plugin/`](.claude-plugin/) | The plugin |
+| [`.claude/agents/`](.claude/agents/) | The 30 plugin agents (frontmatter: tools, model tier) |
+| [`docs/`](docs/) | [STAGES](docs/STAGES.md), [CATALOG](docs/CATALOG.md), ADRs, examples, research notes with review records |
+| [`scripts/`](scripts/), [`tests/`](tests/), [`examples/`](examples/) | Validators, loop, gate, packaging, tests, sample app |
+| [`packaging/skill/`](packaging/skill/SKILL.md) | Entry point of the standalone skill zip (`scripts/package/build.sh`) |
+| [`policies/`](policies/README.md) | 19 generic policies and the one-page DIGEST |
+| [`templates/`](templates/), [`schemas/`](schemas/), [`registry/`](registry/) | Templates, JSON schemas, tool/skill registries and `factory-catalog.yaml` |
+| [`workflows/`](workflows/), [`harness/`](harness/) | Stage docs; harness modules with honest status per module |
+
+## Limitations
+
+- Skills are prompts. Claude can still skip a step; the hooks, scripts, validators and CI are what enforce things mechanically. The hooks are a seatbelt, not a sandbox: they fail open and an agent could edit `enforce_gate`.
+- Reviewers, goldfish and verifier are all the same model family, so a shared blind spot can pass all of them. Human sign-off on consequential changes stays with you.
+- The QA gate script covers lint, tests, dependency audit, SAST (local semgrep config or bandit) and a secret scan for Python, Node and shell; a missing tool is reported as skipped and the report is marked incomplete. Mutation testing, performance budgets and live UI walkthroughs are procedures (`policies/testing-policy.md`, the performance-engineer agent), not automated.
+- No real application has shipped through the pipeline yet; the sample app and the end-to-end test exercise the scripts and hooks, not an LLM session.
+- Declared gaps and unbuilt items: [`FINAL_IMPLEMENTATION_REPORT.md`](FINAL_IMPLEMENTATION_REPORT.md) and [`ROADMAP.md`](ROADMAP.md).
+
+## Maintainer notes
+
+This repository is also its author's own engineering setup. These parts are not loaded by the plugin or the skill zip.
+
+<details>
+<summary>Owner overlay, bootstrap scripts and extra folders</summary>
 
 | | Plugin | Bootstrap (`bootstrap/install.sh`) |
 |---|---|---|
@@ -210,29 +236,13 @@ exit code: 0
 
 The owner's own projects and profile (`projects/project-registry.yaml`, `knowledge/examples/`) are an example overlay. The plugin does not read them.
 
-## Repository layout
-
 | Path | Purpose |
 |---|---|
-| [`skills/`](skills/), [`hooks/`](hooks/), [`.claude-plugin/`](.claude-plugin/) | The plugin |
-| [`.claude/agents/`](.claude/agents/) | The 30 plugin agents (frontmatter: tools, model tier) |
 | [`.claude/rules/`](.claude/rules/) | The owner's own rules (not loaded by the plugin; `policies/` is the generic version) |
-| [`docs/`](docs/) | [STAGES](docs/STAGES.md), [CATALOG](docs/CATALOG.md), ADRs, examples, research notes with review records |
-| [`scripts/`](scripts/), [`tests/`](tests/), [`examples/`](examples/) | Validators, loop, gate, packaging, tests, sample app |
-| [`packaging/skill/`](packaging/skill/SKILL.md) | Entry point of the standalone skill zip (`scripts/package/build.sh`) |
-| [`policies/`](policies/README.md) | 19 generic policies and the one-page DIGEST |
-| [`templates/`](templates/), [`schemas/`](schemas/), [`registry/`](registry/) | Templates, JSON schemas, tool/skill registries and `factory-catalog.yaml` |
-| [`workflows/`](workflows/), [`harness/`](harness/) | Stage docs; harness modules with honest status per module |
 | [`bootstrap/`](bootstrap/) | Install, sync, doctor for the owner's machines |
 | [`knowledge/`](knowledge/), [`observability/`](observability/), [`engineering/`](engineering/) | Owner's notes and records |
 
-## Limitations
-
-- Skills are prompts. Claude can still skip a step; the hooks, scripts, validators and CI are what enforce things mechanically. The hooks are a seatbelt, not a sandbox: they fail open and an agent could edit `enforce_gate`.
-- Reviewers, goldfish and verifier are all the same model family, so a shared blind spot can pass all of them. Human sign-off on consequential changes stays with you.
-- The QA gate script covers lint, tests, dependency audit, SAST (local semgrep config or bandit) and a secret scan for Python, Node and shell; a missing tool is reported as skipped and the report is marked incomplete. Mutation testing, performance budgets and live UI walkthroughs are procedures (`policies/testing-policy.md`, the performance-engineer agent), not automated.
-- No real application has shipped through the pipeline yet; the sample app and the end-to-end test exercise the scripts and hooks, not an LLM session.
-- Declared gaps and unbuilt items: [`FINAL_IMPLEMENTATION_REPORT.md`](FINAL_IMPLEMENTATION_REPORT.md) and [`ROADMAP.md`](ROADMAP.md).
+</details>
 
 ## Contributing and licence
 

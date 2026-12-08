@@ -48,4 +48,6 @@ The plugin ships these as agents. Here they are briefs: give one to a subagent a
 ## Limits of the standalone skill
 
 - No hooks: nothing blocks a force-push or stops a session on a stale gate. Apply the non-negotiables yourself, or install the plugin.
+- Some policies mention repo-maintenance checks (`scripts/validate/all.sh`, `agents_lint.py`, `counts.py`, `links.py`, `scripts/discovery/`). Those check the engineering-os repository itself and are not in this zip; skip them in your own project.
+- The gate and loops write `docs/eos/gate-report.json` and `docs/eos/audit/`. Commit them as evidence, or add them to `.gitignore` if you keep evidence elsewhere.
 - Scripts need `bash` and Python 3.9+ where the skill runs. Where there is no shell, follow the guides by hand and say which checks were not run.

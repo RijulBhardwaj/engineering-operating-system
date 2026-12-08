@@ -28,7 +28,7 @@ allowed-tools: Read Write Edit Glob Grep Bash Agent
 
 | Exit | Meaning | Action |
 |---|---|---|
-| 0 | gate passed | write `build-log.md`, proceed to `/engineering-os:eos-review` |
+| 0 | gate passed | write `build-log.md` now (until it exists, `eos-status` shows stage 7 passed but stage 6 still open), then proceed to `/engineering-os:eos-review` |
 | 1 | gate failed, cap not reached | fix the code and call the loop again |
 | 10 | iteration cap reached | stop, report digest and what was tried, ask the user |
 | 11 | same failure fingerprint twice | circuit breaker: switch to a materially different approach, or escalate. Do not retry identically |

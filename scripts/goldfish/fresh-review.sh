@@ -38,7 +38,7 @@ Answer in under 300 words. First line exactly: VERDICT: APPROVED or VERDICT: REV
 
 RES="$WORK/result.txt"
 if ! (cd "$WORK" && "$CLAUDE" -p "$PROMPT" --tools Read --setting-sources "" --strict-mcp-config \
-      --no-session-persistence --model "$MODEL" --max-budget-usd "$BUDGET" --output-format text) >"$RES" 2>"$WORK/err.txt"; then
+      --no-session-persistence --model "$MODEL" --max-budget-usd "$BUDGET" --output-format text </dev/null) >"$RES" 2>"$WORK/err.txt"; then
   echo "claude -p failed (not signed in, budget, or network): $(head -c 300 "$WORK/err.txt")" >&2
   echo "fall back to the subagent goldfish in eos-spec" >&2
   exit 3
