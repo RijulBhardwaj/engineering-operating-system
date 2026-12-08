@@ -81,43 +81,49 @@ Hooks (all fail open, details in [`hooks/README.md`](hooks/README.md)): `Session
 ## The 12-stage flow
 
 ```mermaid
-flowchart LR
-  S1["1 Requirements<br/>eos-init<br/>requirements-analyst"] --> S2["2 Plan<br/>eos-spec<br/>spec-writer"]
-  S2 --> S3{"3 Goldfish review<br/>fresh claude -p or plan-reviewer<br/>cap 3 rounds"}
-  S3 -- REVISE / REJECT --> S2
-  S3 -- APPROVED --> S4["4 ADR<br/>eos-adr<br/>software-architect"]
-  S4 --> S5["5 Tasks + trace<br/>task-planner"]
-  S5 --> S6["6 Build, test first<br/>eos-tdd · implementer"]
-  S6 --> S7{"7 QA gate<br/>lint · tests · audit · SAST · secrets<br/>fix loop cap 5"}
-  S7 -- fails --> S6
-  S7 -- passes --> S8{"8 Review council<br/>reviewers + adversarial-verifier<br/>cap 3 rounds"}
-  S8 -- bug --> S6
-  S8 -- design wrong --> S2
-  S8 -- SHIP --> S9["9 Infra, perf, supply chain<br/>dependency-auditor"]
-  S9 --> S10["10 Ship<br/>human approves merge and deploy<br/>release-manager"]
-  S10 --> S11["11 Monitor<br/>sre-engineer"]
-  S11 -- incident --> S6
-  S11 --> S12["12 Retro<br/>retro-facilitator"]
+flowchart TB
+  subgraph PLAN["Plan"]
+    direction LR
+    S1["1 Requirements"] --> S2["2 Spec"] --> S3{"3 Goldfish<br/>review"} --> S4["4 ADR"] --> S5["5 Tasks"]
+  end
+  subgraph BUILD["Build"]
+    direction LR
+    S6["6 Build,<br/>test first"] --> S7{"7 QA gate"}
+  end
+  subgraph SHIP["Ship"]
+    direction LR
+    S8{"8 Review<br/>council"} --> S9["9 Infra, perf,<br/>supply chain"] --> S10["10 Ship<br/>(human approves)"] --> S11["11 Monitor"] --> S12["12 Retro"]
+  end
+  PLAN --> BUILD --> SHIP
 ```
+
+Loop-backs, each capped: a goldfish REVISE or REJECT returns to stage 2 (3 rounds); a failing QA gate returns to stage 6 (5 fix iterations); the review council sends bugs to stage 6 and design flaws to stage 2 (3 rounds); a production incident returns to stage 6. The [Skills](#skills) table above names the skill for each stage, and [docs/CATALOG.md](docs/CATALOG.md) names the agent.
 
 Every stage writes its artifact under the project's `docs/eos/`; `scripts/eos-status.sh` reads them to tell you where you are.
 
 How the plugin enforces it:
 
 ```mermaid
-flowchart TB
-  subgraph Session["Claude Code session (the only orchestrator)"]
-    SK["11 skills<br/>/engineering-os:eos ..."] -->|dispatch| AG["30 agents<br/>least-privilege tools, model tier"]
+flowchart LR
+  subgraph IN["Loaded at session start"]
+    direction TB
+    H1["SessionStart hook<br/>stage status + policy digest"]
+    POL["19 policies"]
   end
-  H1["SessionStart hook<br/>stage status + policy digest"] --> Session
-  Session -->|every Bash call| H2{"PreToolUse guard<br/>deny: force-push, --no-verify, rm -rf /<br/>ask: merge, push to main, deploy, publish"}
-  Session -->|before finishing| H3{"Stop hook<br/>gate report missing, failing or stale? block"}
-  SK --> SC["scripts: gate/run.sh, trace.py,<br/>build-fix-loop, round-counter, fresh-review"]
-  SC --> ART[("docs/eos/<br/>PRD, design, ADR, tasks,<br/>gate-report.json, review, ship")]
-  H3 --> ART
-  POL["policies/ (19)"] -.-> SK
-  POL -.-> AG
-  CAT["docs/CATALOG.md<br/>companion skills and agents"] -.-> SK
+  subgraph RUN["Claude Code session"]
+    direction TB
+    SK["11 skills"] -->|dispatch| AG["30 agents<br/>least-privilege tools"]
+  end
+  subgraph GUARD["Hooks"]
+    direction TB
+    H2["Bash guard<br/>blocks force-push<br/>asks before merge, deploy"]
+    H3["Stop gate<br/>blocks on a missing,<br/>failing or stale gate"]
+  end
+  ART[("docs/eos/<br/>evidence files")]
+  IN --> RUN
+  RUN --> GUARD
+  RUN -->|gate, trace, loop scripts| ART
+  H3 -.->|checks| ART
 ```
 
 A defect returns to the stage that owns it (for example a failing gate goes back to stage 6, a rejected plan back to stage 2), never patched at the wrong layer. Full stage table, artifacts and loop-back table: [`workflows/end-to-end-development/`](workflows/end-to-end-development/README.md). Per-stage pages: [specification](workflows/specification-driven-development/README.md), [autonomous build](workflows/autonomous-development/README.md), [testing](workflows/testing/README.md), [code review](workflows/code-review/README.md), [deployment](workflows/deployment/README.md).
