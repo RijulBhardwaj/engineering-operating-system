@@ -1,0 +1,11 @@
+{
+  "id": "ESC-1",
+  "run_id": "run-20260101T000000-abc123",
+  "stage": 6,
+  "reason": "loop_cap",
+  "detail": "5 iterations",
+  "opened_at": "2026-01-01T00:00:00Z",
+  "status": "resolved",
+  "resolved_at": "2026-01-02T00:00:00Z",
+  "approval_ref": "escalation:ESC-1"
+}

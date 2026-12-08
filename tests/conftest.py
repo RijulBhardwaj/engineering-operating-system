@@ -54,3 +54,14 @@ def write(path, text):
 
 def jsonl(path):
     return [json.loads(line) for line in pathlib.Path(path).read_text().splitlines() if line.strip()]
+
+
+@pytest.fixture
+def git_repo(tmp_path):
+    """An empty git repository with a local identity (no commits yet)."""
+    r = tmp_path / "gitrepo"
+    r.mkdir()
+    for a in (["init", "-q"], ["config", "user.email", "t@example.com"], ["config", "user.name", "t"],
+              ["config", "commit.gpgsign", "false"]):
+        subprocess.run(["git", "-C", str(r), *a], check=True, capture_output=True)
+    return r

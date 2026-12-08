@@ -1,0 +1,13 @@
+{
+  "tool": "prd_lint",
+  "status": "failed",
+  "findings": [
+    {
+      "id": "E",
+      "severity": "fatal",
+      "path": "p",
+      "line": 1,
+      "message": "m"
+    }
+  ]
+}

@@ -10,3 +10,5 @@ Plugin skill: `/engineering-os:eos-ship`. Pipeline position: stages 10 (merge, d
 | Loop edges | Deploy or verify fails: back to stage 6. Incident: root-cause, fix re-enters at stage 6, lesson goes to `knowledge/wiki/`. Requirement proved wrong: back to stage 1. |
 | Exit criteria | Verification check passes against the running system; monitoring status stated. |
 | Status | The skill is a checklist and record keeper. This repo does not itself deploy anything; no application has shipped through it yet (see `FINAL_IMPLEMENTATION_REPORT.md`). |
+
+Factory stage detail (entry, exit commands, caps, escalation): [factory-stages](../factory-stages/README.md#stage-10-ship). Index: [workflows](../README.md).

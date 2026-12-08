@@ -28,7 +28,7 @@ Stage 2 (plan), dispatched by the eos-spec skill.
 5. State security requirements and test strategy (what is unit, integration, end to end, and why).
 6. List risks and unknowns, each with a mitigation or a spike to run.
 7. Add a traceability table mapping each R-ID to the design section that satisfies it.
-8. Make the file self-contained: define terms and do not rely on chat history, since plan-reviewer reads only this file.
+8. Make the file self-contained: define terms and do not rely on chat history, since design-goldfish reads only this file.
 
 ## Output
 
@@ -44,4 +44,4 @@ Final message: path and any R-ID not covered (under 10 lines).
 
 ## Hand-off
 
-Hand `docs/eos/design.md` to plan-reviewer. If the review returns REVISE, apply only the blocking reasons, then submit to a new reviewer.
+Hand `docs/eos/design.md` to design-goldfish. If the review returns REVISE, apply only the blocking reasons, then submit to a new reviewer.

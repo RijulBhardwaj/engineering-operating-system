@@ -1,6 +1,6 @@
 # Factory catalog: stage to skills, agents and companions. Edit by hand; docs/CATALOG.md mirrors it.
 version: 1
-last_reviewed: '2026-12-07'
+last_reviewed: '2026-12-08'
 stages:
 - id: requirements
   stage: '1'
@@ -9,6 +9,7 @@ stages:
   - eos-init
   eos_agents:
   - requirements-analyst
+  - prd-goldfish
   external:
   - name: brainstorming
     kind: skill
@@ -73,7 +74,9 @@ stages:
   eos_skills:
   - eos-spec
   eos_agents:
-  - plan-reviewer
+  - design-goldfish
+  - design-elephant
+  - plan-goldfish
   external:
   - name: /speckit.analyze
     kind: command
@@ -132,6 +135,7 @@ stages:
   - eos-build-loop
   eos_agents:
   - task-planner
+  - plan-goldfish
   external:
   - name: writing-plans
     kind: skill
@@ -160,6 +164,7 @@ stages:
   eos_skills:
   - eos-build-loop
   - eos-tdd
+  - eos-refactor
   eos_agents:
   - implementer
   - backend-engineer
@@ -201,6 +206,7 @@ stages:
   eos_skills:
   - eos-tdd
   - eos-build-loop
+  - eos-test-design
   eos_agents:
   - test-engineer
   - qa-engineer
@@ -296,6 +302,7 @@ stages:
   eos_agents:
   - code-reviewer
   - adversarial-verifier
+  - code-goldfish
   external:
   - name: requesting-code-review
     kind: skill
@@ -331,9 +338,11 @@ stages:
   eos_skills:
   - eos-review
   - eos-validate
+  - eos-threat-model
   eos_agents:
   - security-engineer
   - adversarial-verifier
+  - threat-modeler
   external:
   - name: differential-review
     kind: skill
@@ -441,6 +450,7 @@ stages:
   title: Release
   eos_skills:
   - eos-ship
+  - eos-approve
   eos_agents:
   - release-manager
   - devops-engineer
@@ -472,9 +482,11 @@ stages:
   title: Operations
   eos_skills:
   - eos-ship
+  - eos-incident
   eos_agents:
   - sre-engineer
   - failure-recovery
+  - sre-reviewer
   external:
   - name: wshobson agents and plugins
     kind: plugin

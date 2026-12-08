@@ -15,7 +15,8 @@ Detect which of the 12 lifecycle stages a project is in, show it, and name the n
 1. Resolve the project directory: `$ARGUMENTS` if given, else the current working directory.
 2. Run the status script and show its output verbatim:
    `bash "${CLAUDE_PLUGIN_ROOT}/scripts/eos-status.sh" "<project-dir>"`
-   If the script is missing or fails, fall back to listing `docs/eos/` and matching files against the artifact table below. Say that you used the fallback.
+   In a factory run (a `docs/eos/run-state.json` exists), also run `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/factory/run.py" status --root "<project-dir>"`: its stage, open escalations and next action take precedence over file matching. An open escalation means stop and tell the user; do not name a next skill.
+   If the status script is missing or fails, fall back to listing `docs/eos/` and matching files against the artifact table below. Say that you used the fallback.
 3. Classify the request (see Triviality). Trivial work does not enter the pipeline.
 4. Map the current stage to the next action:
 
@@ -25,9 +26,9 @@ Detect which of the 12 lifecycle stages a project is in, show it, and name the n
 | 2 Plan | `design.md` | `/engineering-os:eos-spec` |
 | 3 Goldfish review | `goldfish-review.md` with verdict `APPROVED` | `/engineering-os:eos-spec` |
 | 4 Architecture + ADR | `adr/ADR-*.md` with `Status: Accepted` | `/engineering-os:eos-adr` |
-| 5 Task decomposition | `tasks.md` | `/engineering-os:eos-build-loop` |
-| 6-7 Implement + QA gate | `build-log.md`, `gate-report.json` with pass | `/engineering-os:eos-build-loop` |
-| 8 Review council | `review-findings.md` | `/engineering-os:eos-review` |
+| 5 Task decomposition | `features.json`, `tasks.md` | `/engineering-os:eos-build-loop` |
+| 6-7 Implement + QA gate | `build-log.md`, `progress.md`, `gate-report.json` with pass | `/engineering-os:eos-build-loop` (test design: `/engineering-os:eos-test-design`; behaviour-preserving restructuring: `/engineering-os:eos-refactor`) |
+| 8 Review council | `review-findings.json`, `review-findings.md`, goldfish and elephant verdicts | `/engineering-os:eos-review` |
 | 9 Infra/compliance/perf | `validation.md` | `/engineering-os:eos-validate`, then `/engineering-os:eos-review` |
 | 10 Merge, deploy, verify | `SETUP_AND_RUN.md`, `ship-report.md` | `/engineering-os:eos-ship` |
 | 11 Monitor + feedback | `postmortem.md` or "no incident" line in `ship-report.md` | `/engineering-os:eos-ship` |

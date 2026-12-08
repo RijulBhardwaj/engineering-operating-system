@@ -1,0 +1,26 @@
+{
+  "project_id": "p",
+  "name": "P",
+  "status": "planned",
+  "policy_version": 1,
+  "risk_tier": "low",
+  "size": "small",
+  "gate": {
+    "required_layers": [
+      "lint"
+    ],
+    "commands": {
+      "test": "pytest -q"
+    },
+    "steps_dir": ".eos/steps.d",
+    "dep_allowlist": ".eos/dep-allowlist.txt",
+    "mutation_threshold": 70
+  },
+  "thresholds": {
+    "flake_runs": 5
+  },
+  "budget": {
+    "max_cost_usd": 5,
+    "max_seconds": 3600
+  }
+}

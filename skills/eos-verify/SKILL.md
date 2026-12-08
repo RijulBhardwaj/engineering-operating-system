@@ -12,7 +12,7 @@ A claim of success needs fresh evidence from this turn. Idea credit: the verific
 ## Procedure
 
 1. Write the claim down exactly, for example "REQ-3 is implemented and tested".
-2. Name the command that would prove it false. Examples: the failing test now passing, `bash "${CLAUDE_PLUGIN_ROOT}/scripts/gate/run.sh" . --report docs/eos/gate-report.json`, `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/validate/trace.py" --root .`, a real CLI or HTTP call, a browser walkthrough for UI.
+2. Name the command that would prove it false. Examples: the failing test now passing, `bash "${CLAUDE_PLUGIN_ROOT}/scripts/gate/run.sh" . --report docs/eos/gate-report.json`, `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/validate/trace_tests.py" --root .`, a real CLI or HTTP call, a browser walkthrough for UI.
 3. Run it now. Not from memory, not from an earlier turn if any file changed since.
 4. Read the whole output. Count passes, failures, skips.
 5. Report: claim, command, exit code, counts, and the relevant output lines. Then state the claim at the strength the evidence supports.

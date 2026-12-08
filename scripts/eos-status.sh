@@ -113,4 +113,7 @@ elif [ "$CUR" = 0 ]; then
 else
   echo "Current stage: $CUR ${NAMES[$((CUR - 1))]}"
 fi
+if [ -f "$DIR/docs/eos/run-state.json" ]; then
+  echo "Note: this project uses the factory runner; its state is authoritative: python3 scripts/factory/run.py status --root \"$DIR\""
+fi
 if [ -n "$NEXT_SKILL" ]; then echo "Next action: run /engineering-os:$NEXT_SKILL ($NEXT_MSG)"; else echo "Next action: $NEXT_MSG"; fi

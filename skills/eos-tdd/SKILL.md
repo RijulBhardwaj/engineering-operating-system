@@ -12,7 +12,7 @@ Discipline used inside stage 6 (`/engineering-os:eos-build-loop`). Idea credit: 
 ## Procedure, per behaviour
 
 1. **Pick one behaviour.** Take one acceptance criterion from `docs/eos/tasks.md` (an EARS line such as `WHEN <trigger> THE SYSTEM SHALL <response>`). Note its `REQ-n`.
-2. **Red.** Write one test for that behaviour only. Put the `REQ-n` in the test name or a comment, so `scripts/validate/trace.py` can see it. Run just that test. It must FAIL, and fail for the expected reason (assertion, not import error or typo). Paste the failing output into your notes. A test that passes before the code exists proves nothing: fix the test.
+2. **Red.** Write one test for that behaviour only. Put the `REQ-n` in the test name or a comment, so `scripts/validate/trace_tests.py` can see it. Run just that test. It must FAIL, and fail for the expected reason (assertion, not import error or typo). Paste the failing output into your notes. A test that passes before the code exists proves nothing: fix the test.
 3. **Green.** Write the least code that makes it pass. Run the test, then the whole suite. Nothing else may break.
 4. **Refactor.** Clean names and duplication with the suite green. Run the suite again.
 5. Repeat for the next behaviour. Then hand back to the build loop's QA gate.

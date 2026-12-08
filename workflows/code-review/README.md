@@ -12,3 +12,5 @@ Plugin skill: `/engineering-os:eos-review`. Pipeline position: stage 8 in [`../e
 | Limits | All reviewers share a model family, so a common blind spot can pass all of them. Not a substitute for human sign-off on irreversible changes. |
 
 Extra dispatch prompts for each pass live in `.claude/rules/release-review-passes.md`.
+
+Factory stage detail (entry, exit commands, caps, escalation): [factory-stages](../factory-stages/README.md#stage-8-review). Index: [workflows](../README.md).

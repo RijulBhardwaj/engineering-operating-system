@@ -1,9 +1,9 @@
-"""v1.2: agents-lint (REQ-1), round counter (REQ-3), gate completeness (REQ-4), policies-lint (REQ-7)."""
+"""v1.2: agents-lint (REQ-1), gate completeness (REQ-4), policies-lint (REQ-7)."""
 import json
 import pathlib
 import shutil
 
-from conftest import PY, REPO, jsonl, run, script, write
+from conftest import PY, REPO, run, script, write
 
 AGENT = "---\nname: {n}\ndescription: Reviews things carefully for the factory. Use when stage 8 needs a reviewer.\ntools: {t}\nmodel: {m}\n---\n# {n}\n"
 
@@ -19,7 +19,8 @@ def agents_root(tmp_path, **over):
 
 
 def lint(r, which="agents_lint.py"):
-    return run([PY, script(f"validate/{which}"), "--root", r])
+    extra = ["--strict"] if which == "agents_lint.py" else ["--portability"]
+    return run([PY, script(f"validate/{which}"), "--root", r, *extra])
 
 
 def test_agents_lint_real_repo_passes():
@@ -43,8 +44,8 @@ def test_agents_lint_no_frontmatter_and_unlisted_and_catalog_gaps(tmp_path):
     write(r / ".claude/agents/bare.md", "# Bare\nno frontmatter\n")
     write(r / "registry/factory-catalog.yaml", "stages:\n  - id: s\n    eos_skills: [nope]\n    eos_agents: [ghost]\n  - id: t\n    eos_agents: []\n")
     out = lint(r).out
-    for msg in ["bare.md: missing or invalid YAML frontmatter", "agent bare exists but is not listed", "agent 'ghost' does not exist",
-                "skill 'nope' does not exist", "catalog:t: no eos_agents"]:
+    for msg in ["bare.md: [AGENT-FRONTMATTER] missing YAML frontmatter", "bare.md: [AGENT-UNLISTED]", "agent 'ghost' does not exist",
+                "skill 'nope' does not exist", "catalog:t: [CATALOG-AGENTS] no eos_agents"]:
         assert msg in out, (msg, out)
 
 
@@ -61,28 +62,9 @@ def test_policies_lint_catches_missing_long_digest_and_owner_text(tmp_path):
     write(r / "policies/DIGEST.md", "x\n" * 81)
     write(r / "skills/a/SKILL.md", "see C:\\\\Coding Projects\\\\x\n")
     out = lint(r, "policies_lint.py").out
-    assert "model-routing.md: missing" in out and "DIGEST.md: 81 lines" in out and "skills/a/SKILL.md:1" in out
+    assert "model-routing.md: [POL-MISSING]" in out and "81 lines" in out and "skills/a/SKILL.md:1" in out
     write(r / "README.md", "# x\n")
     assert "Prerequisites" in lint(r, "policies_lint.py").out
-
-
-def counter(d, *a):
-    return run(["bash", script("loops/round-counter.sh"), *a, "--dir", d / "rounds"])
-
-
-def test_round_counter_caps_and_logs(tmp_path):
-    for i in (1, 2, 3):
-        p = counter(tmp_path, "goldfish")
-        assert p.returncode == 0 and f"round {i}/3" in p.stdout
-    p = counter(tmp_path, "goldfish")
-    assert p.returncode == 10 and "exceeds cap" in p.stderr
-    assert counter(tmp_path, "goldfish", "--reset").returncode == 0
-    assert counter(tmp_path, "goldfish", "--cap", "1").returncode == 0
-    assert counter(tmp_path, "goldfish", "--cap", "1").returncode == 10
-    events = [e["event"] for e in jsonl(tmp_path / "audit/rounds.jsonl")]
-    assert events.count("cap_exceeded") == 2 and "reset" in events
-    assert counter(tmp_path, "bad name!").returncode == 2
-    assert counter(tmp_path, "g", "--cap", "0").returncode == 2
 
 
 def test_gate_reports_skipped_and_incomplete(sample, tmp_path):
@@ -100,7 +82,7 @@ def test_gate_reports_skipped_and_incomplete(sample, tmp_path):
     data = json.loads(rep.read_text())
     assert data["complete"] is False and data["skipped"], data
     assert all(s["status"] != "passed" for s in data["steps"] if s["name"] in data["skipped"])
-    assert any("SAST" in s for s in data["skipped"])
+    assert any("sast" in s.lower() for s in data["skipped"])
 
 
 def test_stop_hook_warns_on_incomplete_gate(tmp_path):

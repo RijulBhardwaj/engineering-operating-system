@@ -2,18 +2,126 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "AuditEvent",
   "type": "object",
-  "required": ["timestamp", "actor", "event_type", "status"],
+  "required": [
+    "timestamp",
+    "actor",
+    "event_type",
+    "status"
+  ],
   "properties": {
-    "timestamp": {"type": "string", "format": "date-time"},
-    "session_id": {"type": "string"},
-    "project_id": {"type": "string"},
-    "actor": {"type": "string"},
-    "event_type": {"type": "string"},
-    "resource": {"type": "string"},
-    "status": {"enum": ["started", "passed", "failed", "blocked"]},
-    "branch": {"type": "string"},
-    "commit": {"type": "string"},
-    "details": {"type": "object"},
-    "evidence": {"type": "array"}
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "session_id": {
+      "type": "string"
+    },
+    "project_id": {
+      "type": "string"
+    },
+    "actor": {
+      "type": "string"
+    },
+    "event_type": {
+      "type": "string"
+    },
+    "resource": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "started",
+        "passed",
+        "failed",
+        "blocked"
+      ]
+    },
+    "branch": {
+      "type": "string"
+    },
+    "commit": {
+      "type": "string"
+    },
+    "details": {
+      "type": "object"
+    },
+    "evidence": {
+      "type": "array"
+    },
+    "tool": {
+      "type": "string"
+    },
+    "permission_decision": {
+      "enum": [
+        "allow",
+        "ask",
+        "deny",
+        "defer"
+      ]
+    },
+    "approver": {
+      "type": "string"
+    },
+    "approval_ref": {
+      "type": "string"
+    },
+    "artifact_path": {
+      "type": "string"
+    },
+    "artifact_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "reply_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "model": {
+      "type": "string"
+    },
+    "tokens": {
+      "type": "object",
+      "properties": {
+        "input": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "output": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "cost_usd": {
+      "type": "number",
+      "minimum": 0
+    },
+    "prev_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "redacted": {
+      "type": "boolean"
+    },
+    "run_id": {
+      "type": "string"
+    },
+    "stage": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 12
+    },
+    "agent_id": {
+      "type": "string"
+    },
+    "agent_type": {
+      "type": "string"
+    },
+    "parent_session_id": {
+      "type": "string"
+    },
+    "escalation_id": {
+      "type": "string"
+    }
   }
 }

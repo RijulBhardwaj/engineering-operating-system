@@ -1,0 +1,55 @@
+# Factory thresholds: single source for numeric limits that scripts read via
+# load_thresholds() in scripts/validate/_common.py. A project overrides keys under
+# `thresholds:` in docs/eos/project.yaml. Scripts never hard-code these values.
+#
+# Status: every value is a PROPOSAL (defaults set by the factory interface contract,
+# docs/factory/INTERFACES.md section 8). None is taken from a sourced standard.
+# Rationale and the rules that use each key: policies/*.md, docs/research/R-C-security-governance.md.
+
+mutation_threshold: 70     # percent of mutants killed; used by gate step 50-mutation (strict: required)
+flake_runs: 5              # repeat runs for the flaky-test check (gate step 41-flake)
+waiver_max_days: 90        # WAIVER-R2; R-C section 9 item 7 proposes a 90-day default
+flag_expiry_days: 14       # feature-flag expiry audited by scripts/release/flag-audit.sh
+review_max_rounds: 3       # BUDGET-R2; review rounds before escalation
+loop_max_iterations: 5     # BUDGET-R2; build-fix iterations before escalation
+max_seconds: 3600          # BUDGET-R1; wall-clock cap per run
+max_cost_usd: 5            # BUDGET-R1; cost cap per run
+
+# Keys added by the security policies (proposals):
+audit_archive_days: 365    # RET-R3; matches the existing "older than 1 year" rule
+dep_min_age_days: 30       # SUPPLY-R3; minimum age of a new package
+budget_warn_fraction: 0.8  # BUDGET-R6; fraction of a cap at which work wraps up
+
+# Agents that predate frontmatter; exempt from agents_lint frontmatter checks.
+legacy_agents:
+  - ai-ml-engineer
+  - audit-evidence
+  - backend-engineer
+  - cloud-engineer
+  - code-reviewer
+  - data-engineer
+  - devops-engineer
+  - engineering-lead
+  - failure-recovery
+  - frontend-engineer
+  - qa-engineer
+  - quality-gatekeeper
+  - security-engineer
+  - software-architect
+  - technical-writer
+
+# Profile selection (INTERFACES section 8): strict if risk_tier is high; lite if size is
+# small and risk_tier is low; otherwise standard.
+profiles:
+  lite:
+    skip_lints: [design_lint, nfr_lint, threat_lint]
+    mutation: skip
+    min_attestation: none
+  standard:
+    skip_lints: []
+    mutation: advisory
+    min_attestation: none
+  strict:
+    skip_lints: []
+    mutation: required
+    min_attestation: audit

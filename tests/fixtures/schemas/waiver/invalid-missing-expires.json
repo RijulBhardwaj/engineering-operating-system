@@ -1,0 +1,7 @@
+{
+  "id": "W-1",
+  "rule": "SEC-R3",
+  "scope": "scripts/x.py",
+  "owner": "bob",
+  "approver": "alice"
+}

@@ -1,20 +1,19 @@
 {
   "schema_version": 1,
-  "project_dir": "s",
+  "project_dir": "demo",
   "stacks": [
     "python"
   ],
-  "started_at": "2026-12-08T02:38:10Z",
+  "started_at": "2026-12-08T03:03:27Z",
   "overall": "passed",
-  "complete": false,
-  "skipped": [
-    "python dependency audit (pip-audit)",
-    "SAST"
-  ],
-  "source_fingerprint": null,
+  "base_ref": null,
+  "config_hash": "06a538b0ebc5f08f84f46eeb03246b3bd8529ce45868072fc7eaa96ba2e5d3bc",
+  "required_layers": [],
+  "profile": "standard",
   "steps": [
     {
       "name": "python lint (ruff)",
+      "layer": "lint",
       "status": "passed",
       "exit_code": 0,
       "reason": null,
@@ -24,33 +23,120 @@
     },
     {
       "name": "python tests (pytest)",
+      "layer": "tests",
       "status": "passed",
       "exit_code": 0,
       "reason": null,
       "output_tail": [
         ".....                                                                    [100%]",
-        "5 passed in 0.01s"
+        "5 passed in 0.00s"
       ]
     },
     {
-      "name": "python dependency audit (pip-audit)",
-      "status": "skipped",
-      "exit_code": null,
-      "reason": "pip-audit not installed",
-      "output_tail": []
-    },
-    {
-      "name": "SAST",
-      "status": "skipped",
-      "exit_code": null,
-      "reason": "no local semgrep config with semgrep installed, and bandit not installed for Python",
-      "output_tail": []
-    },
-    {
       "name": "secret scan (regex fallback; gitleaks not installed)",
+      "layer": "secrets",
       "status": "passed",
       "exit_code": 0,
       "reason": null,
+      "output_tail": []
+    },
+    {
+      "name": "10-gate-integrity",
+      "layer": "gate-integrity",
+      "status": "skipped",
+      "exit_code": 3,
+      "reason": "no base ref (not a git repository root, or no origin/HEAD or HEAD~1); pass --base REF",
+      "output_tail": []
+    },
+    {
+      "name": "20-guard",
+      "layer": "guard",
+      "status": "skipped",
+      "exit_code": 3,
+      "reason": "no base ref (not a git repository root, or no origin/HEAD or HEAD~1); pass --base REF",
+      "output_tail": []
+    },
+    {
+      "name": "30-deps",
+      "layer": "deps",
+      "status": "skipped",
+      "exit_code": 3,
+      "reason": "no base ref (not a git repository root, or no origin/HEAD or HEAD~1); pass --base REF",
+      "output_tail": []
+    },
+    {
+      "name": "40-red-green",
+      "layer": "red-green",
+      "status": "skipped",
+      "exit_code": 3,
+      "reason": "no base ref (not a git repository root, or no origin/HEAD or HEAD~1)",
+      "output_tail": []
+    },
+    {
+      "name": "41-flake",
+      "layer": "flake",
+      "status": "skipped",
+      "exit_code": 3,
+      "reason": "no base ref (not a git repository root, or no origin/HEAD or HEAD~1)",
+      "output_tail": []
+    },
+    {
+      "name": "50-mutation",
+      "layer": "mutation",
+      "status": "skipped",
+      "exit_code": 3,
+      "reason": "mutation tool not installed (mutmut) and gate.commands.mutation not set",
+      "output_tail": [],
+      "advisory": true
+    },
+    {
+      "name": "60-types",
+      "layer": "types",
+      "status": "skipped",
+      "exit_code": 3,
+      "reason": "no type checker configured (mypy config or tsconfig.json)",
+      "output_tail": []
+    },
+    {
+      "name": "61-sast",
+      "layer": "sast",
+      "status": "passed",
+      "exit_code": 0,
+      "reason": "0 high-severity finding(s), 0 total",
+      "output_tail": [
+        "0 high-severity finding(s), 0 total"
+      ]
+    },
+    {
+      "name": "62-sca",
+      "layer": "sca",
+      "status": "skipped",
+      "exit_code": 3,
+      "reason": "no requirements*.txt or lockfile to scan (the ambient environment is never audited)",
+      "output_tail": []
+    },
+    {
+      "name": "63-history-secrets",
+      "layer": "history-secrets",
+      "status": "skipped",
+      "exit_code": 3,
+      "reason": "not a git repository",
+      "output_tail": []
+    },
+    {
+      "name": "64-licence",
+      "layer": "licence",
+      "status": "skipped",
+      "exit_code": 3,
+      "reason": "pip-licenses not installed",
+      "output_tail": []
+    },
+    {
+      "name": "65-sbom",
+      "layer": "sbom",
+      "status": "skipped",
+      "exit_code": 3,
+      "reason": "syft not installed",
       "output_tail": []
     }
   ]

@@ -1,0 +1,14 @@
+{
+  "threats": [
+    {
+      "id": "T-1",
+      "asset": "audit log",
+      "threat": "edited after write",
+      "category": "tampering",
+      "likelihood": "medium",
+      "impact": "high",
+      "mitigation": "hash chain",
+      "status": "mitigated"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+# Alert rules in Prometheus rule-file layout. Save as observability/alerts/<service>.yml.
+# Linted by python3 scripts/validate/alerts.py --root . (heuristic checks, not promtool).
+# Page on user-visible symptoms (errors, latency, availability, burn rate), never on CPU or memory alone.
+# Every page-level alert (severity page or critical) needs a runbook_url: a URL, or a path that exists under the root,
+# for example docs/eos/runbooks/<service>.md from templates/runbook/runbook-template.md.
+groups:
+  - name: "<service>-slo"
+    rules:
+      - alert: "<alert_name>"
+        expr: '<symptom_expression>'
+        for: 5m
+        labels:
+          severity: page
+        annotations:
+          summary: "<alert_summary>"
+          runbook_url: "<runbook_url>"
+      - alert: "<ticket_alert_name>"
+        expr: '<ticket_expression>'
+        for: 30m
+        labels:
+          severity: ticket
+        annotations:
+          summary: "<ticket_summary>"

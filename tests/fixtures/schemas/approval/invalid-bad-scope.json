@@ -1,0 +1,8 @@
+{
+  "who": "alice",
+  "what": "docs/eos/design.md",
+  "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "commit": "abc1234",
+  "scope": "everything",
+  "at": "2026-01-01T00:00:00Z"
+}

@@ -6,7 +6,7 @@ from conftest import PY, run, script, write
 
 
 def trace(root):
-    return run([PY, script("validate/trace.py"), "--root", root])
+    return run([PY, script("validate/trace_tests.py"), "--root", root])
 
 
 def test_trace_passes_when_every_req_has_task_and_test(tmp_path):

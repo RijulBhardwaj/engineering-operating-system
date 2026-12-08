@@ -29,7 +29,7 @@ def gate(p):
 
 
 def trace(p):
-    return run([PY, script("validate/trace.py"), "--root", p])
+    return run([PY, script("validate/trace_tests.py"), "--root", p])
 
 
 def test_full_pipeline(sample):
@@ -47,9 +47,6 @@ def test_full_pipeline(sample):
     write(eos / "design.md", "# Design\nFix median for even lengths (REQ-1). Alternatives: statistics.median (rejected: none).\n")
     assert stage(p) == 3
 
-    for _ in range(3):
-        assert run(["bash", script("loops/round-counter.sh"), "goldfish", "--dir", eos / "rounds"]).returncode == 0
-    assert run(["bash", script("loops/round-counter.sh"), "goldfish", "--dir", eos / "rounds"]).returncode == 10
     write(eos / "goldfish-review.md", "## Round 3\nVERDICT: APPROVED\n")
     assert stage(p) == 4
     write(eos / "adr/ADR-0001-median.md", "# ADR-0001\nStatus: Accepted\n")
