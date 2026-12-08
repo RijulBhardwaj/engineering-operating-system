@@ -46,7 +46,7 @@ A skipped layer fails the gate only when it is listed in `gate.required_layers`.
 - File formats invented for the factory: `flags.json`, migration header comments, postmortem field lines, `slo.md` layout, the `ui:` field, ship-report section names, `.spec-loop.state`, `run-state.json`, `escalations.jsonl`, `approvals.jsonl`, the verdict file layout.
 - Which actions need a human approval (six scopes) and the stage allocation of goldfish and elephant (judgement from R-A stage E).
 - Policy rules marked proposal in their files (for example SUPPLY-R3, SUPPLY-R6, SSDLC-R6, DATA-R1 levels).
-- `stages.yaml` stage 10 uses `--commit HEAD`; the documented rerun after the approval commit is `ship-check.sh --commit <approved sha>`. Reading the approved commit from the record is a proposal (INTERFACES, Wave 3).
+- `stages.yaml` stages 4 and 10 use `--commit approved`, which reads the commit from the newest approval record and tolerates a later commit of `approvals.jsonl` and later documents under `docs/eos/`. Source, test or config changes after approval fail the check; documents other than the approved artifact are not bound.
 - The goldfish and elephant split as a quality improvement: the research supports the mechanism (fresh context, persistent memory) and the failure modes (self-approval, anchoring). It does not report a measured improvement from this particular pairing.
 
 ## 5. Known gaps and drift

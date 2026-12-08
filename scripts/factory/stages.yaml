@@ -9,6 +9,8 @@
 #   json_prefix: {file, key, prefix}  top-level JSON string field must start with prefix
 #   for_each_adr: "<cmd>"    one command per accepted ADR ({n} = its number); fails if none accepted
 #   branch: {exists, then, else}  choose a list of entries on whether a docs file exists
+# `--commit approved` (approvals-check.py, ship-check.sh): use the commit in the newest approval record for the
+# scope, valid while it is HEAD or an ancestor and only approval-flow files changed since (see approvals-check.py).
 # Placeholders: {root} {docs} {profile} {commit} {today} {base} {n}
 role_agents:               # verdict.py write maps a reviewer agent type to a role (INTERFACES section 5)
   goldfish: [requirements-analyst, design-goldfish, code-goldfish, plan-goldfish]
@@ -44,7 +46,7 @@ stages:
     entry: stage 3 passed
     exit:
       - cmd: "validate/adr_lint.py --root {root} --docs {docs}"
-      - for_each_adr: "gate/approvals-check.py --root {root} --scope adr:{n} --commit {commit}"
+      - for_each_adr: "gate/approvals-check.py --root {root} --scope adr:{n} --commit approved"
   - id: 5
     name: tasks
     runs: ["skill:eos-build-loop (planning)"]
@@ -85,7 +87,7 @@ stages:
     runs: ["skill:eos-ship", "skill:eos-approve", "human:ship approval (bound to commit SHA)"]
     entry: stage 9 passed
     exit:
-      - cmd: "release/ship-check.sh --root {root} --commit HEAD"
+      - cmd: "release/ship-check.sh --root {root} --commit approved"
   - id: 11
     name: monitor
     runs: ["skill:eos-ship (monitor)", "skill:eos-incident"]

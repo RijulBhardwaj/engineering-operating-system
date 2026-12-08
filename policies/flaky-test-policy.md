@@ -19,11 +19,11 @@ Applies to every automated test in a project using this plugin, and to new or ch
 
 | Rule | Mechanism | Path | Status |
 |---|---|---|---|
-| FLAKY-R1 | Flake rerun gate step | `scripts/gate/steps.d/41-flake.sh` | planned (G-015) |
-| FLAKY-R3, R4 | Flake step reads the register (proposed design) | `scripts/gate/steps.d/41-flake.sh` | planned (G-015) |
-| FLAKY-R2, R5 | Test-design guidance | `skills/eos-test-design/SKILL.md` | planned (G-059) |
-| FLAKY-R6 | Guard tests step | `scripts/gate/guard-tests.sh` | planned (G-013) |
-| FLAKY-R4 | Expiry shares the waiver clock | `scripts/gate/waiver-check.py` | planned (G-010) |
+| FLAKY-R1 | Flake rerun gate step | `scripts/gate/steps.d/41-flake.sh` | implemented |
+| FLAKY-R3, R4 | Flake step reads the register (proposed design) | `scripts/gate/steps.d/41-flake.sh` | implemented |
+| FLAKY-R2, R5 | Test-design guidance | `skills/eos-test-design/SKILL.md` | implemented |
+| FLAKY-R6 | Guard tests step | `scripts/gate/guard-tests.sh` | implemented |
+| FLAKY-R4 | Expiry shares the waiver clock | `scripts/gate/waiver-check.py` | implemented |
 
 ## Rationale
 

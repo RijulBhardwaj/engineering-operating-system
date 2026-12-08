@@ -21,13 +21,13 @@ Applies to every release of a project that has a deploy step, and to this plugin
 
 | Rule | Mechanism | Path | Status |
 |---|---|---|---|
-| PD-R1, R2 | Ship readiness lines | `scripts/release/ship-check.sh` | planned (G-070) |
-| PD-R1, R2 | Ship report template | `templates/release/ship-report-template.md` | planned (G-053) |
-| PD-R4 | Flag audit | `scripts/release/flag-audit.sh` | planned (G-052) |
-| PD-R5 | Approval record check | `scripts/gate/approvals-check.py` | planned (G-007) |
-| PD-R6, R7 | Bump check | `scripts/release/bump-check.sh` | planned (G-052) |
-| PD-R8 | Changelog validator | `scripts/validate/changelog.py` | planned (G-052) |
-| PD-R3 | Ship skill guidance | `skills/eos-ship/SKILL.md` | existing, edit planned (G-051) |
+| PD-R1, R2 | Ship readiness lines | `scripts/release/ship-check.sh` | implemented |
+| PD-R1, R2 | Ship report template | `templates/release/ship-report-template.md` | implemented |
+| PD-R4 | Flag audit | `scripts/release/flag-audit.sh` | implemented |
+| PD-R5 | Approval record check | `scripts/gate/approvals-check.py` | implemented |
+| PD-R6, R7 | Bump check | `scripts/release/bump-check.sh` | implemented |
+| PD-R8 | Changelog validator | `scripts/validate/changelog.py` | implemented |
+| PD-R3 | Ship skill guidance | `skills/eos-ship/SKILL.md` | implemented |
 
 ## Rationale
 

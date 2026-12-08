@@ -4,7 +4,7 @@
   "attestation": "audit",
   "audit_ref": "25c825c587998c3d7b9f45aee8e690311dfc9678b85e4faf97c23bbea68dcf2a",
   "author": "author-session-demo",
-  "created_at": "2026-12-08T03:33:55Z",
+  "created_at": "2026-12-08T03:45:42Z",
   "findings": [
     {
       "check_id": "DG-1",

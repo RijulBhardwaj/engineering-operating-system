@@ -4,7 +4,7 @@
   "stacks": [
     "python"
   ],
-  "started_at": "2026-12-08T03:33:56Z",
+  "started_at": "2026-12-08T03:45:43Z",
   "overall": "passed",
   "base_ref": "HEAD~1",
   "config_hash": "8c208d3ae3d3692fdf1c2660a60dec59322b9a0eb0cf1a1c3936f3d173ea046b",
@@ -29,7 +29,7 @@
       "reason": null,
       "output_tail": [
         "........                                                                 [100%]",
-        "8 passed in 0.01s"
+        "8 passed in 0.02s"
       ]
     },
     {
@@ -37,9 +37,9 @@
       "layer": "guard",
       "status": "passed",
       "exit_code": 0,
-      "reason": "PASS guard-tests: 22 item(s) checked",
+      "reason": "PASS guard-tests: 10 item(s) checked",
       "output_tail": [
-        "PASS guard-tests: 22 item(s) checked"
+        "PASS guard-tests: 10 item(s) checked"
       ]
     }
   ]

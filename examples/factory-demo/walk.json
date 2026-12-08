@@ -83,13 +83,11 @@
      "docs/eos/adr/ADR-0001-keep-sorted-copy-approach.md"
     ]
    ],
-   "run": [
-    [
-     "sh",
-     "-c",
-     "python3 {plugin}/scripts/gate/approve.py write --root {root} --who maintainer --what docs/eos/adr/ADR-0001-keep-sorted-copy-approach.md --scope adr:1 --commit $(git rev-parse HEAD)"
-    ]
-   ]
+   "approve": {
+    "who": "maintainer",
+    "what": "docs/eos/adr/ADR-0001-keep-sorted-copy-approach.md",
+    "scope": "adr:1"
+   }
   },
   {
    "stage": 5,

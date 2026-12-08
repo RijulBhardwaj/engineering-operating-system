@@ -4,7 +4,7 @@
   "attestation": "audit",
   "audit_ref": "3bbb1d8cc4cac74e7951dd698e6fd5c70e1c4262630d5f899f319330533ca112",
   "author": "author-session-demo",
-  "created_at": "2026-12-08T03:33:54Z",
+  "created_at": "2026-12-08T03:45:41Z",
   "findings": [
     {
       "check_id": "REQ-R3",

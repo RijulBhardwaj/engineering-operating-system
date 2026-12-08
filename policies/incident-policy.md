@@ -21,12 +21,12 @@ Applies to production incidents and to any rollback or hotfix of a released vers
 
 | Rule | Mechanism | Path | Status |
 |---|---|---|---|
-| INC-R5, R6 | Postmortem validator | `scripts/validate/postmortem.py` | planned (G-055) |
-| INC-R4, R5, R7 | Postmortem template | `templates/postmortem/postmortem-template.md` | existing, edit planned (G-055) |
-| INC-R1, R2, R3 | Incident skill | `skills/eos-incident/SKILL.md` | planned (G-055) |
-| INC-R3 | Approval record check | `scripts/gate/approvals-check.py` | planned (G-007) |
+| INC-R5, R6 | Postmortem validator | `scripts/validate/postmortem.py` | implemented |
+| INC-R4, R5, R7 | Postmortem template | `templates/postmortem/postmortem-template.md` | implemented |
+| INC-R1, R2, R3 | Incident skill | `skills/eos-incident/SKILL.md` | implemented |
+| INC-R3 | Approval record check | `scripts/gate/approvals-check.py` | implemented |
 | INC-R4 | Recovery agent | `.claude/agents/failure-recovery.md` | existing |
-| INC-R5 | Recovery time metric | `scripts/metrics/dora.py` | planned (G-057) |
+| INC-R5 | Recovery time metric | `scripts/metrics/dora.py` | implemented |
 
 ## Rationale
 

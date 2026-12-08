@@ -2,7 +2,7 @@
 
 One section per stage in [`scripts/factory/stages.yaml`](../../scripts/factory/stages.yaml), the table that `scripts/factory/run.py` enforces. The runner checks exit commands and records state in `docs/eos/run-state.json`; the orchestrating session invokes the skills and agents named under "Runs". Where this page and `stages.yaml` differ, `stages.yaml` wins. Index and stage map: [../README.md](../README.md). Contract and as-built flags: [../../docs/factory/INTERFACES.md](../../docs/factory/INTERFACES.md).
 
-Placeholders in commands: `{root}` project root, `{docs}` `docs/eos`, `{profile}` project profile, `{commit}` commit under review, `{today}` date, `{base}` base ref, `{n}` ADR number. Script paths are relative to `scripts/`. Exit 0 passes, 1 means findings, 2 usage, 3 skipped; skipped is never a pass.
+Placeholders in commands: `{root}` project root, `{docs}` `docs/eos`, `{profile}` project profile, `{commit}` commit under review (approval checks use the literal `--commit approved`: the commit in the newest approval record, valid while HEAD or an ancestor and only approval-flow files or documents changed), `{today}` date, `{base}` base ref, `{n}` ADR number. Script paths are relative to `scripts/`. Exit 0 passes, 1 means findings, 2 usage, 3 skipped; skipped is never a pass.
 
 ## Rules common to every stage
 
@@ -72,7 +72,7 @@ Placeholders in commands: `{root}` project root, `{docs}` `docs/eos`, `{profile}
 - **Exit.**
   ```
   validate/adr_lint.py --root {root} --docs {docs}
-  for_each_adr: gate/approvals-check.py --root {root} --scope adr:{n} --commit {commit}
+  for_each_adr: gate/approvals-check.py --root {root} --scope adr:{n} --commit approved
   ```
   The second entry runs once per accepted ADR and fails if none is accepted.
 - **Artifacts.** `docs/eos/adr/*.md`, approval records bound to a commit.
@@ -176,7 +176,7 @@ Placeholders in commands: `{root}` project root, `{docs}` `docs/eos`, `{profile}
 - **Entry.** Stage 9 passed.
 - **Exit.**
   ```
-  release/ship-check.sh --root {root} --commit HEAD
+  release/ship-check.sh --root {root} --commit approved
   ```
   Checks approvals, verdicts, waivers, version bump, flags, migrations and a "Rollback plan" section (command, trigger, owner) in `ship-report.md`.
 - **Artifacts.** `docs/eos/ship-report.md`, `docs/eos/flags.json`, changelog entry, approval record.

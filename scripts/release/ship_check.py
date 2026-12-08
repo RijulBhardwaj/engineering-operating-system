@@ -41,7 +41,9 @@ def run():
     root, docs = pathlib.Path(a.root).resolve(), pathlib.Path(a.docs)
     gate = pathlib.Path(os.environ.get("EOS_GATE_DIR", PLUGIN / "scripts" / "gate"))
     commit = a.commit
-    if not commit or commit == "HEAD":
+    if commit == "approved":
+        pass  # approvals-check.py resolves it from the newest ship approval
+    elif not commit or commit == "HEAD":
         h = subprocess.run(["git", "-C", str(root), "rev-parse", "HEAD"], capture_output=True, text=True)
         commit = h.stdout.strip() or "HEAD"
     r = Report("ship-check")

@@ -14,7 +14,7 @@ stage 11 passed; stage 12 in progress
 stage 12 passed; run complete
 walk passed at stage 12 (passed); result: <workdir>/walk-result.json
 
-$ bash scripts/release/ship-check.sh --root <workdir> --commit HEAD
+$ bash scripts/release/ship-check.sh --root <workdir> --commit approved
 PASS ship-check: 11 item(s) checked
 (exit 0)
 

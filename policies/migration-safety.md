@@ -21,10 +21,10 @@ Applies to database schema and data migrations, in any engine. Lock behaviour is
 
 | Rule | Mechanism | Path | Status |
 |---|---|---|---|
-| MIG-R1, R2, R5 | Migration lint (destructive statements, edit after applied by git history) | `scripts/validate/migrations.py` | planned (G-054) |
-| MIG-R3, R4, R6 | Migration plan template | `templates/migration/migration-plan-template.md` | planned (G-054) |
+| MIG-R1, R2, R5 | Migration lint (destructive statements, edit after applied by git history) | `scripts/validate/migrations.py` | implemented |
+| MIG-R3, R4, R6 | Migration plan template | `templates/migration/migration-plan-template.md` | implemented |
 | MIG-R7 | Data retention policy | `policies/data-retention.md` | existing |
-| MIG-R8 | Approval check at ship | `scripts/gate/approvals-check.py` | planned (G-007) |
+| MIG-R8 | Approval check at ship | `scripts/gate/approvals-check.py` | implemented |
 | MIG-R1..R6 | Data engineer persona | `.claude/agents/data-engineer.md` | existing |
 
 ## Rationale

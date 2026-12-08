@@ -19,7 +19,7 @@ Applies to every commit on a branch destined for `main`, human or agent authored
 
 | Rule | Mechanism | Path | Status |
 |---|---|---|---|
-| COMMIT-R1, R6 | Bump check reads commit types | `scripts/release/bump-check.sh` | planned (G-052) |
+| COMMIT-R1, R6 | Bump check reads commit types | `scripts/release/bump-check.sh` | implemented |
 | COMMIT-R1, R2, R3, R4 | Git workflow rules | `.claude/rules/git-workflow.md` | existing |
 | COMMIT-R5 | QA gate checklist | `.claude/rules/ai-code-qa-gate.md` | existing |
 
