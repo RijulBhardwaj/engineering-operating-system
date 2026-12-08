@@ -21,3 +21,6 @@ knowledge/.obsidian/
 tools/obscura/
 tools/blender-portable/
 harness/video-generation/_eval/blender-grease-pencil/frames/
+
+# package builds (scripts/package/build.sh)
+dist/

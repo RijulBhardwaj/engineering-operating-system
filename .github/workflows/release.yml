@@ -1,0 +1,39 @@
+name: release
+# Builds the downloadable packages. On a version tag (v1.2.0) it attaches them to a GitHub Release;
+# from the Actions tab (workflow_dispatch) it only uploads them as a build artifact.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r tests/requirements.txt
+      - name: tests (must pass before anything is released)
+        run: python -m pytest tests -q
+      - name: tag matches plugin version
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          want="v$(python -c 'import json;print(json.load(open(".claude-plugin/plugin.json"))["version"])')"
+          [ "$GITHUB_REF_NAME" = "$want" ] || { echo "tag $GITHUB_REF_NAME != plugin.json $want"; exit 1; }
+      - name: build packages
+        run: bash scripts/package/build.sh --out dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: engineering-os-packages
+          path: dist/*.zip
+      - name: attach to GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 \
+            || gh release create "$GITHUB_REF_NAME" --title "engineering-os $GITHUB_REF_NAME" --generate-notes
+          gh release upload "$GITHUB_REF_NAME" dist/*.zip --clobber

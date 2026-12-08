@@ -4,6 +4,12 @@ All notable changes to the engineering operating system itself (not individual p
 
 ## [Unreleased]
 
+### Added (packaging, 2026-12-08)
+- Downloadable packages: `scripts/package/build.sh` builds `engineering-os-skill-<version>.zip` (a single `engineering-os` skill for Claude apps or `~/.claude/skills/`, with stage guides, policies and agent briefs as reference files) and `engineering-os-plugin-<version>.zip`. Deterministic output; `tests/test_package.py`.
+- `packaging/skill/SKILL.md`: the standalone skill's entry point.
+- `.github/workflows/release.yml`: on a `v*` tag, runs the tests, checks the tag matches `plugin.json`, builds both zips and attaches them to the GitHub Release.
+- README leads with a download and install table.
+
 ### Added (v1.2, 2026-12-07)
 - 30 plugin agents with frontmatter (name, trigger, least-privilege tools, model tier), 15 new: requirements-analyst, spec-writer, plan-reviewer, task-planner, implementer, test-engineer, debugger, performance-engineer, dependency-auditor, adversarial-verifier, release-manager, sre-engineer, retro-facilitator, codebase-explorer, test-runner. Before this, agent files had no frontmatter and did not load as subagents.
 - 19 generic policies (8 new: model-routing, context-budget, delivery-loops, definition-of-done, human-approval-points, ai-code-tagging, data-handling, agent-orchestration; 6 stubs expanded) and `policies/DIGEST.md`, printed at session start in EOS projects.

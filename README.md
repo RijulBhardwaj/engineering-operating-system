@@ -14,6 +14,25 @@
 
 `engineering-os` gives Claude eleven skills, 30 layer agents, three guard hooks, 19 generic policies, templates and runnable validation scripts. Every loop has a cap and every stage writes a file you can inspect. The repository is also the owner's personal engineering setup, but nothing the plugin does depends on the owner's paths, accounts or global `CLAUDE.md`.
 
+## Download and install
+
+Pick one. The plugin is the full version; the skill zip is for places that take a single skill.
+
+| You use | Get it | What you get |
+|---|---|---|
+| **Claude Code** (recommended) | `/plugin marketplace add RijulBhardwaj/engineering-operating-system`<br>`/plugin install engineering-os@eos` | 11 skills, 30 agents, guard and gate hooks, policies, scripts |
+| **Claude Code, offline** | `engineering-os-plugin-<version>.zip` from [Releases](https://github.com/RijulBhardwaj/engineering-operating-system/releases), unzip, then `claude --plugin-dir ./engineering-os` | Same as above, from a file |
+| **Claude apps** (claude.ai, desktop) | `engineering-os-skill-<version>.zip` from [Releases](https://github.com/RijulBhardwaj/engineering-operating-system/releases), then upload it under Settings > Capabilities > Skills | One `engineering-os` skill: the 12 stage guides, policies, agent briefs as reference files, and the gate and loop scripts. No hooks |
+| **Claude Code, skill only** | Unzip the skill zip into `~/.claude/skills/` (or a project's `.claude/skills/`) | Same single skill |
+
+Release zips are attached when a version tag (for example `v1.2.0`) is pushed. Until then, or to build from a checkout:
+
+```bash
+bash scripts/package/build.sh          # writes dist/engineering-os-skill-<version>.zip and dist/engineering-os-plugin-<version>.zip
+```
+
+After installing the plugin, skills run as `/engineering-os:<skill>`. The standalone skill triggers on requests such as "write a PRD", "review this plan before I build it" or "is this ready to ship".
+
 ## Prerequisites
 
 - Claude Code with plugin support.
@@ -21,15 +40,6 @@
 - `git` for the gate's freshness fingerprint.
 - Optional, used when present and reported as skipped when absent: `ruff`, `pytest`, `shellcheck`, `gitleaks`, `pip-audit`, `npm`, `semgrep` (only with a local `.semgrep.yml`), `bandit`, `gh`.
 - To run this repo's own tests: `python3 -m pip install -r tests/requirements.txt`.
-
-## Install
-
-```text
-/plugin marketplace add RijulBhardwaj/engineering-operating-system
-/plugin install engineering-os@eos
-```
-
-Skills then run as `/engineering-os:<skill>`.
 
 ## 60-second quickstart
 
@@ -208,7 +218,8 @@ The owner's own projects and profile (`projects/project-registry.yaml`, `knowled
 | [`.claude/agents/`](.claude/agents/) | The 30 plugin agents (frontmatter: tools, model tier) |
 | [`.claude/rules/`](.claude/rules/) | The owner's own rules (not loaded by the plugin; `policies/` is the generic version) |
 | [`docs/`](docs/) | [STAGES](docs/STAGES.md), [CATALOG](docs/CATALOG.md), ADRs, examples, research notes with review records |
-| [`scripts/`](scripts/), [`tests/`](tests/), [`examples/`](examples/) | Validators, loop, gate, tests, sample app |
+| [`scripts/`](scripts/), [`tests/`](tests/), [`examples/`](examples/) | Validators, loop, gate, packaging, tests, sample app |
+| [`packaging/skill/`](packaging/skill/SKILL.md) | Entry point of the standalone skill zip (`scripts/package/build.sh`) |
 | [`policies/`](policies/README.md) | 19 generic policies and the one-page DIGEST |
 | [`templates/`](templates/), [`schemas/`](schemas/), [`registry/`](registry/) | Templates, JSON schemas, tool/skill registries and `factory-catalog.yaml` |
 | [`workflows/`](workflows/), [`harness/`](harness/) | Stage docs; harness modules with honest status per module |

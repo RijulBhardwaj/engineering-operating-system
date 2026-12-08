@@ -22,7 +22,7 @@ REQUIRED = [
     "data-retention.md", "skill-installation-policy.md",
 ]
 FORBIDDEN = re.compile(r"(?i)rijul|DESKTOP-8569|SMNLT-161|12_Dimension|C:\\\\|AppData[\\/]|instagram|reddit\.com|r/vibecoding|per explicit user instruction")
-SHIPPED = ["policies", "skills", "hooks", ".claude/agents", "scripts/hooks"]
+SHIPPED = ["policies", "skills", "hooks", ".claude/agents", "scripts/hooks", "packaging"]
 
 
 def main():
