@@ -19,7 +19,7 @@ Researched 2026-12-07. For each stage: the EOS skill, the best-known public equi
 
 ## Agents per stage
 
-Every stage now has at least one EOS agent (30 in total, with model tiers), and the full per-stage list of companion skills and agents with licences is in [`CATALOG.md`](CATALOG.md) / `registry/factory-catalog.yaml`. `scripts/validate/agents_lint.py` fails if a stage loses its agent.
+Every stage has at least one EOS agent (30 in total, with model tiers), and the full per-stage list of companion skills and agents with licences is in [`CATALOG.md`](CATALOG.md) / `registry/factory-catalog.yaml`. `scripts/validate/agents_lint.py` fails if a stage loses its agent.
 
 ## Installing the companions
 

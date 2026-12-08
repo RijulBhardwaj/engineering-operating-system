@@ -12,7 +12,7 @@
 
 </div>
 
-`engineering-os` gives Claude eleven skills, 30 layer agents, three guard hooks, 19 generic policies, templates and runnable validation scripts. Every loop has a cap and every stage writes a file you can inspect. Nothing it does depends on a particular machine, account or global `CLAUDE.md`.
+`engineering-os` gives Claude eleven skills, 30 layer agents, three guard hooks, 17 generic policies, templates and runnable validation scripts. Every loop has a cap and every stage writes a file you can inspect. Nothing it does depends on a particular machine, account or global `CLAUDE.md`.
 
 ## What it is for
 
@@ -89,7 +89,7 @@ Hooks (all fail open, details in [`hooks/README.md`](hooks/README.md)): `Session
 ## Agents, policies and catalog
 
 - **30 agents** in [`.claude/agents/`](.claude/agents/), one or more per stage, each with least-privilege tools and a model tier (Haiku for search and test runs, Sonnet for building and reviewing, Opus for architecture, plan review, adversarial verification and security). Skills name which agents they dispatch. `scripts/validate/agents_lint.py` checks every agent loads and every stage has one.
-- **19 generic policies** in [`policies/`](policies/README.md): model routing, context budget, delivery loops and caps, definition of done, human approval points, AI-code tagging, data handling, orchestration, security, testing, dependencies, commits and more. [`policies/DIGEST.md`](policies/DIGEST.md) is printed at session start in EOS projects.
+- **17 generic policies** in [`policies/`](policies/README.md): model routing, context budget, delivery loops and caps, definition of done, human approval points, AI-code tagging, data handling, orchestration, security, testing, dependencies, commits and more. [`policies/DIGEST.md`](policies/DIGEST.md) is printed at session start in EOS projects.
 - **Catalog** of the best public skills and agents per stage, with licences: [`docs/CATALOG.md`](docs/CATALOG.md) (data in `registry/factory-catalog.yaml`). They are optional companions; nothing third-party is vendored.
 - **Human approval:** the Bash guard asks before merges, pushes to main, deploys and publishes; `round-counter.sh` caps goldfish and review rounds at 3.
 
@@ -123,7 +123,7 @@ flowchart LR
   subgraph IN["Loaded at session start"]
     direction TB
     H1["SessionStart hook<br/>stage status + policy digest"]
-    POL["19 policies"]
+    POL["17 policies"]
   end
   subgraph RUN["Claude Code session"]
     direction TB
@@ -229,7 +229,7 @@ exit code: 0
 | [`docs/`](docs/) | [STAGES](docs/STAGES.md), [CATALOG](docs/CATALOG.md), ADRs, examples, research notes with review records |
 | [`scripts/`](scripts/), [`tests/`](tests/), [`examples/`](examples/) | Validators, loop, gate, packaging, tests, sample app |
 | [`packaging/skill/`](packaging/skill/SKILL.md) | Entry point of the standalone skill zip (`scripts/package/build.sh`) |
-| [`policies/`](policies/README.md) | 19 generic policies and the one-page DIGEST |
+| [`policies/`](policies/README.md) | 17 generic policies, a README index and the one-page DIGEST |
 | [`templates/`](templates/), [`schemas/`](schemas/), [`registry/`](registry/) | Templates, JSON schemas, tool/skill registries and `factory-catalog.yaml` |
 | [`workflows/`](workflows/), [`harness/`](harness/) | Stage docs; harness modules with honest status per module |
 
