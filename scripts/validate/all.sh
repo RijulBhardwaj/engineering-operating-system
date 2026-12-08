@@ -42,7 +42,9 @@ shell_layer() {
   files="$(cd "$ROOT" && find . -name '*.sh' -not -path './.git/*' -not -path './node_modules/*' \
            -not -path './harness/skills/*' -not -path './harness/video-generation/_eval/*' | sort)"
   for f in $files; do bash -n "$ROOT/$f" || { echo "ERROR $f: bash -n failed"; rc=1; }; done
-  if command -v shellcheck >/dev/null 2>&1; then
+  if [ -z "$files" ]; then
+    echo "shell: no .sh files"
+  elif command -v shellcheck >/dev/null 2>&1; then
     # shellcheck disable=SC2086
     (cd "$ROOT" && shellcheck $files) || rc=1
     echo "shell: bash -n + shellcheck over $(echo "$files" | wc -l | tr -d ' ') file(s)"
