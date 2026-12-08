@@ -1,0 +1,104 @@
+# Stage table for scripts/factory/run.py (docs/factory/INTERFACES.md section 6).
+# The runner only checks exit commands and records state; `runs` names what the orchestrating
+# session invokes. Exit entry kinds:
+#   cmd: "<script> args"     first token is relative to scripts/ (placeholders below); .py runs with
+#                            the current python, .sh with bash. A missing script is `unavailable`
+#                            and fails the stage closed. Exit 3 (skipped) also fails closed.
+#   exists: FILE             file under the docs dir must exist
+#   contains: {file, pattern}  case-insensitive regex must match in a docs file
+#   json_prefix: {file, key, prefix}  top-level JSON string field must start with prefix
+#   for_each_adr: "<cmd>"    one command per accepted ADR ({n} = its number); fails if none accepted
+#   branch: {exists, then, else}  choose a list of entries on whether a docs file exists
+# Placeholders: {root} {docs} {profile} {commit} {today} {n}
+role_agents:               # verdict.py write maps a reviewer agent type to a role (INTERFACES section 5)
+  goldfish: [requirements-analyst, design-goldfish, code-goldfish, plan-goldfish]
+  elephant: [design-elephant]
+fix_lane:
+  skipped: [1, 2, 3, 4]    # stage 4 stays when features.json has a task with needs_adr: true
+  optional: [9, 11, 12]    # skipped_by_lane with a recorded reason
+stages:
+  - id: 1
+    name: requirements
+    runs: ["skill:eos-init", "agent:requirements-analyst"]
+    entry: run initialised
+    exit:
+      - cmd: "validate/prd_lint.py --root {root} --docs {docs}"
+      - cmd: "gate/verdict.py check --artifact {docs}/PRD.md --require goldfish"
+  - id: 2
+    name: design
+    runs: ["skill:eos-spec"]
+    entry: stage 1 passed
+    exit:
+      - cmd: "gate/design-gate.sh --profile {profile} --no-verdict --root {root} --docs {docs}"
+  - id: 3
+    name: design review
+    runs: ["script:loops/spec-review-loop.sh", "agent:design-goldfish", "agent:design-elephant"]
+    entry: stage 2 passed
+    exit:
+      - cmd: "gate/design-gate.sh --profile {profile} --root {root} --docs {docs}"
+  - id: 4
+    name: adr
+    runs: ["skill:eos-adr", "agent:design-goldfish", "human:adr accept (adr:<n>)"]
+    entry: stage 3 passed
+    exit:
+      - cmd: "validate/adr_lint.py --root {root} --docs {docs}"
+      - for_each_adr: "gate/approvals-check.py --root {root} --scope adr:{n} --commit {commit}"
+  - id: 5
+    name: tasks
+    runs: ["skill:eos-build-loop (planning)"]
+    entry: stage 4 passed
+    exit:
+      - cmd: "validate/tasks_lint.py --root {root} --docs {docs}"
+      - cmd: "validate/trace.py --root {root} --docs {docs} --tasks {docs}/features.json"
+  - id: 6
+    name: build
+    runs: ["skill:eos-build-loop", "script:loops/build-fix-loop.sh"]
+    entry: stage 5 passed
+    exit:
+      - cmd: "gate/guard-tests.sh --features {docs}/features.json"
+      - cmd: "gate/run.sh {root} --quick"
+  - id: 7
+    name: qa gate
+    runs: ["script:gate/run.sh"]
+    entry: stage 6 passed
+    exit:
+      - cmd: "gate/run.sh {root} --report {docs}/gate-report.json"
+      - json_prefix: {file: gate-report.json, key: overall, prefix: pass}
+  - id: 8
+    name: review
+    runs: ["skill:eos-review", "agent:code-goldfish", "agent:design-elephant"]
+    entry: stage 7 passed
+    exit:
+      - cmd: "validate/findings_lint.py --root {root} --docs {docs} --findings {docs}/review-findings.md"
+      - cmd: "gate/verdict.py check --artifact {docs}/review-findings.md --require goldfish"
+  - id: 9
+    name: validate
+    runs: ["skill:eos-validate", "agent:plan-goldfish"]
+    entry: stage 8 passed
+    exit:
+      - exists: validation.md
+      - cmd: "gate/waiver-check.py --root {root} --today {today}"
+  - id: 10
+    name: ship
+    runs: ["skill:eos-ship", "skill:eos-approve", "human:ship approval (bound to commit SHA)"]
+    entry: stage 9 passed
+    exit:
+      - cmd: "release/ship-check.sh --root {root} --commit HEAD"
+  - id: 11
+    name: monitor
+    runs: ["skill:eos-ship (monitor)", "skill:eos-incident"]
+    entry: stage 10 passed
+    exit:
+      - branch:
+          exists: postmortem.md
+          then:
+            - cmd: "validate/postmortem.py --root {root} --docs {docs}"
+          else:
+            - contains: {file: ship-report.md, pattern: "no incident"}
+  - id: 12
+    name: retro
+    runs: ["script:metrics/dora.py"]
+    entry: stage 11 passed
+    exit:
+      - exists: retro.md
+      - cmd: "metrics/dora.py --root {root}"
