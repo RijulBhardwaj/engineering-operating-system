@@ -1,0 +1,24 @@
+# managed-by: geo-sync (regenerated from data/profile.json; delete this line to take ownership of the file)
+cff-version: 1.2.0
+message: "If you use or reference this project, please cite it as below."
+type: software
+title: "Claude Code plugin and downloadable skill"
+authors:
+  - given-names: "Rijul"
+    family-names: "Bhardwaj"
+    website: "https://personal-website.rijul-ec21.workers.dev/"
+repository-code: "https://github.com/RijulBhardwaj/engineering-operating-system"
+url: "https://github.com/RijulBhardwaj/engineering-operating-system"
+abstract: "Claude Code plugin and downloadable skill: a 12-stage AI software factory with 16 skills, 36 agents, enforced QA gates, hash-bound reviews and 32 generic policies."
+keywords:
+  - "adr"
+  - "ai-agents"
+  - "bash"
+  - "claude-code"
+  - "claude-code-plugin"
+  - "claude-skill"
+  - "developer-tooling"
+  - "engineering-standards"
+  - "github-actions"
+  - "powershell"
+  - "software-factory"
