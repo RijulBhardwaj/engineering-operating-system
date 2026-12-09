@@ -325,3 +325,13 @@ The owner's own projects and profile (`projects/project-registry.yaml`, `knowled
 ## Contributing and licence
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md). Changes are tracked in [CHANGELOG.md](CHANGELOG.md). MIT licensed ([LICENSE](LICENSE)); vendored third-party skills keep their own licences ([THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)).
+
+<!-- ai-profile:start -->
+## Author
+
+Built by **Rijul Bhardwaj**, AI Engineer at Accion Labs (Bengaluru, India).
+
+[Portfolio](https://personal-website.rijul-ec21.workers.dev/) · [GitHub](https://github.com/RijulBhardwaj) · [LinkedIn](https://www.linkedin.com/in/rijul-bhardwaj-22206629a)
+
+To cite this project, use **Cite this repository** on the GitHub page (from `CITATION.cff`).
+<!-- ai-profile:end -->
