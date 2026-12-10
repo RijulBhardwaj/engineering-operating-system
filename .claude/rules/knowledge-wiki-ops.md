@@ -1,3 +1,8 @@
+---
+paths:
+  - "knowledge/**"
+---
+
 # Knowledge Wiki Operations
 
 `knowledge/` is a persistent, compounding wiki, not a RAG dump -- pattern adopted 2026-11-24 per explicit user instruction ("verify everything we do in claude is in the Obsidian Vault and graphify is used wherever needed... save tokens and increase... efficiency... and the need to re-run entire context chunks"; restructured same day into `raw/wiki/output` per a user-shown reference diagram, "put .claude into it... so all claude uses obsidian as a second brain"). Source pattern: user-supplied `llm-wiki.md`. Applies to every project this harness touches, from now on.

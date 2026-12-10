@@ -1,3 +1,12 @@
+---
+paths:
+  - "docs/architecture/**"
+  - "**/adr/**"
+  - "skills/eos-adr/**"
+  - "skills/eos-spec/**"
+  - "templates/governance/**"
+---
+
 # System Design Patterns (apply when relevant, not by default)
 
 Checklist to consider during architecture selection (architecture.md) and implementation. Apply only what the project's actual scale/risk profile needs -- see anti-patterns in engineering-principles.md. Each entry: what it is, when it earns its place, what's pure code vs what needs external infra the user provisions.

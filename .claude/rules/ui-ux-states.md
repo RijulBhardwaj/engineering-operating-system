@@ -1,3 +1,14 @@
+---
+paths:
+  - "**/*.tsx"
+  - "**/*.jsx"
+  - "**/*.vue"
+  - "**/*.svelte"
+  - "**/*.html"
+  - "**/*.css"
+  - "**/*.scss"
+---
+
 # UI/UX States Checklist
 
 Mandatory inventory for any UI surface (page, form, flow) before calling frontend work done -- not every state applies to every screen, but each must be a deliberate skip, not an oversight. Source: VikasBuilds "UI & UX Visual Guide" (vikasbuilds.com), ingested 2026-11-24 per user instruction. Pairs with `ai-code-qa-gate.md` layer 2 (unit tests: edge cases) and `architecture.md` Gate 4 (tests pass).

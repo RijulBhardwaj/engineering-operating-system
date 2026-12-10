@@ -24,15 +24,17 @@ Don't load the whole knowledge base every session — pull only what the task ne
 
 ## Rules (detailed)
 
+Rules marked *(on demand)* have `paths:` frontmatter, so Claude Code loads them only when a matching file is opened. Read one directly when the task needs it even if no matching file is open (for example a Review Council run or an architecture choice).
+
 - [`.claude/rules/engineering-principles.md`](.claude/rules/engineering-principles.md)
 - [`.claude/rules/architecture.md`](.claude/rules/architecture.md) — AI SDLC + spec-driven + ADR gate (mandatory for non-trivial work)
-- [`.claude/rules/system-design-patterns.md`](.claude/rules/system-design-patterns.md) — rate limiting, consistent hashing, CAP, indexes, idempotency, circuit breakers, websockets, pub/sub, sagas, leader election checklist
+- [`.claude/rules/system-design-patterns.md`](.claude/rules/system-design-patterns.md) — rate limiting, consistent hashing, CAP, indexes, idempotency, circuit breakers, websockets, pub/sub, sagas, leader election checklist *(on demand)*
 - [`.claude/rules/coding-standards.md`](.claude/rules/coding-standards.md)
 - [`.claude/rules/testing.md`](.claude/rules/testing.md)
 - [`.claude/rules/ai-code-qa-gate.md`](.claude/rules/ai-code-qa-gate.md) — the six-layer QA pipeline + tool stack, triggered by any "audit"/"QA"/"test" request
-- [`.claude/rules/release-review-passes.md`](.claude/rules/release-review-passes.md) — concrete Review Council dispatch prompts (7 passes + live walkthrough + Zapier security baseline), ship/ship-with-conditions/do-not-ship verdict format
-- [`.claude/rules/knowledge-wiki-ops.md`](.claude/rules/knowledge-wiki-ops.md) — ingest/query/lint the `knowledge/` vault; Graphify-first for codebase questions
-- [`.claude/rules/ui-ux-states.md`](.claude/rules/ui-ux-states.md) — 44-state checklist, mandatory for any UI surface
+- [`.claude/rules/release-review-passes.md`](.claude/rules/release-review-passes.md) — concrete Review Council dispatch prompts (7 passes + live walkthrough + Zapier security baseline), ship/ship-with-conditions/do-not-ship verdict format *(on demand: read it at stages 8 and 9)*
+- [`.claude/rules/knowledge-wiki-ops.md`](.claude/rules/knowledge-wiki-ops.md) — ingest/query/lint the `knowledge/` vault; Graphify-first for codebase questions *(on demand)*. Always on: every substantial piece of work is filed in `knowledge/` before the session ends
+- [`.claude/rules/ui-ux-states.md`](.claude/rules/ui-ux-states.md) — 44-state checklist, mandatory for any UI surface *(on demand: loads with UI files)*
 - [`workflows/end-to-end-development/README.md`](workflows/end-to-end-development/README.md) — master pipeline: stages, artifacts, loop-backs, multi-stream dispatch (one orchestrating session, no agent-spawns-agent), review council, self-optimization
 - [`.claude/rules/security.md`](.claude/rules/security.md)
 - [`.claude/rules/git-workflow.md`](.claude/rules/git-workflow.md)
