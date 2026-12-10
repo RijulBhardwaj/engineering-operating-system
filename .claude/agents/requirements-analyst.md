@@ -3,6 +3,7 @@ name: requirements-analyst
 description: Turns a raw request into numbered, testable requirements with acceptance criteria, scope limits and open questions. Use when a new feature or project starts and no approved requirements exist (stage 1).
 tools: Read, Grep, Glob, Write
 model: sonnet
+effort: medium
 color: blue
 ---
 # Requirements Analyst

@@ -3,6 +3,7 @@ name: dependency-auditor
 description: Audits third-party dependencies for known vulnerabilities, licence problems, typosquatting and risky install scripts. Use when dependencies were added or changed, or before a release (stage 9).
 tools: Read, Grep, Glob, Bash
 model: sonnet
+effort: medium
 color: orange
 ---
 # Dependency Auditor

@@ -3,6 +3,7 @@ name: debugger
 description: Finds the root cause of a failing test, error or regression before changing code, then applies the smallest fix with proof. Use when a test, build or runtime check fails and the cause is not obvious (stages 6 and 7).
 tools: Read, Grep, Glob, Bash, Edit
 model: sonnet
+effort: medium
 color: red
 ---
 # Debugger

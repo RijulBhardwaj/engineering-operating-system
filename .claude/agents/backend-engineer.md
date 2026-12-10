@@ -3,6 +3,7 @@ name: backend-engineer
 description: Implements APIs, business logic, database integration, auth and workers against an approved spec. Use when a server-side task is ready to build (stage 6).
 tools: Read, Grep, Glob, Bash, Write, Edit
 model: sonnet
+effort: medium
 color: blue
 ---
 # Backend Engineer

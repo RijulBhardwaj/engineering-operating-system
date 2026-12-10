@@ -3,6 +3,7 @@ name: retro-facilitator
 description: Runs the end-of-project retrospective from evidence and proposes concrete process improvements. Use when a release is done or a milestone ends and lessons should be recorded (stage 12).
 tools: Read, Grep, Glob, Bash, Write
 model: sonnet
+effort: medium
 color: pink
 ---
 # Retro Facilitator

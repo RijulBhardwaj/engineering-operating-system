@@ -119,6 +119,11 @@ if [ "$RESET" = 1 ]; then
   rm -f "$STATE"
 fi
 STARTED="$(state_get started)"; STARTED="${STARTED:-$(date +%s)}"
+# The cost cap sums cost_usd from audit events; only callers that pass --cost-usd record one
+# (today: goldfish/fresh-review.sh). Say so instead of letting an inactive cap look like a passing one.
+if [ "$MAXCOST" != 0 ] && [ -n "$RUN_ID" ] && [ "$(cost_sum)" = "0.0" ]; then
+  echo "== warning: --max-cost ${MAXCOST} is set, but no audit event for run ${RUN_ID} carries cost_usd; the cost cap cannot fire until cost is recorded (audit-event.sh --cost-usd)." >&2
+fi
 SEEN="$(state_get seen)"
 ITER="$(state_get iteration)"; ITER="${ITER:-0}"
 PREV_FP="$(state_get fingerprint)"; PREV_TREE="$(state_get tree)"

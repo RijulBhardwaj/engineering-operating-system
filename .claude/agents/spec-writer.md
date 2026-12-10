@@ -3,6 +3,7 @@ name: spec-writer
 description: Writes the technical spec and design file (approach, alternatives, data model, API contract, risks, test strategy) from approved requirements. Use when requirements are approved and a design is needed before review (stage 2).
 tools: Read, Grep, Glob, Write
 model: sonnet
+effort: medium
 color: blue
 ---
 # Spec Writer

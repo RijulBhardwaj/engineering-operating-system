@@ -3,6 +3,7 @@ name: ai-ml-engineer
 description: Builds model, embedding, retrieval and agent-pipeline features and checks them for prompt-injection and tool-permission exposure. Use when a task involves a model, RAG, evaluation or an agent/tool pipeline during build (stage 6).
 tools: Read, Grep, Glob, Bash, Write, Edit
 model: sonnet
+effort: medium
 color: purple
 ---
 # AI/ML Engineer

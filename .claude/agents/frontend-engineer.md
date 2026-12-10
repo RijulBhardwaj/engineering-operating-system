@@ -3,6 +3,7 @@ name: frontend-engineer
 description: Implements UI components, state, accessibility and frontend tests against an approved spec. Use when a client-side task is ready to build (stage 6).
 tools: Read, Grep, Glob, Bash, Write, Edit
 model: sonnet
+effort: medium
 color: pink
 ---
 # Frontend Engineer

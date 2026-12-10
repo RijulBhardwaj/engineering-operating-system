@@ -3,6 +3,7 @@ name: code-reviewer
 description: Independent review of a change for correctness, maintainability, security and ADR compliance. Use when a non-trivial change is ready for the review council (stage 8).
 tools: Read, Grep, Glob, Bash
 model: sonnet
+effort: medium
 color: orange
 ---
 # Code Reviewer

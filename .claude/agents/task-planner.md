@@ -3,6 +3,7 @@ name: task-planner
 description: Breaks an approved design and ADRs into small ordered tasks with dependencies, files touched, and a test per task. Use when the design is approved and implementation must be split for parallel work (stage 5).
 tools: Read, Grep, Glob, Write
 model: sonnet
+effort: medium
 color: cyan
 ---
 # Task Planner

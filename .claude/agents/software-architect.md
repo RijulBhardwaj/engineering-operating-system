@@ -3,6 +3,7 @@ name: software-architect
 description: Designs architecture, compares alternatives, and writes ADRs. Use when there is a new project, a new service boundary, a technology choice or a scaling problem (stages 2 and 4).
 tools: Read, Grep, Glob, Bash, Write
 model: opus
+effort: high
 color: blue
 ---
 # Software Architect

@@ -105,3 +105,18 @@ def test_session_start_prints_digest_only_in_eos_projects(tmp_path):
     (tmp_path / "docs/eos").mkdir(parents=True)
     p = session_start(tmp_path)
     assert p.returncode == 0 and first in p.stdout
+
+
+def test_agents_lint_checks_effort_values(tmp_path):
+    r = agents_root(tmp_path, m="sonnet\neffort: medium")
+    assert lint(r).returncode == 0
+    bad = agents_root(tmp_path / "bad", m="sonnet\neffort: extreme")
+    p = lint(bad)
+    assert p.returncode == 1 and "[AGENT-EFFORT]" in p.out and "'extreme'" in p.out, p.out
+
+
+def test_every_agent_sets_effort():
+    import re
+    for f in sorted((REPO / ".claude/agents").glob("*.md")):
+        head = f.read_text(encoding="utf-8").split("\n---\n", 1)[0]
+        assert re.search(r"(?m)^effort: (low|medium|high|xhigh|max)$", head), f.name

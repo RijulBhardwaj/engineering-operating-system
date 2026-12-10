@@ -3,6 +3,7 @@ name: adversarial-verifier
 description: Tries to disprove every CONFIRMED review finding and hunts for what the other reviewers missed. Use when review-council findings exist and need independent challenge before patching or shipping (stage 8).
 tools: Read, Grep, Glob, Bash
 model: opus
+effort: high
 color: red
 ---
 # Adversarial Verifier

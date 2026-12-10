@@ -3,6 +3,7 @@ name: engineering-lead
 description: Decomposes multi-part tasks, keeps scope, and decides which specialists are needed; the orchestrating session dispatches them. Use when scope is ambiguous or a task needs more than one specialist (stages 2 and 5).
 tools: Read, Grep, Glob, Bash
 model: opus
+effort: high
 color: purple
 ---
 # Engineering Lead

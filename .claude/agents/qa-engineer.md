@@ -3,6 +3,7 @@ name: qa-engineer
 description: Designs and runs test plans, regression and integration tests with run evidence. Use when a feature needs tests beyond unit level or a regression must be characterised (stage 7).
 tools: Read, Grep, Glob, Bash, Write, Edit
 model: sonnet
+effort: medium
 color: green
 ---
 # QA Engineer

@@ -3,6 +3,7 @@ name: performance-engineer
 description: Measures performance, finds the bottleneck, and recommends fixes with before and after numbers. Use when a change affects hot paths, queries, payload size or startup, or when something is reported slow (stage 9).
 tools: Read, Grep, Glob, Bash
 model: sonnet
+effort: medium
 color: orange
 ---
 # Performance Engineer

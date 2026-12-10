@@ -3,6 +3,7 @@ name: sre-engineer
 description: Defines monitoring, alerts, runbooks and rollback checks, and writes incident reports and postmortems. Use when a release goes live, an alert fires, or an incident needs triage and a blameless review (stage 11).
 tools: Read, Grep, Glob, Bash, Write
 model: sonnet
+effort: medium
 color: yellow
 ---
 # Sre Engineer

@@ -3,6 +3,7 @@ name: test-runner
 description: Runs tests, builds, linters and type checks and summarises the results without changing code. Use when any stage needs a command executed and its output condensed (any stage, commonly 6-7).
 tools: Read, Grep, Glob, Bash
 model: haiku
+effort: low
 color: green
 ---
 # Test Runner

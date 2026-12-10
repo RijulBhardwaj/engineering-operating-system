@@ -3,6 +3,7 @@ name: implementer
 description: Implements one task test-first with the smallest correct change and shows passing output. Use when a single task from the task list is ready to build (stage 6).
 tools: Read, Grep, Glob, Bash, Write, Edit
 model: sonnet
+effort: medium
 color: green
 ---
 # Implementer
