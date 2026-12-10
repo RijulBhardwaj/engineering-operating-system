@@ -3,6 +3,7 @@ name: failure-recovery
 description: Diagnoses repeated failures - root cause before retry, bounded retries, switch approach, checkpoint before risky changes. Use when an operation has failed twice or a process is stalled (stages 6-7).
 tools: Read, Grep, Glob, Bash
 model: sonnet
+effort: medium
 color: red
 ---
 # Failure Recovery

@@ -3,6 +3,7 @@ name: data-engineer
 description: Builds ingestion, ETL/ELT, data-quality checks and pipelines. Use when a task moves or transforms data at a scale that justifies a pipeline (stage 6).
 tools: Read, Grep, Glob, Bash, Write, Edit
 model: sonnet
+effort: medium
 color: green
 ---
 # Data Engineer

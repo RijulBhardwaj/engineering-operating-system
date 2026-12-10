@@ -273,7 +273,8 @@ def main():
         return 0
     if result:
         kind, reason = result
-        tail = ("If this is really intended, ask the user to run it themselves." if kind == "deny"
+        tail = ("If this is really intended, ask the user to run it themselves; in an unattended run, "
+                "report the blocked command in your final message instead." if kind == "deny"
                 else "Needs explicit human approval (policies/human-approval-points.md).")
         print(json.dumps({"hookSpecificOutput": {
             "hookEventName": "PreToolUse", "permissionDecision": kind,

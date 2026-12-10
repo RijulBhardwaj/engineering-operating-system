@@ -89,3 +89,21 @@ def test_fresh_review_no_verdict_exits_1(tmp_path):
     design = write(tmp_path / "d.md", "x\n")
     p = fresh(design, tmp_path / "o.md", stub(tmp_path, 'echo "looks fine"\n'))
     assert p.returncode == 1 and "Round 1" in (tmp_path / "o.md").read_text()
+
+
+def test_fresh_review_json_result_records_cost(tmp_path):
+    design = write(tmp_path / "d.md", "x\n")
+    audit = tmp_path / "audit"
+    body = ('printf "%s\\n" "$@" > "' + str(tmp_path / "args.txt") + '"\n'
+            'echo \'{"type":"result","result":"VERDICT: APPROVED\\n1. [non-blocking] ok","total_cost_usd":0.42}\'\n')
+    p = run(["bash", script("goldfish/fresh-review.sh"), design, tmp_path / "o.md"],
+            env={"CLAUDE_BIN": str(stub(tmp_path, body)), "EOS_AUDIT_DIR": str(audit), "EOS_RUN_ID": "run-7"})
+    assert p.returncode == 0 and "VERDICT: APPROVED (round 1" in p.stdout, p.out
+    args = (tmp_path / "args.txt").read_text().splitlines()
+    assert args[args.index("--model") + 1] == "opus" and args[args.index("--output-format") + 1] == "json"
+    text = (tmp_path / "o.md").read_text()
+    assert "## Round 1 (fresh session, model opus, cost USD 0.42)" in text and "VERDICT: APPROVED" in text
+    assert '"type":"result"' not in text  # the answer, not the raw JSON
+    import json
+    events = [json.loads(line) for f in audit.glob("*.jsonl") for line in f.read_text().splitlines()]
+    assert len(events) == 1 and events[0]["cost_usd"] == 0.42 and events[0]["run_id"] == "run-7", events

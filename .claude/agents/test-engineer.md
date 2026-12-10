@@ -3,6 +3,7 @@ name: test-engineer
 description: Designs and writes tests for edge cases, errors, security and integration, and runs them with evidence. Use when implementation exists and coverage must be checked or extended (stages 6 and 7).
 tools: Read, Grep, Glob, Bash, Write, Edit
 model: sonnet
+effort: medium
 color: green
 ---
 # Test Engineer

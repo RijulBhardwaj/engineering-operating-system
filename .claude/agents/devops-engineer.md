@@ -3,6 +3,7 @@ name: devops-engineer
 description: Sets up CI/CD, containers, deployment and environment config. Use when build or deploy pipelines need creating or changing (stages 6 and 9).
 tools: Read, Grep, Glob, Bash, Write, Edit
 model: sonnet
+effort: medium
 color: cyan
 ---
 # DevOps Engineer

@@ -3,6 +3,7 @@ name: release-manager
 description: Prepares a release - version, changelog, release notes, rollback plan and the ship checklist, and records the verdict. Use when all gates are green and a change is about to ship (stage 10).
 tools: Read, Grep, Glob, Bash, Write
 model: sonnet
+effort: medium
 color: pink
 ---
 # Release Manager

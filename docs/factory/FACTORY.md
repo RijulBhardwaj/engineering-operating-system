@@ -137,8 +137,8 @@ Rules not in this table, and any marked manual in the policy, rely on review and
 | Build and fix | `build-fix-loop.sh` | `loop_max_iterations` 5 | exit 10 `loop_cap` |
 | Same failure twice | `build-fix-loop.sh` | fingerprint repeat | exit 11 `repeat_failure` |
 | No change between failures | `build-fix-loop.sh` | unchanged tree | exit 12 `no_progress` |
-| Wall clock | `build-fix-loop.sh`, `run.py` | `max_seconds` 3600 | exit 13 `wall_clock` |
-| Cost | `build-fix-loop.sh`, `run.py` | `max_cost_usd` 5, summed from `cost_usd` on audit events with the run id | exit 14 `cost` |
+| Wall clock | `build-fix-loop.sh`, `run.py` | `max_seconds` 3600 per run; `loop_max_seconds` 1800 per task loop in `eos-build-loop` | exit 13 `wall_clock` |
+| Cost | `build-fix-loop.sh`, `run.py` | `max_cost_usd` 5, summed from `cost_usd` on audit events with the run id; only `fresh-review.sh` records cost today, and the loop warns when no event carries one | exit 14 `cost` |
 | Oscillation | `build-fix-loop.sh` | any earlier fingerprint seen again (A, B, A) | exit 15 `oscillation` |
 | Stop hook | `stop_gate.py` (opt-in) | `loop_max_iterations` blocks per session | allows the stop and logs `stop_gate_cap` |
 

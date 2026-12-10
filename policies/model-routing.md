@@ -24,7 +24,7 @@ Every delegable step run by an orchestrating session or an agent. Cost is cut by
 |---|---|---|
 | Small and fast | haiku | Search, reading files, summarising logs, mechanical edits, running tests and scripts and reporting results |
 | Mid | sonnet | Implementation, debugging, writing tests and docs, first-pass code review |
-| Most capable | opus | Architecture decisions, goldfish plan review, adversarial verification, security judgement, final ship verdict |
+| Most capable | opus | Architecture decisions, goldfish plan review (PRD, plan, design goldfish and design elephant, plus `scripts/goldfish/fresh-review.sh`), threat-model review, adversarial verification, security judgement, final ship verdict |
 
 The expensive tier adds value only where judgement is hard; everywhere else it burns budget.
 
@@ -38,7 +38,8 @@ The most capable tier adds value only where judgement is hard; using it to read 
 |---|---|---|---|
 | ROUTE-R4 | Agent frontmatter `model:` must be haiku, sonnet, opus or inherit | `scripts/validate/agents_lint.py` | existing |
 | ROUTE-R1, R2, R5, R8 | Tier choice and escalation evidence, reviewed at stage 8 | `docs/eos/` stage artifacts | existing |
-| ROUTE-R3, R6, R7, R9 | Manual review | n/a | existing |
+| ROUTE-R6 | Every agent sets `effort:` (low for haiku lookup/test agents, high for architecture, security, plan review and the ship verdict, medium otherwise); `--strict` rejects a value outside low, medium, high, xhigh, max | `.claude/agents/*.md`, `scripts/validate/agents_lint.py` | existing |
+| ROUTE-R3, R7, R9 | Manual review | n/a | existing |
 
 ## Waivers
 

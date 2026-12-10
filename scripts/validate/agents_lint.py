@@ -8,7 +8,8 @@
   a subset of Read, Grep, Glob and must not set `permissionMode: bypassPermissions`.
 - `--strict` (used by all.sh on this repo; no legacy exemption): every agent needs `description`
   >= 40 chars with a trigger ("Use when ..."), pinned known `tools` without Agent/Task (agents never
-  spawn agents), `model` in haiku|sonnet|opus|inherit, and reviewer/verifier/auditor/goldfish agents
+  spawn agents), `model` in haiku|sonnet|opus|inherit, `effort` (if set) in low|medium|high|xhigh|max
+  (Claude Code ignores unknown values silently, so a typo would go unnoticed), and reviewer/verifier/auditor/goldfish agents
   never get Write or Edit. Every stage in registry/factory-catalog.yaml names existing agents and
   skills, and each external entry records its licence.
 """
@@ -25,6 +26,7 @@ READONLY_TOOLS = {"Read", "Grep", "Glob"}
 KNOWN_TOOLS = {"Read", "Write", "Edit", "Glob", "Grep", "Bash", "WebFetch", "WebSearch", "NotebookEdit",
                "TodoWrite", "Skill"}
 MODELS = {"haiku", "sonnet", "opus", "inherit"}
+EFFORTS = {"low", "medium", "high", "xhigh", "max"}
 TRIGGER = re.compile(r"(?i)use (it |this agent )?(when|at|for|after|before)|invoke when|when the user|dispatch(ed)? (when|for|at)")
 NO_WRITE = re.compile(r"review|verifier|auditor|gatekeeper|goldfish|elephant|modeler")
 
@@ -46,6 +48,8 @@ def strict_checks(rep, where, name, fm):
         rep.finding("AGENT-SELF-FIX", "error", where, 0, "reviewer agents must not have Write or Edit (no self-fixing)")
     if str(fm.get("model")) not in MODELS:
         rep.finding("AGENT-MODEL", "error", where, 0, f"model {fm.get('model')!r} not in {sorted(MODELS)}")
+    if "effort" in fm and str(fm.get("effort")) not in EFFORTS:
+        rep.finding("AGENT-EFFORT", "error", where, 0, f"effort {fm.get('effort')!r} not in {sorted(EFFORTS)}")
 
 
 def catalog_checks(rep, root, names):

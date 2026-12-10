@@ -3,6 +3,7 @@ name: security-engineer
 description: Threat modelling, vulnerability analysis, secrets, access control and dependency risk review. Use when a change touches auth, sensitive data, external input or a trust boundary (stages 8 and 9).
 tools: Read, Grep, Glob, Bash
 model: opus
+effort: high
 color: red
 ---
 # Security Engineer

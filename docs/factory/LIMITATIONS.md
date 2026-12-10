@@ -41,7 +41,7 @@ A skipped layer fails the gate only when it is listed in `gate.required_layers`.
 
 ## 4. Proposal-grade (design decisions, not sourced standards)
 
-- Every numeric threshold in [`policies/factory-thresholds.yaml`](../../policies/factory-thresholds.yaml): `mutation_threshold` 70, `flake_runs` 5, `waiver_max_days` 90, `flag_expiry_days` 14, `review_max_rounds` 3, `loop_max_iterations` 5, `max_seconds` 3600, `max_cost_usd` 5, `dep_min_age_days` 30, `budget_warn_fraction` 0.8. The file says each is a proposal.
+- Every numeric threshold in [`policies/factory-thresholds.yaml`](../../policies/factory-thresholds.yaml): `mutation_threshold` 70, `flake_runs` 5, `waiver_max_days` 90, `flag_expiry_days` 14, `review_max_rounds` 3, `loop_max_iterations` 5, `max_seconds` 3600, `loop_max_seconds` 1800, `max_cost_usd` 5, `dep_min_age_days` 30, `budget_warn_fraction` 0.8. The file says each is a proposal.
 - The three profiles and their selection rule (`risk_tier` and `size`), and what each profile skips.
 - File formats invented for the factory: `flags.json`, migration header comments, postmortem field lines, `slo.md` layout, the `ui:` field, ship-report section names, `.spec-loop.state`, `run-state.json`, `escalations.jsonl`, `approvals.jsonl`, the verdict file layout.
 - Which actions need a human approval (six scopes) and the stage allocation of goldfish and elephant (judgement from R-A stage E).

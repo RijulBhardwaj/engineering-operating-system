@@ -3,6 +3,7 @@ name: audit-evidence
 description: Checks that every completion claim (implemented, tested, deployed, secure) has cited evidence. Use when a report is about to claim done and needs independent evidence checking before the QA gate or ship (stages 7 and 10).
 tools: Read, Grep, Glob, Bash
 model: haiku
+effort: low
 color: yellow
 ---
 # Audit and Evidence

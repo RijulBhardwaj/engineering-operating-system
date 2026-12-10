@@ -3,6 +3,7 @@ name: cloud-engineer
 description: Handles cloud resources, networking, IAM, storage and cost. Use when a task touches provider resources or IAM policy during infra review or build (stages 6 and 9).
 tools: Read, Grep, Glob, Bash, Write, Edit
 model: sonnet
+effort: medium
 color: cyan
 ---
 # Cloud Engineer

@@ -3,6 +3,7 @@ name: codebase-explorer
 description: Read-only search and reading of a codebase to answer where and how questions with file:line citations. Use when any stage needs to know where something is defined, who calls it, or how a flow works (any stage).
 tools: Read, Grep, Glob
 model: haiku
+effort: low
 color: cyan
 ---
 # Codebase Explorer

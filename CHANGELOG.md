@@ -2,6 +2,22 @@
 
 All notable changes to the engineering operating system itself (not individual projects).
 
+## [Unreleased]
+
+### Fixed
+- Cost cap: `scripts/goldfish/fresh-review.sh` now reads the CLI's JSON result and records `total_cost_usd` as an audit event (`--cost-usd`, with `EOS_RUN_ID`), so `build-fix-loop.sh --max-cost` has something to count; the loop warns when `--max-cost` is set and no event carries cost.
+- `.claude/hooks/pre-compact-wiki-reminder.js` printed `additionalContext`, which PreCompact ignores; it now prints plain instructions for the compaction summary, the form PreCompact reads.
+- `.claude/hooks/session-start.js` no longer injects the harness `CLAUDE.md` when the session is in the harness repo (it was loaded twice), and finds the harness from `EOS_HARNESS_DIR` or its own location instead of a hard-coded Windows path.
+- `hooks/hooks.json` SessionStart: the policy digest is printed on `startup` only; `resume` prints status alone, since the digest is already in the resumed context.
+
+### Changed
+- Reviewer tiers follow ROUTE-R5: `prd-goldfish`, `plan-goldfish`, `design-goldfish`, `design-elephant`, `threat-modeler` and `fresh-review.sh` default to opus (was sonnet). This raises the cost of those reviews.
+- Every agent sets `effort:` (ROUTE-R6); `agents_lint.py --strict` rejects values outside low, medium, high, xhigh, max. Agents with `maxTurns` state the limit in their body.
+- `policies/factory-thresholds.yaml` gains `loop_max_seconds: 1800` (proposal); `eos-build-loop` takes its loop caps from the thresholds file instead of hard-coded numbers.
+- `agent-coordination.md`: delegation depends on independence and need for fresh context, not step count; separate sessions are described without a client-specific tool name (also `workflows/end-to-end-development/README.md`).
+- `token-efficiency.md` and `harness/video-generation/metrics.md` name the `ecc:` cost skills as optional, with recorded `cost_usd` or "unknown" as the fallback.
+- `guard_bash.py` deny message tells an unattended run to report the blocked command; `CLAUDE.md` session checklist names the project's state file.
+
 ## [1.2.0] - 2026-12-08
 
 ### Integration: factory engine plus packaging and guardrails (2026-12-08)

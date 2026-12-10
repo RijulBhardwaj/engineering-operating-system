@@ -25,4 +25,4 @@ What to record for every video this toolkit produces, and what to check once a r
 
 ## Where this lives
 
-Log each run as a row appended to this file's table (or, once volume justifies it, split into `harness/video-generation/runs/<date>-<slug>.md` per run and link it here) -- same "file it, don't let it evaporate into chat history" rule as `knowledge-wiki-ops.md`. Token/cost totals across many runs: use the existing `ecc:token-card`/`ecc:cost-report` skills (already in this account) rather than re-deriving a running total by hand.
+Log each run as a row appended to this file's table (or, once volume justifies it, split into `harness/video-generation/runs/<date>-<slug>.md` per run and link it here) -- same "file it, don't let it evaporate into chat history" rule as `knowledge-wiki-ops.md`. Token/cost totals across many runs: use the `ecc:token-card`/`ecc:cost-report` skills if the ECC plugin is installed (it is not part of this repo), otherwise sum the recorded `cost_usd` values; where neither exists, record the total as unknown rather than estimating it by hand.

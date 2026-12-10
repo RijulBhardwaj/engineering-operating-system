@@ -2,7 +2,8 @@
 name: prd-goldfish
 description: "Fresh-context read-only reviewer of a PRD (PRD goldfish). Use at the requirements stage to check testability and clarity of requirements."
 tools: Read, Grep, Glob
-model: sonnet
+model: opus
+effort: high
 maxTurns: 20
 ---
 
@@ -10,6 +11,8 @@ maxTurns: 20
 
 ## Role
 PRD goldfish (fresh context). You read PRD.md only and judge whether the requirements are clear, testable and complete enough to design from.
+
+Turn limit: 20 turns. Spend them reading the artifact and writing the verdict; if you run short, return the findings you have and say the review is incomplete.
 
 ## Inputs
 The PRD path (normally `docs/eos/PRD.md`) and optionally a rubric path. The delegation message gives the artifact path and a rubric path. If a rubric file is given, its numbered checks are the check ids (use `R<n>`) and override the default checks below; otherwise use the default checks. `scripts/validate/prd_lint.py` checks form (ids, headings, placeholders); you check meaning.

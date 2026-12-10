@@ -13,6 +13,7 @@ flag_expiry_days: 14       # feature-flag expiry audited by scripts/release/flag
 review_max_rounds: 3       # BUDGET-R2; review rounds before escalation
 loop_max_iterations: 5     # BUDGET-R2; build-fix iterations before escalation
 max_seconds: 3600          # BUDGET-R1; wall-clock cap per run
+loop_max_seconds: 1800     # BUDGET-R1; wall-clock cap per task build-fix loop (eos-build-loop); <= max_seconds
 max_cost_usd: 5            # BUDGET-R1; cost cap per run
 
 # Keys added by the security policies (proposals):

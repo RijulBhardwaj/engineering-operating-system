@@ -3,6 +3,7 @@ name: technical-writer
 description: Writes documentation, API references, runbooks and deployment guides. Use when a feature ships without docs or docs drift from behaviour (stages 10 and 12).
 tools: Read, Grep, Glob, Write, Edit
 model: sonnet
+effort: medium
 color: pink
 ---
 # Technical Writer

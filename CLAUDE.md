@@ -17,7 +17,7 @@ A project's own CLAUDE.md may add constraints. It may not silently override a se
 1. Identify active repo + branch (`git status`, `git branch --show-current`).
 2. Check [`projects/project-registry.yaml`](projects/project-registry.yaml) for this project's entry (status, last checkpoint, outstanding tasks).
 3. Read the project's own CLAUDE.md if present.
-4. Check [`observability/progress/`](observability/progress/) for the latest checkpoint on this project.
+4. Check the project's state file (`docs/SESSION_STATE.md`, or `docs/eos/progress.md` in an EOS project) and [`observability/progress/`](observability/progress/) for the latest checkpoint on this project.
 5. Resume from last verified state. Don't re-derive what the checkpoint already answers.
 
 Don't load the whole knowledge base every session — pull only what the task needs. `knowledge/` is an Obsidian vault (second brain, not a flat notes dump) — start at [`knowledge/00-Home.md`](knowledge/00-Home.md), follow `[[wikilinks]]` to what's relevant, and when you learn something worth keeping across sessions, add a linked note from `knowledge/_templates/` rather than appending unlinked prose. See [`knowledge/README-obsidian-vault.md`](knowledge/README-obsidian-vault.md).

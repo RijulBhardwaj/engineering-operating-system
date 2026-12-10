@@ -3,6 +3,7 @@ name: quality-gatekeeper
 description: Owns the final release gate - checks every lifecycle gate was actually satisfied before merge-ready or release-ready is claimed. Use when a change is about to be called ready (stages 8 and 10).
 tools: Read, Grep, Glob, Bash
 model: opus
+effort: high
 color: yellow
 ---
 # Quality Gatekeeper
