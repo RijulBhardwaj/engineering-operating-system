@@ -2,6 +2,11 @@
 
 All notable changes to the engineering operating system itself (not individual projects).
 
+## [Unreleased]
+
+### Added
+- `registry/skill-map.yaml`: one primary skill, plugin or tool per job, with fallbacks, never-stack pairs, gaps, and official Anthropic candidates; `skill-router` skill reads it; `scripts/validate/skill_map_lint.py` checks it (new `all.sh` layer `skill-map`); vault page `knowledge/wiki/claude-harness/skill-map.md`; usage log folder `observability/skill-usage/`.
+
 ## [1.2.0] - 2026-12-08
 
 ### Integration: factory engine plus packaging and guardrails (2026-12-08)

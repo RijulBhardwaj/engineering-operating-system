@@ -19,6 +19,7 @@ Update this file on every ingest that adds or renames a topic folder. Update a t
 - [[projects/_index|projects/]] -- per-project home notes
 - [[graphify-exports/_index|graphify-exports/]] -- per-project Graphify codebase graph reports
 - [[claude-harness/_index|claude-harness/]] -- this harness's own `.claude/rules/*.md`, indexed for in-vault discovery
+- [[claude-harness/skill-map|claude-harness/skill-map]] -- job -> skill map: one primary per job, fallbacks, official Anthropic candidates, gaps
 
 ## Meta / vault operation (outside wiki/)
 

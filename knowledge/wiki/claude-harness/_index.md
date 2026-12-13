@@ -19,6 +19,10 @@ This harness's own `.claude/rules/*.md` are the binding engineering rules for ev
 - [`.claude/rules/agent-coordination.md`](../../../.claude/rules/agent-coordination.md) -- minimum sufficient agent set, no self-approval
 - [`.claude/rules/knowledge-wiki-ops.md`](../../../.claude/rules/knowledge-wiki-ops.md) -- this vault's own operating rules (ingest/query/lint, Graphify-first)
 
+## Skill routing
+
+- [Skill map](skill-map.md) -- which skill, plugin or tool to use for each job, the official Anthropic candidates, and the gaps the nightly scout searches for (source of truth: `registry/skill-map.yaml`)
+
 ## Why this page exists
 
 "All Claude uses Obsidian as a second brain" (user instruction, 2026-11-24) means the harness's own rules are discoverable from inside the vault, not just from `CLAUDE.md`'s routing table. A session doing a `query` op here (see knowledge-wiki-ops.md) should be able to land on this page and find the actual rule file instead of re-deriving "what are this harness's rules" from scratch.

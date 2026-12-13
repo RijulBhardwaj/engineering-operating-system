@@ -83,3 +83,7 @@ User flagged `https://github.com/HKUDS/CLI-Anything` as "most important, impleme
 
 ## [2026-11-26] decision | PR review rule settled
 branch-protection.md now says 0 required approvals on solo repos (GitHub blocks self-approval) with diff review kept as process; policy now requires shellcheck, yaml-lint and secret-scan as required checks (GitHub setting still pending); security.md secret-scanning claim corrected (CI gitleaks + GitHub push protection, no pre-commit hook). See [[policies/branch-protection]].
+
+## [2026-12-13] ingest | skill map and skill-router added
+
+Per the user's request to map every skill and feature to the jobs it serves and route all work through that map, added `registry/skill-map.yaml` (67 entries, 31 jobs, 7 gaps), the `skill-router` skill, a usage log folder (`observability/skill-usage/`), the checker `scripts/validate/skill_map_lint.py` (new all.sh layer `skill-map`), and the vault page [[claude-harness/skill-map]]. Entries come from this repo, `registry/skills.yaml` and `registry/tools.yaml`; PC install state is marked `pc-unverified` until a PC inventory run confirms it. Also read Anthropic's three official skill and plugin repos and listed the items that would fill current gaps as `candidate` (nothing installed).

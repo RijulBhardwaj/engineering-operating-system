@@ -6,10 +6,10 @@
 #   --root DIR  validate another checkout/project root (default: this repo)
 #   --skip L    do not run layer L (repeatable, comma separated); unknown name exits 2
 #
-# Layers: schemas, skills-lint, links, counts (--check), vendored, shell (bash -n, plus shellcheck
-# if installed), agents-lint, policies-lint, permissions-lint, rulesets, project-docs. The last
-# five report SKIP (not a failure) when their input is absent: .claude/agents, policies/,
-# .claude/settings*.json or hooks/*.json, .github/rulesets/main.json, <root>/docs/eos. Needs PyYAML + jsonschema: python3 -m pip install -r tests/requirements.txt
+# Layers: schemas, skills-lint, skill-map, links, counts (--check), vendored, shell (bash -n, plus shellcheck
+# if installed), agents-lint, policies-lint, permissions-lint, rulesets, project-docs. skill-map and the
+# last five report SKIP (not a failure) when their input is absent: registry/skill-map.yaml, .claude/agents,
+# policies/, .claude/settings*.json or hooks/*.json, .github/rulesets/main.json, <root>/docs/eos. Needs PyYAML + jsonschema: python3 -m pip install -r tests/requirements.txt
 # (set EOS_PYTHON to use a venv interpreter). Exit 0 all layers pass, 1 any layer fails.
 set -uo pipefail
 
@@ -18,7 +18,7 @@ ROOT="$(cd "$HERE/../.." && pwd)"
 PY="${EOS_PYTHON:-python3}"
 JSON=0
 SKIP=" "
-ALL_LAYERS=(schemas skills-lint links counts vendored shell agents-lint policies-lint permissions-lint rulesets project-docs)
+ALL_LAYERS=(schemas skills-lint skill-map links counts vendored shell agents-lint policies-lint permissions-lint rulesets project-docs)
 while [ $# -gt 0 ]; do
   case "$1" in
     --json) JSON=1; shift;;
@@ -87,6 +87,7 @@ run_layer() {
   case "$1" in
     schemas) "$PY" "$HERE/schemas.py" --root "$ROOT";;
     skills-lint) "$PY" "$HERE/skills_lint.py" --root "$ROOT";;
+    skill-map) "$PY" "$HERE/skill_map_lint.py" --root "$ROOT";;
     links) "$PY" "$HERE/links.py" --root "$ROOT";;
     counts) "$PY" "$HERE/counts.py" --root "$ROOT" --check;;
     vendored) "$PY" "$HERE/vendored.py" --root "$ROOT";;
