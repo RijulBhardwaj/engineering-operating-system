@@ -42,7 +42,7 @@ Pick one. The plugin is the full version; the skill zip is for places that take 
 
 | You use | Get it | What you get |
 |---|---|---|
-| **Claude Code** (recommended) | `/plugin marketplace add RijulBhardwaj/engineering-operating-system`<br>`/plugin install engineering-os@eos` | 16 skills, 36 agents, default hooks, policies, scripts |
+| **Claude Code** (recommended) | `/plugin marketplace add RijulBhardwaj/engineering-operating-system`<br>`/plugin install engineering-os@eos` | 17 skills, 36 agents, default hooks, policies, scripts |
 | **Claude Code, offline** | [`engineering-os-plugin-1.2.0.zip`](https://github.com/RijulBhardwaj/engineering-operating-system/releases/download/v1.2.0/engineering-os-plugin-1.2.0.zip) ([all releases](https://github.com/RijulBhardwaj/engineering-operating-system/releases)), unzip, then `claude --plugin-dir ./engineering-os` | Same as above, from a file |
 | **Claude apps** (claude.ai, desktop) | [`engineering-os-skill-1.2.0.zip`](https://github.com/RijulBhardwaj/engineering-operating-system/releases/download/v1.2.0/engineering-os-skill-1.2.0.zip) ([all releases](https://github.com/RijulBhardwaj/engineering-operating-system/releases)), then upload it under Settings > Capabilities > Skills | One `engineering-os` skill: stage guides covering the 12 stages, policies, agent briefs as reference files, and the gate and loop scripts. No hooks |
 | **Claude Code, skill only** | Unzip the skill zip into `~/.claude/skills/` (or a project's `.claude/skills/`) | Same single skill |
@@ -258,7 +258,7 @@ Run the tests with `python3 -m pip install -r tests/requirements.txt` then `pyth
 | Policies (`policies/`) | 32 |
 | Templates (`templates/`, files) | 22 |
 | Schemas (`schemas/`) | 15 |
-| Skills (`skills/`) | 16 |
+| Skills (`skills/`) | 17 |
 | Harness modules (`harness/`) | 20 |
 | Workflows (`workflows/`) | 9 |
 <!-- counts:end -->
@@ -267,7 +267,7 @@ Run the tests with `python3 -m pip install -r tests/requirements.txt` then `pyth
 
 | Path | Purpose |
 |---|---|
-| [`skills/`](skills/), [`hooks/`](hooks/), [`.claude-plugin/`](.claude-plugin/) | The plugin: 16 skills, default hooks, manifests |
+| [`skills/`](skills/), [`hooks/`](hooks/), [`.claude-plugin/`](.claude-plugin/) | The plugin: 17 skills, default hooks, manifests |
 | [`.claude/agents/`](.claude/agents/) | The plugin agents (frontmatter: tools, model tier) |
 | [`scripts/`](scripts/) | `factory/` runner, `gate/` gate and verdicts, `release/`, `metrics/`, `loops/`, `hooks/`, `validate/`, `goldfish/`, `package/` |
 | [`policies/`](policies/README.md) | Generic policies, DIGEST and `factory-thresholds.yaml` |

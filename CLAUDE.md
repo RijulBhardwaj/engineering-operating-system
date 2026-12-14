@@ -47,6 +47,8 @@ Personas in [`.claude/agents/`](.claude/agents/) (36, with frontmatter; per-stag
 
 See [`.claude/skills/inventory.md`](.claude/skills/inventory.md) for what's actually discovered-and-verified on this account, as of the last audit. Use what's relevant; don't call a tool because it exists. Install authorization: see [`policies/skill-installation-policy.md`](policies/skill-installation-policy.md) -- installing what an active project actually needs doesn't require asking first; a newly-discovered candidate with no active project need does.
 
+Before a non-trivial task, look up the job in [`registry/skill-map.yaml`](registry/skill-map.yaml) (via the `skill-router` skill): use its one primary, the fallback only if the primary can't do it, never two skills for the same step, and add a gap when no job fits.
+
 Before a substantial task, infer its engineering domain(s) from the task itself (never ask the user to name FE/BE/etc) using [`registry/SKILL_CLASSIFICATION.md`](registry/SKILL_CLASSIFICATION.md), then check `registry/skills.yaml` / `tools.yaml` / `agents.yaml` for entries whose `primary_domain`/`secondary_domains` match. A domain match is a candidate, not an automatic invoke -- confirm the specific skill actually fits before calling it.
 
 ## Harness and registries

@@ -1,0 +1,162 @@
+# Skill map: which skill, plugin, MCP server or tool to use for each job.
+# Source of truth for the skill-router skill, scripts/validate/skill_map_lint.py and the nightly scout.
+# Human-readable view: knowledge/wiki/claude-harness/skill-map.md (keep the two in step).
+#
+# verified:
+#   repo             read in this repository at the commit that added the line
+#   registry         taken from registry/skills.yaml or registry/tools.yaml (their last_reviewed applies)
+#   official-source  read in Anthropic's own repo (anthropics/skills, anthropics/claude-plugins-official,
+#                    anthropics/knowledge-work-plugins) on `updated`
+#   pc-unverified    PC install state not seen yet; the PC inventory run confirms or corrects it
+# status: enabled | disabled | registered-not-authed | candidate | removed
+# role (per feature): primary | fallback | avoid
+schema_version: 1
+updated: "2026-12-13"
+
+entries:
+  # --- this repo's own plugin skills (engineering-os@eos) -------------------------------------
+  - {id: eos, kind: skill, source: "repo:skills/eos/SKILL.md", status: enabled, verified: repo}
+  - {id: eos-init, kind: skill, source: "repo:skills/eos-init/SKILL.md", status: enabled, verified: repo}
+  - {id: eos-spec, kind: skill, source: "repo:skills/eos-spec/SKILL.md", status: enabled, verified: repo}
+  - {id: eos-adr, kind: skill, source: "repo:skills/eos-adr/SKILL.md", status: enabled, verified: repo}
+  - {id: eos-threat-model, kind: skill, source: "repo:skills/eos-threat-model/SKILL.md", status: enabled, verified: repo}
+  - {id: eos-test-design, kind: skill, source: "repo:skills/eos-test-design/SKILL.md", status: enabled, verified: repo}
+  - {id: eos-tdd, kind: skill, source: "repo:skills/eos-tdd/SKILL.md", status: enabled, verified: repo}
+  - {id: eos-build-loop, kind: skill, source: "repo:skills/eos-build-loop/SKILL.md", status: enabled, verified: repo}
+  - {id: eos-debug, kind: skill, source: "repo:skills/eos-debug/SKILL.md", status: enabled, verified: repo}
+  - {id: eos-refactor, kind: skill, source: "repo:skills/eos-refactor/SKILL.md", status: enabled, verified: repo}
+  - {id: eos-review, kind: skill, source: "repo:skills/eos-review/SKILL.md", status: enabled, verified: repo}
+  - {id: eos-verify, kind: skill, source: "repo:skills/eos-verify/SKILL.md", status: enabled, verified: repo}
+  - {id: eos-validate, kind: skill, source: "repo:skills/eos-validate/SKILL.md", status: enabled, verified: repo}
+  - {id: eos-approve, kind: skill, source: "repo:skills/eos-approve/SKILL.md", status: enabled, verified: repo}
+  - {id: eos-ship, kind: skill, source: "repo:skills/eos-ship/SKILL.md", status: enabled, verified: repo}
+  - {id: eos-incident, kind: skill, source: "repo:skills/eos-incident/SKILL.md", status: enabled, verified: repo}
+  - {id: skill-router, kind: skill, source: "repo:skills/skill-router/SKILL.md", status: enabled, verified: repo}
+  - {id: ui-ux-states, kind: rule, source: "repo:.claude/rules/ui-ux-states.md", status: enabled, verified: repo}
+
+  # --- installed per registry/skills.yaml (plugin level; features filled by the PC inventory run) ---
+  - {id: egm, kind: plugin, source: "registry:skills.yaml#egm", status: enabled, verified: registry}
+  - {id: graphify, kind: skill, source: "registry:skills.yaml#graphify", status: enabled, verified: registry}
+  - {id: ecc, kind: plugin, source: "registry:skills.yaml#ecc", status: enabled, verified: registry,
+     note: "about 400 items; never stack its orchestration or reviewers with the eos equivalents"}
+  - {id: ponytail, kind: plugin, source: "registry:skills.yaml#ponytail", status: enabled, verified: pc-unverified}
+  - {id: andrej-karpathy-skills, kind: rule, source: "registry:skills.yaml#andrej-karpathy-skills", status: enabled, verified: registry}
+  - {id: chisle, kind: plugin, source: "registry:skills.yaml#chisle", status: enabled, verified: registry}
+  - {id: floorplan, kind: plugin, source: "registry:skills.yaml#floorplan", status: enabled, verified: registry}
+  - {id: addyosmani-agent-skills, kind: plugin, source: "registry:skills.yaml#addyosmani-agent-skills", status: enabled, verified: registry}
+  - {id: impeccable, kind: skill, source: "registry:skills.yaml#impeccable", status: enabled, verified: registry}
+  - {id: ui-ux-pro-max, kind: plugin, source: "registry:skills.yaml#ui-ux-pro-max", status: enabled, verified: registry}
+  - {id: taste-skill, kind: plugin, source: "registry:skills.yaml#taste-skill", status: enabled, verified: registry}
+  - id: example-skills
+    kind: plugin
+    source: "registry:skills.yaml#frontend-design"
+    status: enabled
+    verified: registry
+    note: "installed as example-skills@anthropic-agent-skills"
+    features:
+      # The official example-skills bundle holds 12 skills today (anthropics/skills marketplace.json,
+      # read 2026-12-13). The registry names six; the rest ride along if the bundle was updated.
+      - {name: frontend-design, jobs: [ui-design], role: primary, verified: registry}
+      - {name: canvas-design, jobs: [static-visual], role: primary, verified: registry}
+      - {name: theme-factory, jobs: [static-visual], role: fallback, verified: registry}
+      - {name: webapp-testing, jobs: [browser-test], role: fallback, verified: registry}
+      - {name: skill-creator, jobs: [skill-evals], role: primary, verified: pc-unverified}
+      - {name: doc-coauthoring, jobs: [write-doc], role: primary, verified: pc-unverified}
+      - {name: mcp-builder, jobs: [build-mcp-server], role: primary, verified: pc-unverified}
+      - {name: algorithmic-art, jobs: [static-visual], role: avoid, verified: pc-unverified}
+  - {id: design-motion-principles, kind: skill, source: "registry:skills.yaml#design-motion-principles", status: enabled, verified: registry}
+  - {id: transitions-dev, kind: skill, source: "registry:skills.yaml#transitions-dev", status: enabled, verified: registry}
+  - {id: superpowers, kind: plugin, source: "registry:skills.yaml#superpowers", status: enabled, verified: registry}
+  - {id: cloudflare-skills, kind: plugin, source: "registry:skills.yaml#cloudflare-skills", status: enabled, verified: registry,
+     note: "OAuth for its MCP servers not done"}
+  - {id: netresearch-cli-tools, kind: plugin, source: "registry:skills.yaml#netresearch-cli-tools", status: enabled, verified: registry}
+  - {id: powershell-skills, kind: skill, source: "registry:skills.yaml#powershell-skills", status: enabled, verified: registry}
+  - {id: claude-skills-alirezarezvani, kind: plugin, source: "registry:skills.yaml#claude-skills-alirezarezvani", status: enabled, verified: registry}
+  - {id: playwright-mcp, kind: mcp, source: "registry:skills.yaml#playwright-mcp", status: enabled, verified: registry}
+  - {id: context-bar, kind: plugin, source: "registry:skills.yaml#context-bar", status: enabled, verified: registry}
+  - {id: rag-architect, kind: skill, source: "registry:skills.yaml#rag-architect", status: enabled, verified: registry}
+  - {id: everything-claude-code-mobile, kind: plugin, source: "registry:skills.yaml#everything-claude-code-mobile", status: enabled, verified: registry,
+     note: "no mobile project yet; prune candidate"}
+  - {id: git-worktree-skill, kind: skill, source: "registry:skills.yaml#git-worktree-skill", status: enabled, verified: registry}
+  - {id: unslop, kind: skill, source: "registry:skills.yaml#unslop", status: enabled, verified: registry}
+  - {id: agent-desktop, kind: cli, source: "registry:skills.yaml#agent-desktop", status: enabled, verified: registry}
+
+  # --- installed per registry/tools.yaml (Claude plugins and skills, plus tools jobs depend on) ---
+  - {id: cli-anything, kind: plugin, source: "registry:tools.yaml#cli-anything", status: enabled, verified: registry}
+  - {id: kami, kind: plugin, source: "registry:tools.yaml#kami", status: enabled, verified: registry}
+  - {id: remotion-superpowers, kind: plugin, source: "registry:tools.yaml#remotion-superpowers", status: enabled, verified: registry}
+  - {id: manim-skill, kind: skill, source: "registry:tools.yaml#manim-skill", status: enabled, verified: registry}
+  - {id: threejs-fundamentals-skill, kind: skill, source: "registry:tools.yaml#threejs-fundamentals-skill", status: enabled, verified: registry}
+  - {id: text-to-lottie-skill, kind: skill, source: "registry:tools.yaml#text-to-lottie-skill", status: enabled, verified: registry}
+  - {id: claude-blender-skills, kind: skill, source: "registry:tools.yaml#claude-blender-skills", status: enabled, verified: registry}
+  - {id: obscura, kind: cli, source: "registry:tools.yaml#obscura", status: enabled, verified: registry}
+  - {id: ffmpeg, kind: cli, source: "registry:tools.yaml#ffmpeg", status: enabled, verified: registry}
+  - {id: kokoro-tts, kind: cli, source: "registry:tools.yaml#kokoro-tts", status: enabled, verified: registry}
+
+  # --- known from the Dec 12 plugin plan, not yet in the registry ---------------------------------
+  - {id: higgsfield, kind: mcp, source: "plan:2026-12-12", status: registered-not-authed, verified: pc-unverified,
+     note: "paid credits; OAuth not done"}
+  - {id: computer-use, kind: builtin, source: "builtin:claude-code", status: enabled, verified: pc-unverified}
+  - {id: claude-code-setup, kind: plugin, source: "official:claude-plugins-official/claude-code-setup", status: candidate, verified: official-source,
+     note: "in the Dec 12 install-now list"}
+  - {id: last30days, kind: skill, source: "plan:2026-12-12", status: candidate, verified: pc-unverified,
+     note: "in the Dec 12 install-now list"}
+
+  # --- official Anthropic items not in the setup yet (read 2026-12-13) -----------------------------
+  - {id: document-skills, kind: plugin, source: "official:anthropic-agent-skills/document-skills", status: candidate, verified: official-source,
+     note: "docx, pdf, pptx, xlsx"}
+  - {id: session-report, kind: plugin, source: "official:claude-plugins-official/session-report", status: candidate, verified: official-source,
+     note: "HTML report of tokens, cache, subagents, skills, costliest prompts from local transcripts"}
+  - {id: claude-md-management, kind: plugin, source: "official:claude-plugins-official/claude-md-management", status: candidate, verified: official-source}
+  - {id: hookify, kind: plugin, source: "official:claude-plugins-official/hookify", status: candidate, verified: official-source}
+  - {id: pyright-lsp, kind: plugin, source: "official:claude-plugins-official/pyright-lsp", status: candidate, verified: official-source,
+     note: "needs the pyright binary (npm or pip)"}
+  - {id: typescript-lsp, kind: plugin, source: "official:claude-plugins-official/typescript-lsp", status: candidate, verified: official-source,
+     note: "needs typescript-language-server (npm)"}
+  - {id: playground, kind: plugin, source: "official:claude-plugins-official/playground", status: candidate, verified: official-source}
+  - {id: security-guidance, kind: plugin, source: "official:claude-plugins-official/security-guidance", status: candidate, verified: official-source,
+     note: "runs model reviews on Stop and on commit, so it uses tokens"}
+  - {id: marketing, kind: plugin, source: "official:knowledge-work-plugins/marketing", status: candidate, verified: official-source,
+     note: "content-creation, draft-content, seo-audit, brand-review; bundles remote MCP servers that stay unauthenticated unless signed in"}
+
+jobs:
+  - {id: start-project, title: "Start a project, write a PRD", primary: eos-init, fallback: [addyosmani-agent-skills], never_stack: [ecc]}
+  - {id: design-doc, title: "Design doc, test plan, review it", primary: eos-spec, fallback: [egm], never_stack: [superpowers]}
+  - {id: architecture-adr, title: "Pick an architecture, write an ADR", primary: eos-adr, fallback: [ecc], never_stack: [addyosmani-agent-skills]}
+  - {id: threat-model, title: "Threat model", primary: eos-threat-model, fallback: [ecc]}
+  - {id: test-design, title: "Design tests first", primary: eos-test-design, fallback: [addyosmani-agent-skills]}
+  - {id: test-first-build, title: "Test-first build, one task", primary: eos-tdd, fallback: [superpowers], never_stack: [ecc]}
+  - {id: build-multi-file, title: "Build many files in parallel", primary: eos-build-loop, fallback: [superpowers], never_stack: [ecc]}
+  - {id: debug, title: "Debug, root cause first", primary: eos-debug, fallback: [superpowers], never_stack: [ecc]}
+  - {id: refactor, title: "Refactor without changing behaviour", primary: eos-refactor, fallback: [chisle], never_stack: [ponytail]}
+  - {id: review-change, title: "Review a change", primary: eos-review, fallback: [addyosmani-agent-skills], never_stack: [ecc]}
+  - {id: verify-done, title: "Prove it works before saying done", primary: eos-verify, fallback: [eos-validate]}
+  - {id: ship, title: "Ship, PR, deploy, monitor", primary: eos-ship}
+  - {id: incident, title: "Incident and postmortem", primary: eos-incident}
+  - {id: understand-codebase, title: "Understand a codebase", primary: graphify, fallback: [floorplan]}
+  - {id: ui-design, title: "Design or redesign a UI", primary: "example-skills:frontend-design", fallback: [impeccable], never_stack: [ui-ux-pro-max, taste-skill]}
+  - {id: remove-ai-look, title: "Remove the AI look from a screen", primary: unslop, fallback: [impeccable]}
+  - {id: motion, title: "Motion and transitions", primary: design-motion-principles, fallback: [transitions-dev]}
+  - {id: ui-states, title: "UI state coverage (44 states)", primary: ui-ux-states}
+  - {id: browser-test, title: "Browser automation, test a web app", primary: playwright-mcp, fallback: [obscura, "example-skills:webapp-testing"]}
+  - {id: desktop-apps, title: "Drive desktop apps", primary: agent-desktop, fallback: [computer-use]}
+  - {id: documents, title: "PDF, slides, documents", primary: kami, fallback: [document-skills]}
+  - {id: cloudflare-deploy, title: "Cloudflare Workers deploy", primary: cloudflare-skills}
+  - {id: image-video-gen, title: "Images and video generation", primary: higgsfield}
+  - {id: video-edit, title: "Edit or render a short video", primary: remotion-superpowers, fallback: [ffmpeg]}
+  - {id: windows-shell, title: "Windows and PowerShell work", primary: powershell-skills}
+  - {id: setup-audit, title: "Setup audit of a repo", primary: claude-code-setup}
+  - {id: trend-research, title: "Trending research, last 30 days", primary: last30days}
+  - {id: skill-evals, title: "Write or tune a skill and measure it", primary: "example-skills:skill-creator"}
+  - {id: static-visual, title: "Poster, card or static visual", primary: "example-skills:canvas-design", fallback: ["example-skills:theme-factory"]}
+  - {id: write-doc, title: "Co-write a spec, proposal or decision doc", primary: "example-skills:doc-coauthoring", fallback: [eos-spec]}
+  - {id: build-mcp-server, title: "Build an MCP server", primary: "example-skills:mcp-builder"}
+
+gaps:
+  - {job: token-usage-report, note: "no usage meter beyond /usage; session-report is the official candidate", since: "2026-12-10"}
+  - {job: claude-md-upkeep, note: "CLAUDE.md audits are by hand; claude-md-management is the official candidate", since: "2026-12-13"}
+  - {job: guard-hooks-from-rules, note: "hooks are written by hand; hookify is the official candidate", since: "2026-12-13"}
+  - {job: code-intelligence, note: "no language server plugins; pyright-lsp and typescript-lsp are the official candidates", since: "2026-12-13"}
+  - {job: linkedin-content, note: "no content skill; marketing (official) is the candidate", since: "2026-12-13"}
+  - {job: concept-explainers, note: "interactive explainers are built by hand; playground (official) is the candidate", since: "2026-12-13"}
+  - {job: mobile, note: "everything-claude-code-mobile installed with no mobile project", since: "2026-12-13"}
