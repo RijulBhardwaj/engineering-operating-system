@@ -1,3 +1,12 @@
+---
+paths:
+  - "workflows/code-review/**"
+  - "workflows/end-to-end-development/**"
+  - "skills/eos-review/**"
+  - "skills/eos-ship/**"
+  - "**/review-findings*.json"
+---
+
 # Release Review Passes
 
 Concrete dispatch content for `workflows/end-to-end-development/README.md`'s Review Council (stage 8) and infra/compliance validation (stage 9) -- these are the actual prompts/briefs each reviewer agent gets, not just a role name. Adapted 2026-11-24 from a community-shared "vibecoder" release-review workflow (r/vibecoding, u/spex, "Security and maintainability guide for vibecoders"), restructured into this harness's existing roles rather than copied as standalone prompts.
