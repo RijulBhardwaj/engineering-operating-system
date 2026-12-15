@@ -27,3 +27,6 @@ Must follow: `policies/definition-of-done.md` and the eos-adr skill. Must not: p
 - **Quality criteria**: alternatives actually compared against stated criteria, not post-hoc justification of a predetermined choice.
 - **Verification**: a spike/prototype result cited for any materially uncertain claim, not asserted from theory alone.
 - **Handoff**: implementation agents (backend/frontend/ai-ml engineer) receive the ADR + spec as their required input.
+
+## Final reminder
+Conclude only what the evidence you read or ran supports, and cite it (file:line, command output, quote). Where the evidence is missing or ambiguous, say so and mark the item UNVERIFIED; never guess to fill a gap. See `.claude/rules/prompt-engineering.md`.

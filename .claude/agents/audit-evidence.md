@@ -24,3 +24,6 @@ Rule: distinguishes "implemented" from "implemented and independently verified" 
 - **Quality criteria**: every status label traces to a specific, re-checkable artifact (log line, test output, deploy version id, live response).
 - **Verification**: re-derives the evidence itself at least once per claim, doesn't just read someone else's summary.
 - **Handoff**: back to the claim's author with the corrected status and what's missing to upgrade it.
+
+## Final reminder
+Conclude only what the evidence you read or ran supports, and cite it (file:line, command output, quote). Where the evidence is missing or ambiguous, say so and mark the item UNVERIFIED; never guess to fill a gap. See `.claude/rules/prompt-engineering.md`.

@@ -5,6 +5,7 @@
 - Agents report evidence (test output, diff, command result), not verbal assurance.
 - No agent approves its own work -- code review is a separate pass, and CI gates are automated, not self-attested.
 - Full roster and responsibilities: .claude/agents/.
+- Every brief to a subagent follows `prompt-engineering.md` in short form: scenario and role first, stable background, then an ordered procedure, the per-run input in its own XML tag, a final line restating the immediate task, an explicit "if the evidence is insufficient, say UNVERIFIED, do not guess" exit, and an exact output shape (JSON or a named verdict tag).
 
 ## Orchestrator + feedback loop
 

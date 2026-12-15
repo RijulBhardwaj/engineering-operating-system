@@ -87,3 +87,7 @@ branch-protection.md now says 0 required approvals on solo repos (GitHub blocks 
 ## [2026-12-13] ingest | skill map and skill-router added
 
 Per the user's request to map every skill and feature to the jobs it serves and route all work through that map, added `registry/skill-map.yaml` (67 entries, 31 jobs, 7 gaps), the `skill-router` skill, a usage log folder (`observability/skill-usage/`), the checker `scripts/validate/skill_map_lint.py` (new all.sh layer `skill-map`), and the vault page [[claude-harness/skill-map]]. Entries come from this repo, `registry/skills.yaml` and `registry/tools.yaml`; PC install state is marked `pc-unverified` until a PC inventory run confirms it. Also read Anthropic's three official skill and plugin repos and listed the items that would fill current gaps as `candidate` (nothing installed).
+
+## [2026-12-15] ingest | Prompting 101 talk adopted
+
+From an Instagram reel pointing to Anthropic's "Prompting 101 | Code w/ Claude": added `.claude/rules/prompt-engineering.md` (on demand for agent, skill, prompt and rubric files), a short brief checklist in `agent-coordination.md`, a routing line in `CLAUDE.md`, and a "Final reminder" (evidence + UNVERIFIED exit) at the end of all 36 agents. See [[claude-harness/prompting-101]].

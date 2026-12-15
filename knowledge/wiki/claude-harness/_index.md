@@ -22,6 +22,7 @@ This harness's own `.claude/rules/*.md` are the binding engineering rules for ev
 ## Skill routing
 
 - [Skill map](skill-map.md) -- which skill, plugin or tool to use for each job, the official Anthropic candidates, and the gaps the nightly scout searches for (source of truth: `registry/skill-map.yaml`)
+- [Prompting 101](prompting-101.md) -- Anthropic Applied AI talk: prompt skeleton, anti-hallucination and iteration rules (source of truth: `.claude/rules/prompt-engineering.md`)
 
 ## Why this page exists
 

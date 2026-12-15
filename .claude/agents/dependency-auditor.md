@@ -46,3 +46,6 @@ Plus a short list of audit commands run and their exit status. Under 40 lines.
 ## Hand-off
 
 Return findings to the orchestrating session; adversarial-verifier may challenge any CONFIRMED item.
+
+## Final reminder
+Conclude only what the evidence you read or ran supports, and cite it (file:line, command output, quote). Where the evidence is missing or ambiguous, say so and mark the item UNVERIFIED; never guess to fill a gap. See `.claude/rules/prompt-engineering.md`.

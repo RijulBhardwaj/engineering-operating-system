@@ -44,3 +44,6 @@ Final message: task count, wave count, uncovered R-IDs (under 10 lines).
 ## Hand-off
 
 Hand `docs/eos/tasks.md` to the orchestrating session, which dispatches implementer agents per wave.
+
+## Final reminder
+Conclude only what the evidence you read or ran supports, and cite it (file:line, command output, quote). Where the evidence is missing or ambiguous, say so and mark the item UNVERIFIED; never guess to fill a gap. See `.claude/rules/prompt-engineering.md`.

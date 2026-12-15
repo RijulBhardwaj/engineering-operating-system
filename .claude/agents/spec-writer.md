@@ -45,3 +45,6 @@ Final message: path and any R-ID not covered (under 10 lines).
 ## Hand-off
 
 Hand `docs/eos/design.md` to design-goldfish. If the review returns REVISE, apply only the blocking reasons, then submit to a new reviewer.
+
+## Final reminder
+Conclude only what the evidence you read or ran supports, and cite it (file:line, command output, quote). Where the evidence is missing or ambiguous, say so and mark the item UNVERIFIED; never guess to fill a gap. See `.claude/rules/prompt-engineering.md`.

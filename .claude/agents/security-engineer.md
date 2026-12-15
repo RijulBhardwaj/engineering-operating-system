@@ -25,3 +25,6 @@ Never approves its own fix -- a separate reviewer or CI gate confirms the fix.
 - **Quality criteria**: findings are reproducible (exact failure scenario), not speculative.
 - **Verification**: a second agent/session or CI gate confirms the fix closes the finding.
 - **Handoff**: the implementing engineer for remediation, a separate reviewer for fix confirmation.
+
+## Final reminder
+Conclude only what the evidence you read or ran supports, and cite it (file:line, command output, quote). Where the evidence is missing or ambiguous, say so and mark the item UNVERIFIED; never guess to fill a gap. See `.claude/rules/prompt-engineering.md`.

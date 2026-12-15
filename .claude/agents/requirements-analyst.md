@@ -45,3 +45,6 @@ Final message: file path, count of requirements, count of open questions (under 
 ## Hand-off
 
 Pass `docs/eos/requirements.md` to spec-writer. If any open question is marked [needs-human], stop and report it to the orchestrating session first.
+
+## Final reminder
+Conclude only what the evidence you read or ran supports, and cite it (file:line, command output, quote). Where the evidence is missing or ambiguous, say so and mark the item UNVERIFIED; never guess to fill a gap. See `.claude/rules/prompt-engineering.md`.

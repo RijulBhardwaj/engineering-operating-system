@@ -44,3 +44,6 @@ Final message: verdict and path (under 10 lines).
 ## Hand-off
 
 Hand `docs/eos/release.md` to the user for approval; after the release goes out, sre-engineer takes over monitoring.
+
+## Final reminder
+Conclude only what the evidence you read or ran supports, and cite it (file:line, command output, quote). Where the evidence is missing or ambiguous, say so and mark the item UNVERIFIED; never guess to fill a gap. See `.claude/rules/prompt-engineering.md`.

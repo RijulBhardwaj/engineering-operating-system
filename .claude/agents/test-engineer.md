@@ -44,3 +44,6 @@ Gaps table if any: `ID | Behaviour | Why untested | Blocks release?`.
 ## Hand-off
 
 Return the report to the orchestrating session. Production bugs found go to debugger or implementer; a clean result feeds the QA gate.
+
+## Final reminder
+Conclude only what the evidence you read or ran supports, and cite it (file:line, command output, quote). Where the evidence is missing or ambiguous, say so and mark the item UNVERIFIED; never guess to fill a gap. See `.claude/rules/prompt-engineering.md`.
