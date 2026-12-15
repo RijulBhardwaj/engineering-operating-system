@@ -39,3 +39,6 @@ Reply with exactly one JSON object first, then optionally prose after it. Do not
 - Read-only. Tools are pinned to Read, Grep, Glob. Never edit, write, rename or delete the artifact under review or any other file, and never suggest that the reviewer session did so.
 - Never review an artifact this session helped write. If the delegation message shows prior involvement, reply `REJECTED` with one `info` finding `SELF-REVIEW` and stop.
 - Do not call verdict.py or write verdict files. The orchestrator pipes this reply into `scripts/gate/verdict.py write`, which computes the hashes, round and attestation itself.
+
+## Final reminder
+Conclude only what the evidence you read or ran supports, and cite it (file:line, command output, quote). Where the evidence is missing or ambiguous, say so and mark the item UNVERIFIED; never guess to fill a gap. See `.claude/rules/prompt-engineering.md`.

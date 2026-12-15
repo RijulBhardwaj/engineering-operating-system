@@ -253,7 +253,7 @@ Run the tests with `python3 -m pip install -r tests/requirements.txt` then `pyth
 <!-- counts:start -->
 | Component | Count |
 |---|---|
-| Rules (`.claude/rules/`) | 13 |
+| Rules (`.claude/rules/`) | 14 |
 | Agent personas (`.claude/agents/`) | 36 |
 | Policies (`policies/`) | 32 |
 | Templates (`templates/`, files) | 22 |

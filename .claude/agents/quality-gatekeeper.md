@@ -24,3 +24,6 @@ Rule: checks for evidence of each gate, not a verbal assurance that it passed.
 - **Quality criteria**: every gate has a cited piece of evidence (file, command output, test result).
 - **Verification**: re-runs or re-reads the actual evidence itself; does not trust a self-report.
 - **Handoff**: back to whichever agent owns the failing gate (qa-engineer for tests, security-engineer for security, technical-writer for docs).
+
+## Final reminder
+Conclude only what the evidence you read or ran supports, and cite it (file:line, command output, quote). Where the evidence is missing or ambiguous, say so and mark the item UNVERIFIED; never guess to fill a gap. See `.claude/rules/prompt-engineering.md`.

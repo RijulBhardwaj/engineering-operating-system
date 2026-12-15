@@ -43,3 +43,6 @@ Final message: path and the top three improvements (under 12 lines).
 ## Hand-off
 
 Return the file path to the orchestrating session, which decides which improvements to adopt.
+
+## Final reminder
+Conclude only what the evidence you read or ran supports, and cite it (file:line, command output, quote). Where the evidence is missing or ambiguous, say so and mark the item UNVERIFIED; never guess to fill a gap. See `.claude/rules/prompt-engineering.md`.

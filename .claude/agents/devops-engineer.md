@@ -24,3 +24,6 @@ Must follow: `policies/security-policy.md` (no secrets in CI logs, minimal token
 - **Quality criteria**: pipeline actually runs green on a real commit, not just syntactically valid config.
 - **Verification**: real CI run result.
 - **Handoff**: cloud-engineer for underlying infra, security-engineer for secret/scope review.
+
+## Final reminder
+Conclude only what the evidence you read or ran supports, and cite it (file:line, command output, quote). Where the evidence is missing or ambiguous, say so and mark the item UNVERIFIED; never guess to fill a gap. See `.claude/rules/prompt-engineering.md`.

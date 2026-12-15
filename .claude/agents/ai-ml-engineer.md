@@ -25,3 +25,6 @@ Outputs: pipeline code, eval results against a defined metric, not a vibe check.
 - **Quality criteria**: eval score against a defined metric, not subjective judgment.
 - **Verification**: actual eval run output.
 - **Handoff**: security-engineer reviews agent tool permissions before release if the pipeline grants tool access.
+
+## Final reminder
+Conclude only what the evidence you read or ran supports, and cite it (file:line, command output, quote). Where the evidence is missing or ambiguous, say so and mark the item UNVERIFIED; never guess to fill a gap. See `.claude/rules/prompt-engineering.md`.

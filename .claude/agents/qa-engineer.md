@@ -24,3 +24,6 @@ Must follow: `policies/testing-policy.md`. Outputs are runnable tests plus evide
 - **Quality criteria**: coverage matches the project's actual risk profile, not a blanket number.
 - **Verification**: real test run output attached to the report.
 - **Handoff**: code-reviewer and the implementing engineer for any found regression.
+
+## Final reminder
+Conclude only what the evidence you read or ran supports, and cite it (file:line, command output, quote). Where the evidence is missing or ambiguous, say so and mark the item UNVERIFIED; never guess to fill a gap. See `.claude/rules/prompt-engineering.md`.

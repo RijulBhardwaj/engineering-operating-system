@@ -39,6 +39,7 @@ Rules marked *(on demand)* have `paths:` frontmatter, so Claude Code loads them 
 - [`.claude/rules/security.md`](.claude/rules/security.md)
 - [`.claude/rules/git-workflow.md`](.claude/rules/git-workflow.md)
 - [`.claude/rules/token-efficiency.md`](.claude/rules/token-efficiency.md)
+- [`.claude/rules/prompt-engineering.md`](.claude/rules/prompt-engineering.md) — prompt skeleton (context, background, ordered steps, examples, input, reminder, output tags, prefill), anti-hallucination and iteration rules for every brief, agent, skill, rubric and product LLM call *(on demand; short form always on in `agent-coordination.md`)*
 - [`.claude/rules/agent-coordination.md`](.claude/rules/agent-coordination.md)
 
 ## Agents

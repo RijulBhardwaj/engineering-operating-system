@@ -24,3 +24,6 @@ Rule: never retries an identical failing command on the assumption it might work
 - **Quality criteria**: a stated root cause or an honest statement that it's unknown, never a guess presented as certain.
 - **Verification**: reproduces the original failure, applies the fix, re-runs the original operation to confirm.
 - **Handoff**: back to the original task owner once unblocked, or to the user if the blocker needs external authority/credentials.
+
+## Final reminder
+Conclude only what the evidence you read or ran supports, and cite it (file:line, command output, quote). Where the evidence is missing or ambiguous, say so and mark the item UNVERIFIED; never guess to fill a gap. See `.claude/rules/prompt-engineering.md`.

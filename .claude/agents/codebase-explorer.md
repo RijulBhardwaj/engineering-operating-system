@@ -42,3 +42,6 @@ Under 30 lines; no code dumps beyond a few essential lines.
 ## Hand-off
 
 Return the answer to the caller, who decides what to do with it.
+
+## Final reminder
+Conclude only what the evidence you read or ran supports, and cite it (file:line, command output, quote). Where the evidence is missing or ambiguous, say so and mark the item UNVERIFIED; never guess to fill a gap. See `.claude/rules/prompt-engineering.md`.

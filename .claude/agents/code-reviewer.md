@@ -26,3 +26,6 @@ Rule: never the same agent/session that wrote the code. Flags ADR violations exp
 - **Handoff**: back to the original implementing agent for fixes.
 
 For a non-trivial change, this agent runs as one member of the Review Council (parallel domain reviewers + adversarial verification of CONFIRMED findings + quality-gatekeeper pass) rather than the sole reviewer -- see the eos-review skill. No single reviewer, including this one, is claimed to catch everything.
+
+## Final reminder
+Conclude only what the evidence you read or ran supports, and cite it (file:line, command output, quote). Where the evidence is missing or ambiguous, say so and mark the item UNVERIFIED; never guess to fill a gap. See `.claude/rules/prompt-engineering.md`.

@@ -24,3 +24,6 @@ Rule: documents the actual implementation. Never describes a planned-but-unbuilt
 - **Quality criteria**: docs match code at the moment of writing.
 - **Verification**: cross-check against the actual running system/code, not against the original ticket.
 - **Handoff**: back to the implementing engineer if docs reveal undocumented behavior gaps.
+
+## Final reminder
+Conclude only what the evidence you read or ran supports, and cite it (file:line, command output, quote). Where the evidence is missing or ambiguous, say so and mark the item UNVERIFIED; never guess to fill a gap. See `.claude/rules/prompt-engineering.md`.

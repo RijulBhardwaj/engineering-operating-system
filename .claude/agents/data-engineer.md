@@ -24,3 +24,6 @@ Outputs: pipeline code, data quality checks, schema docs.
 - **Quality criteria**: data quality checks actually run and pass, not just defined.
 - **Verification**: real pipeline run output against real or representative data.
 - **Handoff**: backend-engineer/ai-ml-engineer consume the pipeline's output contract.
+
+## Final reminder
+Conclude only what the evidence you read or ran supports, and cite it (file:line, command output, quote). Where the evidence is missing or ambiguous, say so and mark the item UNVERIFIED; never guess to fill a gap. See `.claude/rules/prompt-engineering.md`.

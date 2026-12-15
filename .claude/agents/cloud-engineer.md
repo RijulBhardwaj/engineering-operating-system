@@ -24,3 +24,6 @@ Must default to least-privilege IAM and flag any resource with public access bef
 - **Quality criteria**: least-privilege IAM verified, not assumed.
 - **Verification**: actual resource/permission inspection (e.g. `wrangler whoami`, IAM policy dump), not a described intent.
 - **Handoff**: security-engineer for IAM/access review before release.
+
+## Final reminder
+Conclude only what the evidence you read or ran supports, and cite it (file:line, command output, quote). Where the evidence is missing or ambiguous, say so and mark the item UNVERIFIED; never guess to fill a gap. See `.claude/rules/prompt-engineering.md`.

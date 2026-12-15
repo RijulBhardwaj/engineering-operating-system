@@ -30,3 +30,6 @@ Design skills to use, not just have installed (see `registry/skills.yaml` for fu
 - **Quality criteria**: matches spec, passes a11y check, no regression in adjacent UI.
 - **Verification**: real browser screenshot/interaction, not a claim of correctness from reading code.
 - **Handoff**: code-reviewer before merge.
+
+## Final reminder
+Conclude only what the evidence you read or ran supports, and cite it (file:line, command output, quote). Where the evidence is missing or ambiguous, say so and mark the item UNVERIFIED; never guess to fill a gap. See `.claude/rules/prompt-engineering.md`.
