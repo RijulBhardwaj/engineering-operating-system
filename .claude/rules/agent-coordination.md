@@ -8,7 +8,7 @@
 
 ## Orchestrator + feedback loop
 
-Adopted 2026-11-24 per explicit user instruction ("end to end logic loops audit etc every step wherever it can be run parallelly it should and must"). One session plays orchestrator for any multi-step build: it does not implement directly once the step count passes trivial -- it decomposes, dispatches, and verifies.
+Adopted 2026-11-24 per explicit user instruction ("end to end logic loops audit etc every step wherever it can be run parallelly it should and must"). One session plays orchestrator for any multi-step build: it decomposes the work and verifies the combined result. It dispatches an agent when that buys something -- independent tasks that can run in parallel, or a check that needs a fresh context (goldfish, reviewer) -- and otherwise implements directly. A dispatched agent has to rebuild context the session already holds, so delegation by default adds cost without improving the result.
 
 1. **Decompose** the approved plan (post Gate 0 in architecture.md) into tasks. Tag each task's real dependencies -- two tasks with no shared files and no data dependency between them are independent.
 2. **Parallelize independents.** Independent tasks dispatch together, in the same message/batch, not one-by-one. Serialize only tasks that actually share files or have a real ordering dependency.

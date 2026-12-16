@@ -87,3 +87,7 @@ branch-protection.md now says 0 required approvals on solo repos (GitHub blocks 
 ## [2026-12-13] ingest | skill map and skill-router added
 
 Per the user's request to map every skill and feature to the jobs it serves and route all work through that map, added `registry/skill-map.yaml` (67 entries, 31 jobs, 7 gaps), the `skill-router` skill, a usage log folder (`observability/skill-usage/`), the checker `scripts/validate/skill_map_lint.py` (new all.sh layer `skill-map`), and the vault page [[claude-harness/skill-map]]. Entries come from this repo, `registry/skills.yaml` and `registry/tools.yaml`; PC install state is marked `pc-unverified` until a PC inventory run confirms it. Also read Anthropic's three official skill and plugin repos and listed the items that would fill current gaps as `candidate` (nothing installed).
+
+## [2026-12-16] lint | prompt audit of the harness's own instructions
+
+Per the user's request to apply Anthropic's "Unhobbling Agent Harnesses" article everywhere, audited `CLAUDE.md`, rules, agents, skills and the end-to-end workflow with the `prompt-audit` guide. Five fixes proposed in a draft PR (conditional delegation, final-result checks, effort as a cost lever, skill map before domain scan, stale workflow history removed); stacked stage-8 review flagged for measurement, not changed. Report: `docs/research_notes/2026-12-16-prompt-audit.md`. Not merged until the user approves.

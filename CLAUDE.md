@@ -51,7 +51,7 @@ See [`.claude/skills/inventory.md`](.claude/skills/inventory.md) for what's actu
 
 Before a non-trivial task, look up the job in [`registry/skill-map.yaml`](registry/skill-map.yaml) (via the `skill-router` skill): use its one primary, the fallback only if the primary can't do it, never two skills for the same step, and add a gap when no job fits.
 
-Before a substantial task, infer its engineering domain(s) from the task itself (never ask the user to name FE/BE/etc) using [`registry/SKILL_CLASSIFICATION.md`](registry/SKILL_CLASSIFICATION.md), then check `registry/skills.yaml` / `tools.yaml` / `agents.yaml` for entries whose `primary_domain`/`secondary_domains` match. A domain match is a candidate, not an automatic invoke -- confirm the specific skill actually fits before calling it.
+When no job in the map fits, infer the task's engineering domain(s) from the task itself (never ask the user to name FE/BE/etc) using [`registry/SKILL_CLASSIFICATION.md`](registry/SKILL_CLASSIFICATION.md), then check `registry/skills.yaml` / `tools.yaml` / `agents.yaml` for entries whose `primary_domain`/`secondary_domains` match. A domain match is a candidate, not an automatic invoke -- confirm the specific skill actually fits before calling it.
 
 ## Harness and registries
 

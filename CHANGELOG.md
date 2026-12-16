@@ -4,6 +4,9 @@ All notable changes to the engineering operating system itself (not individual p
 
 ## [Unreleased]
 
+### Changed
+- Prompt audit against Anthropic's "Unhobbling Agent Harnesses" (2026-12-08): delegation is conditional instead of the default (`agent-coordination.md`), multi-step work checks the final result instead of every step (`coding-standards.md`), cost levers name effort and dropping rituals (`token-efficiency.md`), the domain scan in `CLAUDE.md` runs only when the skill map has no job, and the end-to-end workflow drops its revision history and two conflicts settled on 2026-11-26. Report: `docs/research_notes/2026-12-16-prompt-audit.md`.
+
 ### Added
 - `registry/skill-map.yaml`: one primary skill, plugin or tool per job, with fallbacks, never-stack pairs, gaps, and official Anthropic candidates; `skill-router` skill reads it; `scripts/validate/skill_map_lint.py` checks it (new `all.sh` layer `skill-map`); vault page `knowledge/wiki/claude-harness/skill-map.md`; usage log folder `observability/skill-usage/`.
 
